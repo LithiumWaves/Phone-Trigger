@@ -174,18 +174,19 @@
                         </select>
                     </div>
                     <div class="pp-settings-block">
-                        <label for="pp_mail_mode"><span>How mail is written</span></label>
-                        <select id="pp_mail_mode">
-                            <option value="unique">Mail prompt only</option>
-                            <option value="preset">Use my chat preset</option>
-                        </select>
+                        <label>
+                            <input id="pp_mail_mode" type="checkbox" />
+                            <span>Write mail like a regular chat message</span>
+                        </label>
                         <small>
-                            <strong>Mail prompt only</strong> sends just the mail prompt below, without your chat preset (its
-                            main prompt, jailbreak, post-history instructions and prefill are not included).
-                            <strong>Use my chat preset</strong> writes replies, forced and initiative mail (and replies on other
-                            people's phones) through SillyTavern's chat pipeline with your active preset, the mail prompt
-                            as the instruction, like calls in <em>Main</em> mode. Bigger requests; Main LLM backend only
-                            (with OpenRouter, the mail prompt is used alone). If it comes back empty, the mail prompt alone is tried.
+                            When on, replies, forced and initiative mail (and replies on other people's phones) go through
+                            SillyTavern's normal pipeline, the same as a chat message: your active preset (main prompt,
+                            jailbreak, post-history instructions, prefill), lorebooks / World Info, author's note, the full
+                            character card and the chat history. The mail prompt below is sent as the final instruction,
+                            wrapped in a strong "pause the roleplay, write only an e-mail" note so story-driving presets
+                            don't turn it into a story turn. Bigger requests; Main LLM backend only (with OpenRouter the mail
+                            prompt is used alone). If it comes back empty, the mail prompt alone is tried.
+                            When off, only the mail prompt (with the character card and example dialogue) is sent.
                         </small>
                     </div>
                     <div class="pp-settings-block pp-openrouter-only">
@@ -194,7 +195,20 @@
                     </div>
                     <div class="pp-settings-block pp-openrouter-only">
                         <label for="pp_or_model"><span>OpenRouter model</span></label>
-                        <input id="pp_or_model" type="text" class="text_pole" placeholder="openai/gpt-4o-mini" />
+                        <input id="pp_or_model" type="text" class="text_pole" list="pp_or_model_suggestions" placeholder="openai/gpt-4o-mini" autocomplete="off" spellcheck="false" />
+                        <datalist id="pp_or_model_suggestions">
+                            <option value="openai/gpt-4o-mini"></option>
+                            <option value="openai/gpt-4o"></option>
+                            <option value="anthropic/claude-sonnet-4"></option>
+                            <option value="google/gemini-2.5-flash"></option>
+                            <option value="deepseek/deepseek-chat-v3-0324"></option>
+                            <option value="meta-llama/llama-3.3-70b-instruct"></option>
+                        </datalist>
+                        <small>
+                            Paste any OpenRouter model id (e.g. <code>anthropic/claude-sonnet-4</code>) or the model's page
+                            link from openrouter.ai — it's turned into the id. Empty uses <code>openai/gpt-4o-mini</code>.
+                            Small models drift from the character's voice more easily.
+                        </small>
                     </div>
                     <div class="pp-settings-block">
                         <label for="pp_mail_delay_min"><span>Reply delay (seconds)</span></label>
@@ -210,7 +224,7 @@
                         <textarea id="pp_mail_reply_prompt" class="text_pole" rows="12" spellcheck="false"></textarea>
                         <small>
                             Placeholders: <code>{{char}}</code> <code>{{user}}</code> <code>{{subject}}</code>
-                            <code>{{body}}</code> <code>{{char_card}}</code> <code>{{chat_summary}}</code>
+                            <code>{{body}}</code> <code>{{char_card}}</code> <code>{{examples}}</code> <code>{{chat_summary}}</code>
                             <code>{{description}}</code> <code>{{personality}}</code> <code>{{scenario}}</code>
                         </small>
                         <div style="margin-top:0.4em;">
@@ -223,7 +237,7 @@
                         <small>
                             Used when receiving guided mail from the inbox signal control.
                             Placeholders: <code>{{char}}</code> <code>{{user}}</code> <code>{{guidance}}</code>
-                            <code>{{subject}}</code> <code>{{char_card}}</code> <code>{{chat_summary}}</code>
+                            <code>{{subject}}</code> <code>{{char_card}}</code> <code>{{examples}}</code> <code>{{chat_summary}}</code>
                         </small>
                         <div style="margin-top:0.4em;">
                             <button id="pp_mail_force_reset" class="menu_button" type="button">Reset force prompt</button>
@@ -551,7 +565,7 @@
                             <textarea id="pp_initiative_prompt" class="text_pole" rows="10" spellcheck="false"></textarea>
                             <small>
                                 Placeholders: <code>{{char}}</code> <code>{{user}}</code> <code>{{guidance}}</code>
-                                <code>{{subject}}</code> <code>{{char_card}}</code> <code>{{chat_summary}}</code>
+                                <code>{{subject}}</code> <code>{{char_card}}</code> <code>{{examples}}</code> <code>{{chat_summary}}</code>
                             </small>
                             <div style="margin-top:0.4em;">
                                 <button id="pp_initiative_prompt_reset" class="menu_button" type="button">Reset initiative prompt</button>
@@ -612,7 +626,7 @@
                             <small>
                                 Placeholders: <code>{{char}}</code> <code>{{user}}</code> <code>{{transcript}}</code>
                                 <code>{{cue}}</code> (your latest line, or "{{char}} speaks first")
-                                <code>{{last_user}}</code> <code>{{guidance}}</code> <code>{{char_card}}</code>
+                                <code>{{last_user}}</code> <code>{{guidance}}</code> <code>{{char_card}}</code> <code>{{examples}}</code>
                                 <code>{{chat_summary}}</code>
                             </small>
                             <div style="margin-top:0.4em;">

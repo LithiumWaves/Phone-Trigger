@@ -27,6 +27,7 @@ import {
     setPhoneShownHandler,
 } from './lib/email.js';
 import { getActiveCharacterName } from './lib/store.js';
+import { normalizeOpenRouterModel } from './lib/generate.js';
 import { ensureNotifyHost } from './lib/notify.js';
 import { updateWorldlinePrompt } from './lib/dmail.js';
 import { updateCallMemoryPrompt } from './lib/callMemory.js';
@@ -145,7 +146,7 @@ function bindSettingsUi() {
     $('#pp_initiative_use_force').prop('checked', Boolean(s.mailInitiativeUseForcePrompt));
     $('#pp_initiative_prompt').val(s.mailInitiativePrompt || DEFAULT_MAIL_INITIATIVE_PROMPT);
 
-    $('#pp_mail_mode').val(s.mailGenerationMode === 'preset' ? 'preset' : 'unique');
+    $('#pp_mail_mode').prop('checked', s.mailGenerationMode === 'preset');
     $('#pp_call_enabled').prop('checked', s.callEnabled !== false);
     $('#pp_call_mode').val(
         ['unique', 'main', 'both'].includes(s.callGenerationMode) ? s.callGenerationMode : 'unique',
@@ -530,7 +531,14 @@ async function loadSettingsPanel() {
     });
     $('#pp_or_model').on('input', () => {
         const s = getSettings();
-        s.openRouterModel = String($('#pp_or_model').val() || '').trim() || 'openai/gpt-4o-mini';
+        s.openRouterModel = normalizeOpenRouterModel($('#pp_or_model').val()) || 'openai/gpt-4o-mini';
+        saveSettings();
+    });
+    // Show the cleaned id once editing is done (a pasted link becomes author/model).
+    $('#pp_or_model').on('change', () => {
+        const id = normalizeOpenRouterModel($('#pp_or_model').val());
+        $('#pp_or_model').val(id);
+        getSettings().openRouterModel = id || 'openai/gpt-4o-mini';
         saveSettings();
     });
 
@@ -699,7 +707,7 @@ async function loadSettingsPanel() {
         syncCallInitiativeScheduler();
     });
     $('#pp_mail_mode').on('change', () => {
-        getSettings().mailGenerationMode = $('#pp_mail_mode').val() === 'preset' ? 'preset' : 'unique';
+        getSettings().mailGenerationMode = $('#pp_mail_mode').prop('checked') ? 'preset' : 'unique';
         saveSettings();
     });
     $('#pp_call_mode').on('change', () => {
