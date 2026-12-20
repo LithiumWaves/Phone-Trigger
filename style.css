@@ -10251,3 +10251,69 @@ body.pt-no-msg-stamps .pt-story-stamp {
     color: var(--pp-accent);
     padding: 4px 0;
 }
+
+/* —— Mail edit / versions —— */
+.pp-mail-edit textarea {
+    width: 100%;
+    box-sizing: border-box;
+    resize: vertical;
+    min-height: 7em;
+    font: inherit;
+}
+
+.pp-mail-edited {
+    margin-top: 2px;
+    font-size: 9px;
+    opacity: 0.55;
+    text-align: right;
+    font-style: italic;
+}
+
+.pp-version-strip {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin: 6px 0;
+}
+
+.pp-version-count {
+    min-width: 4.5em;
+    text-align: center;
+    font-size: 10px;
+    opacity: 0.8;
+}
+
+.pp-regen-btn {
+    margin-left: 6px;
+}
+
+[data-swipe-mail] {
+    touch-action: pan-y;
+}
+
+.pp-read-body-busy {
+    opacity: 0.45;
+    transition: opacity 0.2s;
+}
+
+/* —— Call line swipes —— */
+.pp-call-swipes {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 4px;
+    margin-top: 3px;
+    font-size: 9px;
+    opacity: 0.8;
+}
+
+.pp-call-swipes .pp-icon-btn {
+    min-width: 0;
+    padding: 0 4px;
+    font-size: 9px;
+}
+
+[data-call-swipe] {
+    touch-action: pan-y;
+}
