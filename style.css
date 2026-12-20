@@ -10269,25 +10269,6 @@ body.pt-no-msg-stamps .pt-story-stamp {
     font-style: italic;
 }
 
-.pp-version-strip {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    margin: 6px 0;
-}
-
-.pp-version-count {
-    min-width: 4.5em;
-    text-align: center;
-    font-size: 10px;
-    opacity: 0.8;
-}
-
-.pp-regen-btn {
-    margin-left: 6px;
-}
-
 [data-swipe-mail] {
     touch-action: pan-y;
 }
@@ -10316,4 +10297,71 @@ body.pt-no-msg-stamps .pt-story-stamp {
 
 [data-call-swipe] {
     touch-action: pan-y;
+}
+
+/* Read view: up to six title icons fit; the title shortens instead of wrapping. */
+.pp-read-title .pp-icon-btn {
+    width: 22px;
+    font-size: 13px;
+}
+
+.pp-read-title .pp-title-text {
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.pp-regen-icon.pp-busy {
+    animation: pp-regen-spin 1.1s linear infinite;
+    opacity: 0.7;
+}
+
+@keyframes pp-regen-spin {
+    to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pp-regen-icon.pp-busy { animation: none; }
+}
+
+/* Mail versions: a quiet ‹ n/m › at the end of the Sub line. */
+.pp-version-nav {
+    /* the Sub line is a flex row: push to its far end */
+    order: 9;
+    margin-left: auto;
+    align-self: center;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 1px;
+    font-weight: 400;
+    font-size: 9px;
+    line-height: 16px;
+    opacity: 0.55;
+    color: var(--pp-accent);
+    transition: opacity 0.15s;
+}
+
+.pp-version-nav:hover,
+.pp-version-nav:focus-within {
+    opacity: 0.9;
+}
+
+.pp-version-nav button {
+    width: 16px;
+    height: 16px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: 12px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.pp-version-nav button:disabled {
+    opacity: 0.3;
+    cursor: default;
 }
