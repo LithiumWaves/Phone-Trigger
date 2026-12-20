@@ -10199,3 +10199,55 @@ body.pt-no-msg-stamps .pt-story-stamp {
     text-overflow: ellipsis;
     white-space: nowrap;
 }
+
+/* —— Sound library (Sounds screen, Address book) —— */
+.pp-toast-sound .pp-toast-rail { background: linear-gradient(180deg, #5fe0d0, #1e7f86); }
+.pp-toast-sound .pp-toast-sig { color: #5fe0d0; }
+
+.pp-sound-row {
+    display: flex;
+    align-items: stretch;
+}
+
+.pp-sound-row .pp-row {
+    flex: 1;
+    min-width: 0;
+}
+
+.pp-sound-del {
+    flex-shrink: 0;
+    align-self: center;
+    margin: 0 4px;
+}
+
+.pp-sound-add {
+    margin: 6px 0 10px;
+    padding: 6px 8px 8px;
+    border: 1px dashed rgba(158, 196, 255, 0.25);
+    border-radius: 6px;
+}
+
+.pp-sound-file {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 4px 0 8px;
+}
+
+.pp-sound-file-name {
+    font-size: 10px;
+    opacity: 0.75;
+    overflow-wrap: anywhere;
+}
+
+.pp-sound-more {
+    margin: 6px 0;
+}
+
+.pp-sound-more > summary {
+    cursor: pointer;
+    font-size: 11px;
+    color: var(--pp-accent);
+    padding: 4px 0;
+}
