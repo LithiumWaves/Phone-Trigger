@@ -46,7 +46,8 @@ import './lib/dataFolderApp.js';
 import './lib/rineMp.js';
 import { resetRineNav } from './lib/rineApp.js';
 import { ingestRineFromMessage, updateRinePrompts } from './lib/rineChat.js';
-import { initRineMenu } from './lib/rineMenu.js';
+import { initRineMenu, syncRineMenu } from './lib/rineMenu.js';
+import { markNewChatForRine } from './lib/rineStore.js';
 import { initCardHistoryUi, cardUndoCommand } from './lib/cardHistory.js';
 import { initWorldlineUi, refreshWorldlinePanels, setConvergenceChangeHandler } from './lib/worldline.js';
 import { initStoryClockUi, syncStoryClockFlow, onStoryMessage, onStoryChatChanged, updateStoryClockPrompt, storyTimeCommand, renderMessageStamps } from './lib/storyClock.js';
@@ -296,6 +297,7 @@ function onFeaturesChanged() {
     } catch (err) {
         console.warn(LOG, 'refreshing time travel prompts failed', err);
     }
+    updateRinePrompts();
     syncFeatureTabs();
     updateMenuStatus();
     updateWandItem();
@@ -1510,6 +1512,8 @@ function registerEvents() {
         refreshLab();
         resetAddressBookNav();
         resetRineNav();
+        markNewChatForRine();
+        syncRineMenu();
         refreshWorldlinePanels();
         updateMenuStatus();
         updateMailPrompt();

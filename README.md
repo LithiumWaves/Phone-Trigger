@@ -254,6 +254,8 @@ A chat messenger on the phone (menu → **RINE**). Start a chat with anyone in t
 
 Characters reach out too: a share of **Character initiative** (default 50%) arrives on RINE instead of mail, and in the roleplay they can write `<rine>message</rine>` (one line per bubble; `from="Name"`, `to="Group name"`) or `<rine stamp="heart"/>`, which is delivered and removed from the message. Recent RINE lines with whoever is speaking go into the prompt, into their mail replies and into calls (Menu → Inject context). D-Mail record rewrites can change or erase RINE messages, and a time leap drops what was written after the leap point. Replies are generated like mail (presets toggle and OpenRouter apply). Settings: Menu → **RINE**.
 
+Not every story has a messenger: switch RINE off **per chat** (phone Settings → RINE, or Menu → RINE → *RINE in this chat*) and the app disappears and characters never text there; what was written is kept for when you turn it back on. The first time you open the phone in a new chat it asks whether that story has RINE (right after the address-book question; turn off *Ask in new chats* to skip it). Menu → RINE → *RINE (all chats)* turns it off everywhere.
+
 ### @channel
 
 A 2ch-style textboard app on the phone (home screen, or `/board`). Nothing is written in the background: opening a board writes its threads, opening a thread writes 4–6 replies, **Load more** writes more. Steer a board or thread, post yourself, start threads, or **＋ New board** with a topic that shapes everything posted there.
