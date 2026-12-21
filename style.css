@@ -10804,3 +10804,97 @@ body.pt-no-msg-stamps .pt-story-stamp {
 .pt-rn-danger { color: #c43a31; }
 
 .pp-toast-rine .pp-toast-title { color: #7ee07a; }
+
+/* RINE: your stamps (phone screen and menu) */
+.pt-rn-pick-add {
+    color: #5d6b66;
+    font: 400 20px/36px system-ui, sans-serif;
+    border: 1px dashed #b9c2bd;
+}
+
+.pt-rn-sf-none { padding: 6px 2px; color: #6b7570; font-size: 9px; }
+.pt-rn-sf-list { margin: 0; padding: 0; list-style: none; }
+
+.pt-rn-sf-list li {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 0;
+    border-bottom: 1px solid rgba(128, 128, 128, 0.2);
+}
+
+.pt-rn-sf-img { flex: 0 0 auto; width: 36px; height: 36px; object-fit: contain; }
+
+.pt-rn-sf-text {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.pt-rn-sf-text b, .pt-rn-sf-text small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pt-rn-sf-text small { opacity: 0.7; }
+
+.pt-rn-sf-x {
+    flex: 0 0 auto;
+    width: 22px;
+    height: 22px;
+    padding: 0;
+    border: none;
+    border-radius: 4px;
+    background: transparent;
+    color: #c43a31;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.pt-rn-sf-form { display: flex; flex-direction: column; gap: 5px; }
+.pt-rn-sf-pickrow { display: flex; align-items: center; gap: 6px; }
+
+.pt-rn-sf-preview {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border: 1px dashed #9aa39e;
+    border-radius: 6px;
+    color: #9aa39e;
+    font-size: 15px;
+    overflow: hidden;
+}
+
+.pt-rn-sf-preview img { width: 100%; height: 100%; object-fit: contain; }
+
+.pt-rn-sf-field {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font-size: 9px;
+    opacity: 0.9;
+}
+
+.pt-rn-sf-field input {
+    height: 22px;
+    padding: 0 6px;
+    border: 1px solid #c9cfcb;
+    border-radius: 4px;
+    background: #fff;
+    color: #1d1f1e;
+    font: inherit;
+    font-size: 10.5px;
+}
+
+.pt-rn-sf-pick, .pt-rn-sf-save {
+    padding: 4px 8px;
+    border: 1px solid #c9cfcb;
+    border-radius: 5px;
+    background: #fff;
+    color: #1d1f1e;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.pt-rn-sf-save { border-color: #3dba6a; background: #3dba6a; color: #fff; }
+.pt-rn-sf-save:disabled { opacity: 0.6; cursor: default; }
