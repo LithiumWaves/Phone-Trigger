@@ -420,6 +420,21 @@
                         <small>A new call remembers earlier ones. Fills <code>{{call_memory}}</code> in the call prompt, or is added at the end.</small>
                     </div>
                     <div class="pp-settings-block">
+                        <label for="pp_ctxrinetomail"><span>RINE → mail replies</span></label>
+                        <select id="pp_ctxrinetomail">
+                            <option value="auto">Auto — RINE with whoever is writing</option>
+                            <option value="off">Off</option>
+                        </select>
+                        <label for="pp_ctxrinetocall"><span>RINE → calls</span></label>
+                        <select id="pp_ctxrinetocall">
+                            <option value="auto">Auto — RINE with whoever you're calling</option>
+                            <option value="off">Off</option>
+                        </select>
+                        <label for="pp_ctx_rine_max"><span>RINE lines per prompt</span></label>
+                        <input id="pp_ctx_rine_max" type="number" class="text_pole" min="1" max="40" step="1" style="max-width:5em;" />
+                        <small>Recent RINE messages with that person (their one-on-one chat and groups they're in). In calls they go with <code>{{mail_context}}</code>.</small>
+                    </div>
+                    <div class="pp-settings-block">
                         <label for="pp_ctx_mail_max"><span>E-mails per call (Auto)</span></label>
                         <input id="pp_ctx_mail_max" type="number" class="text_pole" min="1" max="30" step="1" style="max-width:5em;" />
                         <label for="pp_ctx_call_max"><span>Past calls per prompt (Auto)</span></label>
@@ -1025,6 +1040,57 @@
                     </div>
             </section>
 
+            <section class="pp-menu-cat" data-cat="rine" data-title="RINE" data-icon="◖">
+                <p class="pp-menu-lead">A chat messenger on the phone: one-on-one and group chats with the characters, in short bubbles, with stamps.</p>
+                    <div class="pp-settings-block">
+                        <label><input id="pp_rine_on" type="checkbox" /><span>RINE app on the phone</span></label>
+                        <small>Open it from the phone's menu. Chats, messages and groups are kept per chat, like mail.</small>
+                    </div>
+                    <h3 class="pp-menu-sub">Replies</h3>
+                    <div class="pp-settings-block">
+                        <label for="pp_rine_max"><span>Bubbles per reply (at most)</span></label>
+                        <input id="pp_rine_max" type="number" class="text_pole" min="1" max="8" step="1" style="max-width:5em;" />
+                        <label for="pp_rine_speed"><span>Typing speed</span></label>
+                        <select id="pp_rine_speed">
+                            <option value="0.6">Slow</option>
+                            <option value="1">Normal</option>
+                            <option value="2">Fast</option>
+                            <option value="0">Instant</option>
+                        </select>
+                        <small>Replies are written like mail: <b>Mail → Write mail like a regular chat message</b> and the OpenRouter backend apply here too.</small>
+                    </div>
+                    <div class="pp-settings-block">
+                        <label for="pp_rine_tone"><span>RINE tone</span></label>
+                        <div class="pp-inline-row">
+                            <select id="pp_rine_tone"></select>
+                            <button type="button" class="menu_button" id="pp_rine_tone_test" title="Play it">▶</button>
+                        </div>
+                        <small>Plays when a message arrives and its chat isn't open. Add your own sounds under <b>Phone → Settings → Sounds</b>.</small>
+                    </div>
+                    <h3 class="pp-menu-sub">Characters reach out</h3>
+                    <div class="pp-settings-block">
+                        <label for="pp_rine_share"><span>Share of initiative sent on RINE (%)</span></label>
+                        <input id="pp_rine_share" type="number" class="text_pole" min="0" max="100" step="5" style="max-width:5em;" />
+                        <small>When a character decides to contact you on their own (<b>Initiative</b>), this share arrives as RINE messages instead of a mail. Same timers and cooldowns.</small>
+                        <div class="pp-inline-row"><button type="button" class="menu_button" id="pp_rine_init_test">Test: someone texts me now</button></div>
+                    </div>
+                    <div class="pp-settings-block">
+                        <label><input id="pp_rine_inchat" type="checkbox" /><span>Characters can text from the main chat</span></label>
+                        <small>They may write <code>&lt;rine&gt;message&lt;/rine&gt;</code> (one line per bubble, <code>from="Name"</code>, <code>to="Group name"</code>) or <code>&lt;rine stamp="heart"/&gt;</code>. It's delivered to the phone and removed from the message.</small>
+                    </div>
+                    <h3 class="pp-menu-sub">Memory</h3>
+                    <div class="pp-settings-block">
+                        <label><input id="pp_rine_memory" type="checkbox" /><span>The story remembers RINE</span></label>
+                        <small>Recent RINE lines with whoever is speaking go into the prompt, so the roleplay knows what you texted.</small>
+                        <label for="pp_rine_mem_lines"><span>Lines</span></label>
+                        <input id="pp_rine_mem_lines" type="number" class="text_pole" min="1" max="40" step="1" style="max-width:5em;" />
+                        <label for="pp_rine_mem_depth"><span>Depth</span></label>
+                        <input id="pp_rine_mem_depth" type="number" class="text_pole" min="0" max="50" step="1" style="max-width:5em;" />
+                        <small>RINE also feeds mail replies and calls: see <b>Inject context</b>.</small>
+                    </div>
+                    <h3 class="pp-menu-sub">Your stamps</h3>
+                    <div class="pp-settings-block pp-rine-stamps-menu" id="pp_rine_stamps"></div>
+            </section>
             <section class="pp-menu-cat" data-cat="board" data-title="@channel" data-icon="＠">
                 <p class="pp-menu-lead">An anonymous textboard on the phone. Posts are written only when you open a board or thread, or press Load more.</p>
                     <div class="pp-settings-block">

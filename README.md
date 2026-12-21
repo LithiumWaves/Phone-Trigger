@@ -38,6 +38,7 @@ SillyTavern extension that recreates the Steins;Gate **Phone Trigger** loop: ope
 - **Undoing D-Mails** — a D-Mail that contradicts an earlier one cancels it and the meter goes back
 - **Worldline map** — every D-Mail, undo and leap on an oscilloscope-style chart of attractor fields; **Add by hand** (in its log) adds a D-Mail fact without moving the meter; a worldline shift without a fact, either *now* (the meter moves) or *earlier*, slotted in after any point on the timeline while the meter stays put; or the chat's starting point. Hand-added entries can be removed with ×
 - **Convergence & milestones** — outcomes the worldline keeps reaching; field crossings and a target reading
+- **RINE** — a chat messenger app: one-on-one and group chats with the characters in short bubbles (typing dots, Read, stamps — built-in or your own PNGs); characters text you on their own and from the main chat, and the story remembers it
 - **@channel** — an anonymous textboard app where characters post too
 - **Address book** — per chat: pick who starts in your phone, save them under your own names (the story keeps real names), add the rest later from their mail or call; each contact can have its own ringtone and mail tone
 - **Data folder** — every photo sent or received by mail; keep copies that survive deletion and worldline shifts, or make one the chat's wallpaper
@@ -245,6 +246,12 @@ D-Mail screen → **Worldline map**, Menu → D-Mail, or `/worldlines`. D-Mails 
 ### Convergence & milestones
 
 **Convergence points** (D-Mail settings or the phone's D-Mail screen) are outcomes the worldline reaches however anyone tries to stop them — until the divergence crosses into another attractor field. Each point has a **Knows** row: tap you or a chat character to mark who knows it's fated; by default nobody does, so the AI treats it as narrator knowledge and doesn't write anyone as having lived through it before. Optionally count how often each is reached (checked after each time leap). **Milestones** (optional): crossing a field makes the meter's first tube hesitate, and a target reading of your choice makes the home meter glow.
+
+### RINE
+
+A chat messenger on the phone (menu → **RINE**). Start a chat with anyone in the current chat from the Friends list, or **＋** a group with several characters. Send a line and they read it, type, and answer in a few short bubbles in their own voice; in a group only the ones who'd answer do, and they talk to each other. Keep writing while they type — what you add is answered next. **↻** writes the last reply again. **☺** opens the stamps; **＋** at the end of the drawer adds your own (PNG, also GIF/WebP, up to 2 MB, with a meaning the characters pick it by — also in Menu → RINE). New messages show a RINE notification, play the RINE tone and badge the menu icon.
+
+Characters reach out too: a share of **Character initiative** (default 50%) arrives on RINE instead of mail, and in the roleplay they can write `<rine>message</rine>` (one line per bubble; `from="Name"`, `to="Group name"`) or `<rine stamp="heart"/>`, which is delivered and removed from the message. Recent RINE lines with whoever is speaking go into the prompt, into their mail replies and into calls (Menu → Inject context). D-Mail record rewrites can change or erase RINE messages, and a time leap drops what was written after the leap point. Replies are generated like mail (presets toggle and OpenRouter apply). Settings: Menu → **RINE**.
 
 ### @channel
 
