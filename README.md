@@ -43,7 +43,7 @@ SillyTavern extension that recreates the Steins;Gate **Phone Trigger** loop: ope
 - **Address book** — per chat: pick who starts in your phone, save them under your own names (the story keeps real names), add the rest later from their mail or call; each contact can have its own ringtone and mail tone
 - **Data folder** — every photo sent or received by mail; keep copies that survive deletion and worldline shifts, or make one the chat's wallpaper
 - **Machine completed** — optional per-chat date (none by default): nobody can time leap to before the Time Leap Machine existed
-- **Multiplayer** — with [ST-Multiplayer](https://github.com/LithiumWaves/ST-Muliplayer) 1.6.0+, the other players are in your address book: mail them and call them (live typed calls, no AI). Anyone can send a D-Mail or time leap; the host runs it and everyone's chat follows. You choose what someone else's D-Mail looks like on your screen (the cutscene, or just the vertigo) and someone else's leap (nothing but the rewound chat, or the cutscene). See [Multiplayer](#multiplayer)
+- **Multiplayer** — with [ST-Multiplayer](https://github.com/LithiumWaves/ST-Muliplayer) 1.6.0+, the other players are in your address book: mail, RINE and call them (live typed calls, no AI). Anyone can send a D-Mail or time leap; the host runs it and everyone's chat follows. You choose what someone else's D-Mail looks like on your screen (the cutscene, or just the vertigo) and someone else's leap (nothing but the rewound chat, or the cutscene). See [Multiplayer](#multiplayer)
 - **Fake call**, **TIPS** glossary, **lab members**, and optional consequences for ignored mail and calls
 
 ## Multiplayer
@@ -52,6 +52,7 @@ Works with [ST-Multiplayer](https://github.com/LithiumWaves/ST-Muliplayer) **1.6
 
 - **Contacts** — while you're in a room, every other player appears in your address book, compose *To:* and call list under their persona name. You can save them under your own name like any contact.
 - **Mail** — goes straight to that player's inbox (with photos). No AI reply: they write back themselves.
+- **RINE** — other players are in RINE's Friends list: text them one-on-one (read receipts and typing dots both ways), or put them in a group with characters. A group with players in it is shared; whoever made it owns it, and only the owner's phone writes the characters' replies (then everyone gets them), so characters never answer twice. Only the owner can rename it or change its members. Your own stamps reach the others as pictures.
 - **Calls** — their phone rings with your ringtone settings; once they answer, both of you type lines into the call screen. Busy, declined, missed and hang-up all work both ways.
 - **D-Mail** — any player can send one. The host's Phone Trigger works out the worldline change with the host's model and keeps the record (a player's D-Mail is made true at once, no Propose screen); everybody's meter follows.
   - The sender always gets the full cutscene.

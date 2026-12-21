@@ -43,6 +43,7 @@ import { initAddressBookUi, resetAddressBookNav } from './lib/addressBook.js';
 import { initMachineFloorUi } from './lib/timeleapApp.js';
 import { initMultiplayer } from './lib/multiplayer.js';
 import './lib/dataFolderApp.js';
+import './lib/rineMp.js';
 import { resetRineNav } from './lib/rineApp.js';
 import { ingestRineFromMessage, updateRinePrompts } from './lib/rineChat.js';
 import { initRineMenu } from './lib/rineMenu.js';
