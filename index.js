@@ -42,6 +42,7 @@ import { initLabUi, refreshLab, labMemCommand } from './lib/labMembers.js';
 import { initAddressBookUi, resetAddressBookNav } from './lib/addressBook.js';
 import { initMachineFloorUi } from './lib/timeleapApp.js';
 import './lib/dataFolderApp.js';
+import './lib/rineApp.js';
 import { initCardHistoryUi, cardUndoCommand } from './lib/cardHistory.js';
 import { initWorldlineUi, refreshWorldlinePanels, setConvergenceChangeHandler } from './lib/worldline.js';
 import { initStoryClockUi, syncStoryClockFlow, onStoryMessage, onStoryChatChanged, updateStoryClockPrompt, storyTimeCommand, renderMessageStamps } from './lib/storyClock.js';
