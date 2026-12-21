@@ -42,7 +42,8 @@ import { initLabUi, refreshLab, labMemCommand } from './lib/labMembers.js';
 import { initAddressBookUi, resetAddressBookNav } from './lib/addressBook.js';
 import { initMachineFloorUi } from './lib/timeleapApp.js';
 import './lib/dataFolderApp.js';
-import './lib/rineApp.js';
+import { resetRineNav } from './lib/rineApp.js';
+import { ingestRineFromMessage, updateRinePrompts } from './lib/rineChat.js';
 import { initCardHistoryUi, cardUndoCommand } from './lib/cardHistory.js';
 import { initWorldlineUi, refreshWorldlinePanels, setConvergenceChangeHandler } from './lib/worldline.js';
 import { initStoryClockUi, syncStoryClockFlow, onStoryMessage, onStoryChatChanged, updateStoryClockPrompt, storyTimeCommand, renderMessageStamps } from './lib/storyClock.js';
@@ -690,6 +691,7 @@ async function loadSettingsPanel() {
                 bypassIdle: true,
                 bypassQuiet: true,
                 bypassGeneration: true,
+                channel: 'mail',
             });
         } finally {
             if (btn) {
@@ -1465,6 +1467,7 @@ function registerEvents() {
         updateFabVisibility();
         updateWandItem();
         updateMailPrompt();
+        updateRinePrompts(resolveSpeakingContact());
         if (getSettings().dmailWorldline !== false) {
             updateWorldlinePrompt();
         }
@@ -1491,9 +1494,11 @@ function registerEvents() {
         refreshTips();
         refreshLab();
         resetAddressBookNav();
+        resetRineNav();
         refreshWorldlinePanels();
         updateMenuStatus();
         updateMailPrompt();
+        updateRinePrompts(resolveSpeakingContact());
         if (getSettings().dmailWorldline !== false) {
             updateWorldlinePrompt();
         }
@@ -1538,6 +1543,11 @@ function registerEvents() {
         } catch (err) {
             console.error(LOG, 'ingestEmailsFromMessage failed', err);
         }
+        try {
+            await ingestRineFromMessage(Number(messageId));
+        } catch (err) {
+            console.error(LOG, 'RINE tags failed', err);
+        }
     });
 
     for (const ev of ['MORE_MESSAGES_LOADED', 'MESSAGE_SWIPED', 'MESSAGE_EDITED', 'MESSAGE_UPDATED', 'MESSAGE_DELETED']) {
@@ -1566,6 +1576,7 @@ function registerEvents() {
             const hint = args.find((a) => a && (typeof a === 'object' || typeof a === 'string')) || args[0];
             const speaker = resolveSpeakingContact(hint);
             updateMailPrompt(speaker);
+            updateRinePrompts(speaker);
             updateTimeleapPrompt(speaker);
             updateLeapAwarePrompt(speaker);
         } catch (err) {
