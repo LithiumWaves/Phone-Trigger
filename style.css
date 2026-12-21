@@ -10922,3 +10922,58 @@ body.pt-no-msg-stamps .pt-story-stamp {
 }
 .pp-rine-stamps-menu .pt-rn-sf-pick { background: transparent; color: inherit; border-color: rgba(160, 180, 220, 0.35); }
 .pp-rine-stamps-menu .pt-rn-sf-save { align-self: flex-start; }
+
+/* —— D-RINE (the PhoneWave chat) —— */
+.pt-rn-av-pw { background: #1b2a1f; color: #7dff9a; font-size: 12px; }
+.pt-rn-tag {
+    display: inline-block;
+    margin-left: 2px;
+    padding: 0 3px;
+    border-radius: 3px;
+    background: #1b2a1f;
+    color: #7dff9a;
+    font: 700 7px/1.5 ui-monospace, "Consolas", monospace;
+    letter-spacing: 0.04em;
+    vertical-align: middle;
+}
+.pt-rn-bar .pt-rn-tag { background: rgba(0, 0, 0, 0.35); }
+.pt-rn-pinned { border-bottom: 1px solid #d6dbd8; }
+.pt-rn-chat-pw .pt-rn-chat-name { font-family: ui-monospace, "Consolas", monospace; }
+.pt-rn-bubble.pt-rn-drine,
+.pt-rn-mine .pt-rn-bubble.pt-rn-drine {
+    background: #142118;
+    color: #9dffb4;
+    font-family: ui-monospace, "Consolas", monospace;
+    letter-spacing: 0.02em;
+    box-shadow: inset 0 0 0 1px #2f5a3b;
+}
+.pt-rn-dlabel {
+    display: block;
+    margin-bottom: 1px;
+    color: #59c776;
+    font-size: 7px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+.pt-rn-pwchat .pt-rn-msgs { background: #2a3530; }
+.pt-rn-pwchat .pt-rn-day span { background: rgba(0, 0, 0, 0.35); color: #b8d8c0; }
+.pt-rn-pwchat .pt-rn-empty, .pt-rn-pwchat .pt-rn-time { color: #a9c4b1; }
+.pt-rn-dform { flex-direction: column; align-items: stretch; gap: 3px; }
+.pt-rn-dto, .pt-rn-drow { display: flex; align-items: center; gap: 3px; }
+.pt-rn-dto label { color: #5d6b66; font-weight: 600; }
+.pt-rn-dto select {
+    flex: 1 1 auto;
+    min-width: 0;
+    height: 20px;
+    margin: 0;
+    padding: 0 3px;
+    border: 1px solid #d3d8d5;
+    border-radius: 4px;
+    background: #fff;
+    color: #1d1f1e;
+    font: inherit;
+}
+.pt-rn-dform #pt-rn-dinput { font-family: ui-monospace, "Consolas", monospace; }
+.pt-rn-dform #pt-rn-dname { flex: 1 1 40%; }
+.pt-rn-dcount { flex: 0 0 auto; color: #6b7570; font: 9px ui-monospace, monospace; }
+.pt-rn-dsend.pt-rn-btn { width: auto; margin: 0; padding: 3px 6px; white-space: nowrap; }
