@@ -44,6 +44,7 @@ import { initMachineFloorUi } from './lib/timeleapApp.js';
 import './lib/dataFolderApp.js';
 import { resetRineNav } from './lib/rineApp.js';
 import { ingestRineFromMessage, updateRinePrompts } from './lib/rineChat.js';
+import { initRineMenu } from './lib/rineMenu.js';
 import { initCardHistoryUi, cardUndoCommand } from './lib/cardHistory.js';
 import { initWorldlineUi, refreshWorldlinePanels, setConvergenceChangeHandler } from './lib/worldline.js';
 import { initStoryClockUi, syncStoryClockFlow, onStoryMessage, onStoryChatChanged, updateStoryClockPrompt, storyTimeCommand, renderMessageStamps } from './lib/storyClock.js';
@@ -1431,6 +1432,7 @@ function initFeatureUi() {
         () => initConsequences(),
         () => initFakeCallUi(),
         () => initBoardUi(),
+        () => initRineMenu(),
         () => initTipsUi(),
         () => initLabUi(),
         () => initAddressBookUi(),
