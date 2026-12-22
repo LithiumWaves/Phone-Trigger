@@ -86,6 +86,7 @@ import {
     setWorldGenerationBusy,
 } from './lib/worldActs.js';
 import { hasDynamicAudio, listSongs, songLabel, refreshMenuMusic } from './lib/menuMusic.js';
+import { stopDialTone } from './lib/audio.js';
 import { initMusicPlayer, openMusicPlayer, resetPlayerPosition } from './lib/musicPlayer.js';
 
 const LOG = `[${MODULE_NAME}]`;
@@ -97,6 +98,7 @@ function bindSettingsUi() {
     $('#pp_wand').prop('checked', s.showWandMenuItem);
     $('#pp_slash').prop('checked', s.enableSlashCommand);
     $('#pp_sound').prop('checked', s.soundEnabled);
+    $('#pp_sfx').prop('checked', s.sfxEnabled !== false);
     $('#pp_reduce_flashing').prop('checked', Boolean(s.reduceFlashing));
     $('#pp_open_shut').prop('checked', s.openShutFirst !== false);
     $('#pp_side_dock').prop('checked', Boolean(s.phoneSideDock));
@@ -375,6 +377,11 @@ async function loadSettingsPanel() {
     onToggle('chipMenuGear', '#pp_chip_menu_gear', () => updateFabVisibility());
     onToggle('enableSlashCommand', '#pp_slash');
     onToggle('soundEnabled', '#pp_sound', () => refreshMenuMusic());
+    onToggle('sfxEnabled', '#pp_sfx', (st) => {
+        if (st.sfxEnabled === false) {
+            stopDialTone();
+        }
+    });
     onToggle('reduceFlashing', '#pp_reduce_flashing', (st) => {
         st.reduceFlashingAsked = true;
         saveSettings();

@@ -188,6 +188,8 @@ Each contact can have its own **ringtone** and **mail tone** (presets or a URL, 
 
 **Sounds** (phone Settings → Sounds) has three lists — **Notification** (mail), **Ringtone** and **RINE** — each with the built-in sounds and your own: give a sound a name and paste a link or upload an .mp3, and it joins that list. Tap a sound to hear it, tap again to stop. In phone Settings, **Test notification**, **Test ringtone** and **Test RINE tone** work the same way: press again to stop (closing the phone stops them too); so do the Test buttons in the Address book and ▶ next to the RINE tone in Menu → RINE.
 
+**Sound effects** (`assets/sfx`): a chime when the "Mail sent" icon shows after you send mail, the ring in your ear while you call someone (it rings at least once before they pick up), a click when a call is picked up and another when it ends (not for a call you missed). Menu → System → *Phone sound effects* turns them off; they also follow *Sounds*.
+
 ### Data folder
 
 Menu (page 2) → **Data folder**: a grid of every photo that came or went by mail. Open one for **Keep**, **Set as wallpaper** and Save. A kept copy stays even if the mail is deleted or a D-Mail erases it from this worldline. *Set as wallpaper* is for this chat only; Settings → Wallpaper shows it and can stop using it, and picking any other wallpaper replaces it.
