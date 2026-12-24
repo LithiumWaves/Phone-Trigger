@@ -20,6 +20,7 @@ SillyTavern extension that recreates the Steins;Gate **Phone Trigger** loop: ope
 - **Divergence meter** — per-chat divergence picked by the AI for each D-Mail; choose the **Original** cutscene (default) or a **Progressive** nixie-tube remake that lands on the new value (asked once on first boot); meter on the phone home screen The D-Mail ends in a **worldline vertigo**: the picture swims, sways and splits into double vision as reality shifts.
 - **Reduce flashing** — photosensitivity option, asked on first boot (Menu → System): softer lightning, cutscene flashes and vertigo, dimmer clips; also follows your system's reduced-motion setting
 - **Strong Apply** — optional lorebook (pick which book) + optional smooth character-card rewrite (confirm screens; no chat paste, no worldline block dump)
+- **Card history** — before a D-Mail or D-RINE rewrites a card, a copy of the whole card is kept (Menu → D-Mail → Card history): roll back to any of them whenever you want, or make one a proper new character in your list
 - **Call memory** — persist finished calls; optional inject; summarize on hang-up (or per-call Σ) for token-friendly recollection
 - **Do not reply** — compose toggle skips the AI reply so mail threads do not loop
 - **Notifications** — Steins;Gate-styled mail alerts + chip unread badge
@@ -38,7 +39,7 @@ SillyTavern extension that recreates the Steins;Gate **Phone Trigger** loop: ope
 - **Undoing D-Mails** — a D-Mail that contradicts an earlier one cancels it and the meter goes back
 - **Worldline map** — every D-Mail, undo and leap on an oscilloscope-style chart of attractor fields; **Add by hand** (in its log) adds a D-Mail fact without moving the meter; a worldline shift without a fact, either *now* (the meter moves) or *earlier*, slotted in after any point on the timeline while the meter stays put; or the chat's starting point. Hand-added entries can be removed with ×
 - **Convergence & milestones** — outcomes the worldline keeps reaching; field crossings and a target reading
-- **RINE** — a chat messenger app: one-on-one and group chats with the people in your address book in short bubbles (typing dots, Read, stamps — built-in or your own PNGs); characters text you on their own and from the main chat, the story remembers it, and D-RINE sends D-Mails from it
+- **RINE** — a chat messenger app: one-on-one and group chats with the people in your address book in short bubbles (typing dots, Read, stamps — built-in or your own PNGs); characters text you on their own and from the main chat, the story remembers it, and D-RINE sends D-Mails from it. **Hold a contact** (or right-click it) to pick their profile picture: their character card picture (moved and zoomed inside the circle), the first letter of their name, or a picture you upload and crop. **Force a RINE** with the faint signal bars in RINE's top bar (or hold its title): pick who writes and what about — on the chats list it arrives in your latest chat with them, inside a chat (groups too) it arrives there; or `/forcerine Name guidance`
 - **@channel** — an anonymous textboard app where characters post too
 - **Address book** — per chat: pick who starts in your phone, save them under your own names (the story keeps real names), add the rest later from their mail or call; each contact can have its own ringtone and mail tone
 - **Data folder** — every photo sent or received by mail; keep copies that survive deletion and worldline shifts, or make one the chat's wallpaper
@@ -72,7 +73,8 @@ SillyTavern extension that recreates the Steins;Gate **Phone Trigger** loop: ope
 | `/board [name]` (`/atchannel`) | Open @channel (optionally a board, e.g. `/board occult`) |
 | `/fakecall [who]` | Take a fake call |
 | `/tips` | Open the TIPS glossary |
-| `/cardundo [name]` | Undo Phone Trigger's last rewrite of a character card |
+| `/cardundo [name]` | Roll a character card back to before Phone Trigger's last rewrite |
+| `/forcerine <name> [guidance]` (`/rineforce`) | Make a character RINE you now |
 | `/labmem [name number title]` | List lab members, or set one (`/labmem Kurisu 4 Assistant`) |
 
 ## Character mail

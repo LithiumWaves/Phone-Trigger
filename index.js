@@ -1378,6 +1378,51 @@ function registerSlashCommands() {
         }));
     }
 
+    // /forcerine Name guidance… — a character RINEs you now
+    Parser.addCommandObject(SlashCommand.fromProps({
+        name: 'forcerine',
+        callback: async (_named, unnamed) => {
+            if (!getSettings().enableSlashCommand) {
+                return 'Phone slash commands disabled';
+            }
+            const { rineOn } = await import('./lib/rineStore.js');
+            if (!rineOn()) {
+                return 'RINE is off in this chat';
+            }
+            const { rineContacts, forceRine, rineName } = await import('./lib/rine.js');
+            const text = String(unnamed || '').trim();
+            const people = rineContacts().filter((c) => !String(c.key).startsWith('mp:'));
+            // The longest name (real or as saved on your phone) that starts the text wins.
+            const names = people.flatMap((c) => [{ c, n: c.name }, { c, n: rineName(c.key, c.name) }])
+                .sort((a, b) => b.n.length - a.n.length);
+            const hit = names.find((x) => x.n && text.toLowerCase().startsWith(x.n.toLowerCase()))
+                || names.find((x) => x.n && x.n.toLowerCase().split(/\s+/)[0] === text.toLowerCase().split(/\s+/)[0]);
+            if (!hit) {
+                toast('Who? /forcerine <name on your RINE> [guidance]', 'warning', 'RINE');
+                return '';
+            }
+            const guidance = text.toLowerCase().startsWith(hit.n.toLowerCase())
+                ? text.slice(hit.n.length).trim()
+                : text.split(/\s+/).slice(1).join(' ');
+            try {
+                await forceRine(hit.c, { guidance });
+                return `${rineName(hit.c.key, hit.c.name)} sent you a RINE`;
+            } catch (err) {
+                toast(err?.message || 'RINE failed', 'error', 'RINE');
+                return '';
+            }
+        },
+        aliases: ['rineforce'],
+        unnamedArgumentList: SlashCommandArgument?.fromProps ? [
+            SlashCommandArgument.fromProps({
+                description: 'Name on your RINE, then optional guidance',
+                typeList: [ARGUMENT_TYPE.STRING],
+                isRequired: true,
+            }),
+        ] : [],
+        helpString: 'Make a character send you a RINE now. /forcerine Name optional guidance',
+    }));
+
     Parser.addCommandObject(SlashCommand.fromProps({
         name: 'mailsend',
         callback: async (namedArgs, unnamedArgs) => {

@@ -10977,3 +10977,101 @@ body.pt-no-msg-stamps .pt-story-stamp {
 .pt-rn-dform #pt-rn-dname { flex: 1 1 40%; }
 .pt-rn-dcount { flex: 0 0 auto; color: #6b7570; font: 9px ui-monospace, monospace; }
 .pt-rn-dsend.pt-rn-btn { width: auto; margin: 0; padding: 3px 6px; white-space: nowrap; }
+
+/* —— RINE profile pictures (hold a contact) —— */
+.pt-rn-av-img { position: relative; overflow: hidden; background: hsl(var(--pt-rn-hue, 140) 30% 70%); }
+.pt-rn-av-img img {
+    position: absolute;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    pointer-events: none;
+    user-select: none;
+}
+.pt-rn-avhold { display: inline-flex; flex: 0 0 auto; }
+.pt-rn-chat[data-hold], .pt-rn-avhold, .pt-rn-member[data-hold], .pt-rn-holdtitle {
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+}
+.pt-rn-avopts { display: flex; gap: 4px; margin: 2px 0 4px; }
+.pt-rn-avopt {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    min-width: 0;
+    margin: 0;
+    padding: 4px 2px 3px;
+    border: 1px solid #c9cfcb;
+    border-radius: 6px;
+    background: #fff;
+    color: #1d1f1e;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+.pt-rn-avopt .pt-rn-av { width: 28px; height: 28px; font-size: 13px; }
+.pt-rn-avopt small { color: #8a948f; font-weight: 400; font-size: 8.5px; }
+.pt-rn-avopt.pt-on { border-color: var(--pt-rn-green); background: #eaf6ee; box-shadow: inset 0 0 0 1px var(--pt-rn-green); }
+.pt-rn-avopt:disabled { cursor: default; opacity: 0.5; }
+.pt-rn-av-add { background: #dfe4e1; color: #6b7570; }
+.pt-rn-crop {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    margin: 2px 0;
+    -webkit-user-select: none;
+    user-select: none;
+}
+.pt-rn-crop-stage {
+    padding: 5px;
+    border-radius: 8px;
+    background: repeating-conic-gradient(#e9ecea 0% 25%, #f6f7f6 0% 50%) 0 0 / 12px 12px;
+}
+.pt-rn-crop-ring.pt-rn-av {
+    width: 96px;
+    height: 96px;
+    box-shadow: 0 0 0 2px #fff, 0 0 0 3px var(--pt-rn-green);
+    cursor: grab;
+    touch-action: none;
+}
+.pt-rn-crop-ring:active { cursor: grabbing; }
+.pt-rn-crop-zoom { display: flex; align-items: center; gap: 4px; width: 100%; color: #6b7570; }
+.pt-rn-crop-zoom input { flex: 1 1 auto; min-width: 0; accent-color: var(--pt-rn-green); }
+.pt-rn-crop-hint { color: #8a948f; font-size: 8.5px; text-align: center; }
+.pt-rn-upload { text-align: center; }
+.pt-rn-avbtn { display: flex; align-items: center; justify-content: center; gap: 5px; }
+.pt-rn-avbtn .pt-rn-av { width: 16px; height: 16px; font-size: 8px; }
+
+/* —— Force a RINE (signal bars in the RINE bar) —— */
+.pt-rn-bar .pt-rn-signal { margin: 0 3px; filter: brightness(2.4); opacity: 0.45; }
+.pt-rn-force {
+    flex: 0 0 auto;
+    padding: 5px 8px 7px;
+    border-bottom: 1px solid #d5dbd7;
+    background: #eef3f0;
+}
+.pt-rn-force .pt-rn-field { margin-bottom: 4px; }
+.pt-rn-force select, .pt-rn-force textarea {
+    padding: 2px 5px;
+    border: 1px solid #c9cfcb;
+    border-radius: 4px;
+    background: #fff;
+    color: #1d1f1e;
+    font: inherit;
+    font-size: 10.5px;
+}
+.pt-rn-force select { height: 22px; }
+.pt-rn-force textarea { resize: vertical; min-height: 30px; }
+.pt-rn-force .pt-rn-btn { margin-top: 2px; }
+
+.pp-ch-btns { display: inline-flex; flex-wrap: wrap; gap: 4px; }
+.pp-ch-other { color: inherit; opacity: 0.7; }
+.pp-ch-actions .menu_button,
+.pp-ch-btns .menu_button { width: auto; margin: 0; padding: 3px 8px; white-space: nowrap; }
+.pp-ch-head > span:first-child { flex: 1 1 auto; min-width: 0; }
