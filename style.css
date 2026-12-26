@@ -12124,3 +12124,143 @@ dialog.pp-menu button.pp-sg-half.pp-sg-on {
 }
 
 .pt-rn-stop { color: #d23a3a; }
+
+/* RINE stamps: hold one, tap others, hide them from chats */
+.pt-rn-sf-list li { -webkit-touch-callout: none; user-select: none; }
+.pt-rn-sf-picking li { cursor: pointer; }
+.pt-rn-sf-picking li:focus-visible { outline: 2px solid #3a83c6; outline-offset: -2px; }
+.pt-rn-sf-on { background: rgba(58, 131, 198, 0.12); }
+.pt-rn-sf-hidden .pt-rn-sf-img { opacity: 0.35; filter: grayscale(1); }
+.pt-rn-sf-hidden .pt-rn-sf-text { opacity: 0.6; }
+
+.pt-rn-sf-tag {
+    margin-left: 4px;
+    padding: 0 4px;
+    border-radius: 6px;
+    background: rgba(128, 128, 128, 0.2);
+    font-size: 7px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 1.5;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    vertical-align: middle;
+}
+
+.pt-rn-sf-check {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    width: 14px;
+    height: 14px;
+    border: 1.5px solid #8a9590;
+    border-radius: 50%;
+    color: #fff;
+    font-size: 9px;
+    line-height: 1;
+}
+
+.pt-rn-sf-on .pt-rn-sf-check {
+    border-color: #3a83c6;
+    background: #3a83c6;
+}
+
+.pt-rn-sf-hint { padding: 2px 2px 5px; color: #6b7570; font-size: 8.5px; }
+
+.pt-rn-sf-bar {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-bottom: 4px;
+    padding: 4px 5px;
+    border-radius: 8px;
+    background: #2d4f73;
+    color: #fff;
+}
+
+.pt-rn-sf-count { flex: 1 1 auto; font-size: 9px; font-weight: 600; }
+
+.pt-rn-sf-act {
+    padding: 3px 8px;
+    border: 0;
+    border-radius: 7px;
+    background: #fff;
+    color: #2d4f73;
+    font-family: inherit;
+    font-size: 9px;
+    font-weight: 600;
+    line-height: 1.2;
+    cursor: pointer;
+}
+
+.pt-rn-sf-act:disabled { opacity: 0.4; cursor: default; }
+.pt-rn-sf-act-ghost { background: transparent; color: #dce8f5; }
+
+/* RINE notification: a lit pill with the RINE mark (in-game style), in the phone's blue */
+.pp-toast.pp-toast-rine {
+    align-self: flex-end;
+    overflow: visible;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: none;
+    box-shadow: none;
+}
+
+body:has(#pp-phone-root.pp-pos-left) .pp-toast.pp-toast-rine { align-self: flex-start; }
+
+.pp-rine-pill {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 92px;
+    max-width: 260px;
+    height: 46px;
+    box-sizing: border-box;
+    padding: 0 18px 0 16px;
+    border: 3px solid #3d8de0;
+    border-radius: 999px;
+    background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0) 42%),
+        repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.05) 0 1px, transparent 1px 3px),
+        linear-gradient(180deg, rgba(42, 58, 82, 0.94), rgba(14, 22, 36, 0.96));
+    box-shadow:
+        0 0 0 1px rgba(8, 20, 40, 0.8),
+        0 0 14px rgba(61, 141, 224, 0.55),
+        inset 0 0 0 1px rgba(160, 205, 255, 0.35),
+        inset 0 2px 6px rgba(0, 0, 0, 0.5),
+        0 10px 22px rgba(0, 0, 0, 0.4);
+}
+
+.pp-rine-pill-mark {
+    flex: 0 0 auto;
+    width: 30px;
+    height: 27px;
+    margin: auto;
+    filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.5));
+}
+
+.pp-rine-pill-who {
+    overflow: hidden;
+    color: #dcebff;
+    font: 600 12px/1.2 var(--pp-font);
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+}
+
+.pp-toast-rine.pp-toast-clickable:hover .pp-rine-pill {
+    border-color: #6fb0f5;
+    box-shadow:
+        0 0 0 1px rgba(8, 20, 40, 0.8),
+        0 0 20px rgba(111, 176, 245, 0.7),
+        inset 0 0 0 1px rgba(160, 205, 255, 0.45),
+        inset 0 2px 6px rgba(0, 0, 0, 0.5),
+        0 10px 22px rgba(0, 0, 0, 0.4);
+}
