@@ -12125,3 +12125,15 @@ dialog.pp-menu button.pp-sg-half.pp-sg-on {
     .pt-rn-sheetwrap,
     .pt-rn-sheet { animation: none; }
 }
+
+/* RINE: stop a reply (waiting or being written) */
+.pt-rn-stop i {
+    display: block;
+    width: 0.55em;
+    height: 0.55em;
+    margin: auto;
+    border-radius: 2px;
+    background: currentColor;
+}
+
+.pt-rn-stop { color: #d23a3a; }
