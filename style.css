@@ -12312,3 +12312,27 @@ body:has(#pp-phone-root.pp-pos-left) .pp-toast.pp-toast-rine { align-self: flex-
 
 /* Classic mail theme: compose toggles read on the white screen (flip phone and smartphones) */
 .pp-phone[data-mail-theme="classic"] .pp-view-mail .pp-toggle-title { color: var(--pp-lcd-fg); }
+
+/* Clock: tell the AI the story time */
+.pp-sclock-ai {
+    justify-self: stretch;
+    padding: 5px 8px;
+    border: 1px solid color-mix(in srgb, var(--pp-lcd-fg) 30%, transparent);
+    border-radius: 4px;
+    background: transparent;
+    color: var(--pp-lcd-dim);
+    font: 600 9px/1.2 var(--pp-font);
+    letter-spacing: 0.04em;
+    cursor: pointer;
+}
+
+.pp-sclock-ai.pp-on {
+    border-color: color-mix(in srgb, var(--pp-accent, #7eb6ff) 70%, transparent);
+    background: color-mix(in srgb, var(--pp-accent, #7eb6ff) 18%, transparent);
+    color: var(--pp-lcd-fg);
+}
+
+.pp-sclock-ai:focus-visible { outline: 2px solid var(--pp-accent, #7eb6ff); outline-offset: 1px; }
+
+.pp-clock-now { margin: 2px 0 4px; font-size: 0.85em; opacity: 0.8; }
+.pp-clock-now:empty { display: none; }

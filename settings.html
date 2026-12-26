@@ -834,11 +834,16 @@
                             <span>Story time on chat messages</span>
                         </label>
                         <small>Shown beside the real timestamp. Messages from before the clock was set have none.</small>
+                    </div>
+                    <h3 class="pp-menu-sub">Tell the AI</h3>
+                    <div class="pp-settings-block">
                         <label>
                             <input id="pp_clock_inject" type="checkbox" />
-                            <span>Tell the AI the story time</span>
+                            <span>Send the story date and time with every prompt</span>
                         </label>
-                        <label for="pp_clock_depth">Inject depth</label>
+                        <small>Characters then know the day, the hour and the part of the day (morning, evening…). Goes into the chat before every reply (refreshed each time), and into mail, call and RINE prompts. Without a story time set, it sends the real date and time.</small>
+                        <div class="pp-clock-now" id="pp_clock_now" aria-live="polite"></div>
+                        <label for="pp_clock_depth">Inject depth (chat)</label>
                         <input id="pp_clock_depth" type="number" min="0" max="99" step="1" class="text_pole" />
                     </div>
             </section>
