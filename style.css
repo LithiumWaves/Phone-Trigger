@@ -11088,3 +11088,405 @@ body.pt-no-msg-stamps .pt-story-stamp {
 .pp-ch-actions .menu_button,
 .pp-ch-btns .menu_button { width: auto; margin: 0; padding: 3px 8px; white-space: nowrap; }
 .pp-ch-head > span:first-child { flex: 1 1 auto; min-width: 0; }
+
+/* —— SG0: Okabe's red smartphone (Steins;Gate 0) — touch body in a bumper frame —— */
+.pp-phone[data-body="touch"][data-crown="bumper"] {
+    --pp-view-h: calc(var(--pp-phone-w) * 1.52);
+}
+
+.pp-phone[data-crown="bumper"] .pp-lid-face {
+    padding: 0 5.6% 4.6%;
+    border-radius: 20px;
+    background:
+        linear-gradient(90deg, rgba(0, 0, 0, 0.18), transparent 7%, transparent 93%, rgba(0, 0, 0, 0.22)),
+        linear-gradient(180deg, var(--pp-red-bright) 0%, var(--pp-red) 30%, var(--pp-red-deep) 100%);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.4),
+        inset 0 -2px 0 rgba(0, 0, 0, 0.25),
+        0 0 0 1px var(--pp-red-edge),
+        0 16px 34px rgba(0, 0, 0, 0.5);
+}
+
+/* Side keys on the right edge */
+.pp-phone[data-crown="bumper"] .pp-lid-face::after {
+    content: '';
+    position: absolute;
+    top: 21%;
+    right: calc(var(--pp-phone-w) * -0.016);
+    width: calc(var(--pp-phone-w) * 0.022);
+    height: 13%;
+    border-radius: 0 3px 3px 0;
+    background: linear-gradient(90deg, var(--pp-red-deep), var(--pp-red-bright));
+    box-shadow: 0 calc(var(--pp-phone-w) * 0.22) 0 var(--pp-red-deep), 0 0 0 1px var(--pp-red-edge);
+}
+
+/* Bumper corners: darker L-caps standing proud of the frame */
+.pp-bumper {
+    position: absolute;
+    z-index: 2;
+    width: calc(var(--pp-phone-w) * 0.15);
+    height: calc(var(--pp-phone-w) * 0.15);
+    border: calc(var(--pp-phone-w) * 0.03) solid var(--pp-red-deep);
+    pointer-events: none;
+    filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.45));
+}
+
+.pp-bumper::after {
+    content: '';
+    position: absolute;
+    inset: calc(var(--pp-phone-w) * -0.03);
+    border-radius: inherit;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.pp-bumper-tl { top: -3px; left: -3px; border-right: 0; border-bottom: 0; border-top-left-radius: 22px; }
+.pp-bumper-tr { top: -3px; right: -3px; border-left: 0; border-bottom: 0; border-top-right-radius: 22px; }
+.pp-bumper-bl { bottom: -3px; left: -3px; border-right: 0; border-top: 0; border-bottom-left-radius: 22px; }
+.pp-bumper-br { bottom: -3px; right: -3px; border-left: 0; border-top: 0; border-bottom-right-radius: 22px; }
+
+/* Earpiece: a black slot across the top, camera to its left */
+.pp-phone[data-crown="bumper"] .pp-ear-row {
+    height: calc(var(--pp-phone-w) * 0.1);
+}
+
+.pp-phone[data-crown="bumper"] .pp-earpiece {
+    width: 30%;
+    height: 22%;
+    background: #0b0b0c;
+    box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.8), 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+
+.pp-phone[data-crown="bumper"] .pp-earpiece span { display: none; }
+
+.pp-phone[data-crown="bumper"] .pp-cam {
+    left: 27%;
+    width: calc(var(--pp-phone-w) * 0.026);
+    background: radial-gradient(circle at 45% 40%, #3a4a66 0 18%, #08090b 30% 100%);
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.6), 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+/* Black glass, running down into the chin */
+.pp-phone[data-crown="bumper"] .pp-screen {
+    padding: 1.8% 1.8% 0;
+    border-radius: 8px;
+    background: linear-gradient(180deg, #121214, #060607);
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.pp-phone[data-crown="bumper"] .pp-lcd {
+    border-radius: 1px;
+    box-shadow: none;
+}
+
+.pp-phone[data-crown="bumper"] .pp-chin {
+    height: calc(var(--pp-phone-w) * 0.16);
+    margin: 0 -1.8%;
+    border-radius: 0 0 8px 8px;
+    background: linear-gradient(180deg, #0d0d0f, #050506);
+}
+
+/* Round home button: red centre in a silver ring */
+.pp-phone[data-crown="bumper"] .pp-home-btn {
+    width: calc(var(--pp-phone-w) * 0.1);
+    border: calc(var(--pp-phone-w) * 0.009) solid #c7c9cd;
+    background: radial-gradient(circle at 50% 35%, var(--pp-red-bright), var(--pp-red-deep) 75%);
+    box-shadow: 0 0 0 1px #000, inset 0 1px 2px rgba(255, 255, 255, 0.35), inset 0 -2px 3px rgba(0, 0, 0, 0.45);
+}
+
+/* Status bar: black, orange Xp mark on the left, signal and battery on the right */
+.pp-phone[data-crown="bumper"] .pp-status {
+    gap: 5px;
+    justify-content: flex-start;
+    padding: 2px 5px;
+    background: #000;
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+}
+
+.pp-phone[data-crown="bumper"] .pp-status::before {
+    content: 'Xp';
+    order: 0;
+    font: italic 900 9px/1 "Arial Black", "Helvetica Neue", Arial, sans-serif;
+    letter-spacing: -0.06em;
+    background: linear-gradient(180deg, #ffd23e, #ff7a12 70%, #e8460c);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.pp-phone[data-crown="bumper"] #pp-clock { order: 1; margin-left: auto; }
+.pp-phone[data-crown="bumper"] .pp-signal { order: 2; color: #9fe3ff; }
+.pp-phone[data-crown="bumper"] .pp-batt { order: 3; color: #9fe3ff; }
+.pp-phone[data-crown="bumper"] .pp-softbar { background: #050506; }
+
+/* ==========================================================================
+   RINE — in-game look (Steins;Gate 0): silver header with the members' square
+   pictures, pale blue backdrop, names over white tailed bubbles, reader
+   thumbnails under each message, grey input bar with round buttons, and the
+   "RINE · DARU Application" footer.
+   ========================================================================== */
+.pt-rn {
+    --pt-rn-green: #3a83c6;
+    --pt-rn-ink: #1f2830;
+    background: #eaf0f4;
+    font: 400 10.5px/1.38 "Segoe UI", "Hiragino Kaku Gothic Pro", "Meiryo", system-ui, sans-serif;
+}
+
+.pt-rn-bar,
+.pt-rn-in-chat .pt-rn-bar {
+    gap: 3px;
+    min-height: 27px;
+    padding: 0 3px 0 6px;
+    border-bottom: 1px solid #8f99a3;
+    background: linear-gradient(180deg, #f7f8f9 0%, #e1e5e8 50%, #cbd0d5 100%);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
+    color: #28323c;
+}
+
+.pt-rn-in-chat .pt-rn-bar { padding-left: 0; }
+
+.pt-rn-title {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 10.5px;
+}
+
+.pt-rn-title-text {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.pt-rn-title-text small { color: #5c6874; }
+.pt-rn-ico { color: #4c5864; }
+.pt-rn-ico:hover, .pt-rn-ico:focus-visible { background: rgba(0, 0, 0, 0.07); }
+.pt-rn-bar .pt-rn-signal { filter: none; opacity: 0.5; }
+.pt-rn-bar .pt-rn-tag { background: #1b2a1f; }
+
+.pt-rn-svg {
+    display: inline-block;
+    width: 15px;
+    height: 15px;
+    fill: currentColor;
+    vertical-align: middle;
+}
+
+/* The wordmark: an outlined box, as on the game's footer */
+.pt-rn-logo {
+    display: inline-block;
+    padding: 1px 4px 0;
+    border: 1.5px solid #66717c;
+    border-radius: 2px;
+    background: linear-gradient(180deg, #ffffff, #dfe3e7);
+    color: #4d5965;
+    font: 800 9px/1.2 "Arial Black", "Segoe UI", sans-serif;
+    letter-spacing: 0.14em;
+}
+
+.pt-rn-foot {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 3px 6px;
+    border-top: 1px solid #a5aeb6;
+    background: linear-gradient(180deg, #eceff1, #d3d8dc);
+}
+
+.pt-rn-foot .pt-rn-logo { font-size: 8px; }
+
+.pt-rn-daru {
+    color: #56616c;
+    font: 700 7px/1 "Segoe UI", sans-serif;
+    letter-spacing: 0.1em;
+}
+
+.pt-rn-daru i { font-style: normal; color: #3a83c6; letter-spacing: -0.05em; }
+
+/* Square pictures */
+.pt-rn-av,
+.pt-rn-av-img {
+    border-radius: 3px;
+    box-shadow: 0 0 0 1px #fff, 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+.pt-rn-heads { display: inline-flex; flex: 0 0 auto; gap: 3px; }
+.pt-rn-heads .pt-rn-av { width: 19px; height: 19px; font-size: 9px; }
+.pt-rn-heads-more { align-self: center; color: #5c6874; font-size: 8px; }
+.pt-rn-av-mini, .pt-rn-msg .pt-rn-av.pt-rn-av-mini { width: 11px; height: 11px; font-size: 6px; border-radius: 2px; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.9); }
+.pt-rn-crop-ring.pt-rn-av { border-radius: 10px; }
+
+/* Lists */
+.pt-rn-chat { border-bottom: 1px solid #d6dee5; background: rgba(255, 255, 255, 0.55); }
+.pt-rn-chat:hover, .pt-rn-chat:focus-visible { background: #dde9f3; }
+.pt-rn-chat .pt-rn-av { width: 28px; height: 28px; font-size: 12px; }
+.pt-rn-unread { background: #e0453a; }
+.pt-rn-sec { border-bottom: 1px solid #cfd8df; background: #dfe6ec; color: #4b5864; }
+.pt-rn-pinned { border-bottom: 1px solid #b9c4cd; }
+
+/* Conversation */
+.pt-rn-msgs { padding: 6px 6px 10px; background-color: #c9d9e6; }
+
+.pt-rn-day span { background: rgba(58, 78, 98, 0.4); }
+
+.pt-rn-msg { gap: 5px; margin-top: 3px; }
+.pt-rn-msg.pt-rn-first { margin-top: 8px; }
+.pt-rn-msg .pt-rn-av { width: 26px; height: 26px; font-size: 11px; }
+.pt-rn-av-gap { width: 26px; }
+.pt-rn-mine { flex-direction: row-reverse; justify-content: flex-start; }
+.pt-rn-col { max-width: 74%; }
+
+.pt-rn-from {
+    margin: 0 0 2px 5px;
+    color: #24323f;
+    font-size: 9px;
+    font-weight: 600;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+.pt-rn-mine .pt-rn-from { margin: 0 5px 2px 0; text-align: right; }
+
+.pt-rn-bubble {
+    margin: 0 0 0 5px;
+    padding: 5px 8px;
+    border-radius: 7px;
+    background: #fff;
+    color: var(--pt-rn-ink);
+    font-size: 11px;
+    box-shadow: 0 1px 1.5px rgba(0, 0, 0, 0.28);
+}
+
+.pt-rn-mine .pt-rn-bubble { margin: 0 5px 0 0; background: #fff; }
+.pt-rn-theirs.pt-rn-first .pt-rn-bubble { border-top-left-radius: 7px; }
+.pt-rn-mine.pt-rn-first .pt-rn-bubble { border-top-right-radius: 7px; }
+
+/* The tail, pointing at the sender's picture */
+.pt-rn-first .pt-rn-bubble::before {
+    content: '';
+    position: absolute;
+    top: 6px;
+    width: 0;
+    height: 0;
+    border: 5px solid transparent;
+}
+
+.pt-rn-theirs.pt-rn-first .pt-rn-bubble::before { left: -9px; border-right-color: #fff; filter: drop-shadow(-1px 1px 0.5px rgba(0, 0, 0, 0.12)); }
+.pt-rn-mine.pt-rn-first .pt-rn-bubble::before { right: -9px; border-left-color: #fff; filter: drop-shadow(1px 1px 0.5px rgba(0, 0, 0, 0.12)); }
+.pt-rn-theirs.pt-rn-first .pt-rn-bubble.pt-rn-drine::before { border-right-color: #142118; }
+.pt-rn-mine.pt-rn-first .pt-rn-bubble.pt-rn-drine::before { border-left-color: #142118; }
+.pt-rn-dots::before { display: none; }
+
+.pt-rn-stampwrap { margin: 0 5px; }
+.pt-rn-stamp { width: 78px; height: 78px; filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.25)); }
+
+/* Reader thumbnails (who has read it) and the time, under the message */
+.pt-rn-reads {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 2px;
+    min-height: 11px;
+    margin: 2px 0 0;
+    padding: 0 5px;
+}
+
+.pt-rn-mine .pt-rn-reads { justify-content: flex-start; flex-direction: row-reverse; }
+.pt-rn-reads .pt-rn-time { margin: 0 2px; color: #4a5966; font-size: 7.5px; text-shadow: 0 1px 0 rgba(255, 255, 255, 0.6); }
+
+/* On a dark wallpaper the names, times and dividers go light */
+.pt-rn-msgs[data-dark] .pt-rn-from,
+.pt-rn-msgs[data-dark] .pt-rn-reads .pt-rn-time,
+.pt-rn-msgs[data-dark] .pt-rn-empty { color: #eef3f7; text-shadow: 0 1px 1px rgba(0, 0, 0, 0.6); }
+
+/* Input bar */
+.pt-rn-compose {
+    gap: 5px;
+    padding: 4px 5px;
+    border-top: 1px solid #9ea7af;
+    background: linear-gradient(180deg, #e9ecef, #cdd2d7);
+}
+
+.pt-rn-compose input {
+    height: 22px;
+    border: 1px solid #a7b0b8;
+    border-radius: 3px;
+    background: #fff;
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.12);
+}
+
+.pt-rn-compose input:focus { border-color: #3a83c6; }
+
+.pt-rn-round {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    margin: 0;
+    padding: 0;
+    border: 1px solid #919ba4;
+    border-radius: 50%;
+    background: linear-gradient(180deg, #ffffff, #dde2e6);
+    box-shadow: 0 1px 1px rgba(0, 0, 0, 0.2);
+    color: #5d6973;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.pt-rn-round .pt-rn-svg { width: 15px; height: 15px; }
+.pt-rn-round.pt-on, .pt-rn-round:active { color: #3a83c6; background: linear-gradient(180deg, #e8f1f9, #cfdeeb); }
+.pt-rn-send.pt-rn-round { color: #3a83c6; }
+.pt-rn-send.pt-rn-round .pt-rn-svg { width: 12px; height: 12px; margin-left: 1px; }
+
+.pt-rn-drawer { border-top: 1px solid #b2bbc3; background: #f3f6f8; }
+
+/* Chat settings → Wallpaper */
+.pt-rn-walls {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px;
+    margin: 2px 0 2px;
+}
+
+.pt-rn-wall {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    aspect-ratio: 3 / 4;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid #a9b3bc;
+    border-radius: 4px;
+    color: #2a3540;
+    font: inherit;
+    cursor: pointer;
+}
+
+.pt-rn-wall span {
+    width: 100%;
+    padding: 1px 0;
+    background: rgba(255, 255, 255, 0.78);
+    font-size: 7.5px;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.pt-rn-wall.pt-on { border-color: #3a83c6; box-shadow: 0 0 0 2px #3a83c6; }
+
+.pt-rn-wall-add {
+    justify-content: center;
+    border-style: dashed;
+    background: #f4f6f8;
+    color: #6b7782;
+    font-size: 16px;
+}
+
+.pt-rn-wall-add span { position: absolute; bottom: 0; background: transparent; }
+.pt-rn-sec small { color: #75818c; }

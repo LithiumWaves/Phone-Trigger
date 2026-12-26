@@ -1071,7 +1071,18 @@
                             <option value="2">Fast</option>
                             <option value="0">Instant</option>
                         </select>
-                        <small>Replies are written like mail: <b>Mail → Write mail like a regular chat message</b> and the OpenRouter backend apply here too.</small>
+                        <label><input id="pp_rine_mode" type="checkbox" /><span>Write RINE like a regular chat message</span></label>
+                        <small>
+                            When on, RINE replies, messages characters start on their own and forced RINEs go through
+                            SillyTavern's normal pipeline, the same as a chat message: your active preset (main prompt,
+                            jailbreak, post-history instructions, prefill), lorebooks / World Info, author's note, the full
+                            character card and the chat history. The RINE prompt is sent as the final instruction, wrapped in
+                            a "pause the roleplay, write only the RINE messages" note. Bigger requests; Main LLM backend only
+                            (with OpenRouter, set under Mail, the RINE prompt is used alone). If it comes back empty, the RINE
+                            prompt alone is tried. When off, only the RINE prompt (with the character cards and example
+                            dialogue) is sent. Separate from the mail setting; until you change it, it follows
+                            <b>Mail → Write mail like a regular chat message</b>.
+                        </small>
                     </div>
                     <div class="pp-settings-block">
                         <label for="pp_rine_tone"><span>RINE tone</span></label>
