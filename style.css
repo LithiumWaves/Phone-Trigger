@@ -12264,3 +12264,35 @@ body:has(#pp-phone-root.pp-pos-left) .pp-toast.pp-toast-rine { align-self: flex-
         inset 0 2px 6px rgba(0, 0, 0, 0.5),
         0 10px 22px rgba(0, 0, 0, 0.4);
 }
+
+/* Worldline map → Shift: what caused it (D-Mail / something else) */
+.pt-wm-seg {
+    display: flex;
+    overflow: hidden;
+    border: 1px solid rgba(255, 170, 90, 0.4);
+    border-radius: 4px;
+}
+
+.pt-wm-seg-btn {
+    flex: 1;
+    padding: 7px 8px;
+    border: 0;
+    background: rgba(20, 14, 10, 0.6);
+    color: #9fb4d6;
+    font: 600 10.5px/1 "IBM Plex Mono", Consolas, monospace;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+.pt-wm-seg-btn + .pt-wm-seg-btn { border-left: 1px solid rgba(255, 170, 90, 0.3); }
+.pt-wm-seg-btn:hover { color: #ffd6a8; }
+
+.pt-wm-seg-btn[aria-checked="true"] {
+    background: linear-gradient(180deg, rgba(255, 140, 50, 0.38), rgba(170, 70, 15, 0.38));
+    color: #ffe2c2;
+    box-shadow: inset 0 0 10px rgba(255, 140, 50, 0.25);
+}
+
+.pt-wm-seg-btn:focus-visible { outline: 2px solid #ffb36b; outline-offset: -2px; }
+.pt-wm-shift-field[hidden] { display: none; }
