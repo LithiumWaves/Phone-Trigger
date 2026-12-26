@@ -11076,134 +11076,109 @@ body.pt-no-msg-stamps .pt-story-stamp {
 .pp-ch-btns .menu_button { width: auto; margin: 0; padding: 3px 8px; white-space: nowrap; }
 .pp-ch-head > span:first-child { flex: 1 1 auto; min-width: 0; }
 
-/* —— SG0: Okabe's red smartphone (Steins;Gate 0) — touch body in a bumper frame —— */
+/* —— Okabe's SG-001 smartphone (Steins;Gate 0): a touch body in the bumper frame ——
+   Angular caps on the four corners, brown panels between them, a speaker grille in each
+   lower cap, the round home button, a lip under it and the strap knob; the frame itself is
+   drawn by lib/smartphone.js bumperFrameHtml (top 362×80, bottom 362×92 units). */
 .pp-phone[data-body="touch"][data-crown="bumper"] {
-    --pp-view-h: calc(var(--pp-phone-w) * 1.52);
+    --pp-sg-top: calc(var(--pp-phone-w) * 0.221);
+    --pp-sg-bot: calc(var(--pp-phone-w) * 0.254);
+    --pp-view-h: calc(var(--pp-phone-w) * 1.398);
 }
 
 .pp-phone[data-crown="bumper"] .pp-lid-face {
-    padding: 0 5.6% 4.6%;
-    border-radius: 20px;
+    padding: 0 2.2%;
+    overflow: visible;
+    border-radius: calc(var(--pp-phone-w) * 0.028);
     background:
-        linear-gradient(90deg, rgba(0, 0, 0, 0.18), transparent 7%, transparent 93%, rgba(0, 0, 0, 0.22)),
-        linear-gradient(180deg, var(--pp-red-bright) 0%, var(--pp-red) 30%, var(--pp-red-deep) 100%);
-    box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.4),
-        inset 0 -2px 0 rgba(0, 0, 0, 0.25),
-        0 0 0 1px var(--pp-red-edge),
-        0 16px 34px rgba(0, 0, 0, 0.5);
+        linear-gradient(90deg, #8c8b87 0, #575652 0.9%, var(--pp-red-deep) 2%, var(--pp-red-deep) 97.6%, var(--pp-red-edge) 100%);
+    box-shadow: 0 0 0 1px var(--pp-red-edge), 0 18px 34px rgba(0, 0, 0, 0.5);
 }
 
-/* Side keys on the right edge */
-.pp-phone[data-crown="bumper"] .pp-lid-face::after {
-    content: '';
-    position: absolute;
-    top: 21%;
-    right: calc(var(--pp-phone-w) * -0.016);
-    width: calc(var(--pp-phone-w) * 0.022);
-    height: 13%;
-    border-radius: 0 3px 3px 0;
-    background: linear-gradient(90deg, var(--pp-red-deep), var(--pp-red-bright));
-    box-shadow: 0 calc(var(--pp-phone-w) * 0.22) 0 var(--pp-red-deep), 0 0 0 1px var(--pp-red-edge);
-}
+.pp-phone[data-crown="bumper"] .pp-lid-face::after { content: none; }
 
-/* Bumper corners: darker L-caps standing proud of the frame */
-.pp-bumper {
+.pp-sgf {
     position: absolute;
-    z-index: 2;
-    width: calc(var(--pp-phone-w) * 0.15);
-    height: calc(var(--pp-phone-w) * 0.15);
-    border: calc(var(--pp-phone-w) * 0.03) solid var(--pp-red-deep);
+    left: 0;
+    z-index: 1;
+    display: block;
+    width: 100%;
+    overflow: visible;
     pointer-events: none;
-    filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.45));
 }
 
-.pp-bumper::after {
-    content: '';
-    position: absolute;
-    inset: calc(var(--pp-phone-w) * -0.03);
-    border-radius: inherit;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
-}
+.pp-sgf-top { top: 0; height: var(--pp-sg-top); }
+.pp-sgf-bot { bottom: 0; height: var(--pp-sg-bot); }
+.pp-sgf .pp-sgf-s-hi { stop-color: color-mix(in srgb, var(--pp-red) 78%, #fff); }
+.pp-sgf .pp-sgf-s-cap { stop-color: var(--pp-red); }
+.pp-sgf .pp-sgf-s-capd { stop-color: color-mix(in srgb, var(--pp-red) 82%, #000); }
+.pp-sgf .pp-sgf-s-midhi { stop-color: color-mix(in srgb, var(--pp-red-deep) 88%, #fff); }
+.pp-sgf .pp-sgf-s-mid { stop-color: var(--pp-red-deep); }
+.pp-sgf .pp-sgf-s-midlo { stop-color: color-mix(in srgb, var(--pp-red-deep) 70%, #000); }
+.pp-sgf-metal { fill: #77767a; }
+.pp-sgf-facet { fill: color-mix(in srgb, var(--pp-red-deep) 86%, #fff); }
+.pp-sgf-shadow { fill: none; stroke: color-mix(in srgb, var(--pp-red-edge) 80%, #000); stroke-width: 3; stroke-linecap: round; }
+.pp-sgf-gloss { fill: none; stroke: #fff; stroke-opacity: 0.32; stroke-width: 1.4; stroke-linecap: round; }
+.pp-sgf-cam { fill: #070707; stroke: rgba(255, 255, 255, 0.18); stroke-width: 0.8; }
+.pp-sgf-ear { fill: #0b0b0b; stroke: #6c6c6c; stroke-width: 1.2; }
+.pp-sgf-grille { fill: color-mix(in srgb, var(--pp-red-edge) 70%, #000); }
+.pp-sgf-slot { fill: #080808; }
+.pp-sgf-lip { fill: color-mix(in srgb, var(--pp-red-deep) 72%, #000); }
+.pp-sgf-knob-ring { fill: color-mix(in srgb, var(--pp-red) 70%, #000); }
+.pp-sgf-knob-sleeve { fill: var(--pp-red); stroke: var(--pp-red-edge); stroke-width: 1; }
+.pp-sgf-knob-cap { fill: #141414; stroke: #000; stroke-width: 1; }
+.pp-sgf-knurl { stroke: #4a4a4a; stroke-width: 1.2; }
 
-.pp-bumper-tl { top: -3px; left: -3px; border-right: 0; border-bottom: 0; border-top-left-radius: 22px; }
-.pp-bumper-tr { top: -3px; right: -3px; border-left: 0; border-bottom: 0; border-top-right-radius: 22px; }
-.pp-bumper-bl { bottom: -3px; left: -3px; border-right: 0; border-top: 0; border-bottom-left-radius: 22px; }
-.pp-bumper-br { bottom: -3px; right: -3px; border-left: 0; border-top: 0; border-bottom-right-radius: 22px; }
+/* The frame's top band holds the camera and earpiece (drawn in the SVG) */
+.pp-phone[data-crown="bumper"] .pp-ear-row { height: var(--pp-sg-top); }
+.pp-phone[data-crown="bumper"] .pp-ear-row > * { visibility: hidden; }
 
-/* Earpiece: a black slot across the top, camera to its left */
-.pp-phone[data-crown="bumper"] .pp-ear-row {
-    height: calc(var(--pp-phone-w) * 0.1);
-}
-
-.pp-phone[data-crown="bumper"] .pp-earpiece {
-    width: 30%;
-    height: 22%;
-    background: #0b0b0c;
-    box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.8), 0 1px 0 rgba(255, 255, 255, 0.28);
-}
-
-.pp-phone[data-crown="bumper"] .pp-earpiece span { display: none; }
-
-.pp-phone[data-crown="bumper"] .pp-cam {
-    left: 27%;
-    width: calc(var(--pp-phone-w) * 0.026);
-    background: radial-gradient(circle at 45% 40%, #3a4a66 0 18%, #08090b 30% 100%);
-    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.6), 0 1px 0 rgba(255, 255, 255, 0.3);
-}
-
-/* Black glass, running down into the chin */
+/* Black glass: status bar, screen and dock, with a thin black bezel */
 .pp-phone[data-crown="bumper"] .pp-screen {
-    padding: 1.8% 1.8% 0;
-    border-radius: 8px;
-    background: linear-gradient(180deg, #121214, #060607);
-    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-}
-
-.pp-phone[data-crown="bumper"] .pp-lcd {
-    border-radius: 1px;
+    position: relative;
+    z-index: 2;
+    padding: 0;
+    border-radius: 0;
+    background: transparent;
     box-shadow: none;
 }
 
-.pp-phone[data-crown="bumper"] .pp-chin {
-    height: calc(var(--pp-phone-w) * 0.16);
-    margin: 0 -1.8%;
-    border-radius: 0 0 8px 8px;
-    background: linear-gradient(180deg, #0d0d0f, #050506);
-}
-
-/* Round home button: red centre in a silver ring */
-.pp-phone[data-crown="bumper"] .pp-home-btn {
-    width: calc(var(--pp-phone-w) * 0.1);
-    border: calc(var(--pp-phone-w) * 0.009) solid #c7c9cd;
-    background: radial-gradient(circle at 50% 35%, var(--pp-red-bright), var(--pp-red-deep) 75%);
-    box-shadow: 0 0 0 1px #000, inset 0 1px 2px rgba(255, 255, 255, 0.35), inset 0 -2px 3px rgba(0, 0, 0, 0.45);
-}
-
-/* Status bar: black, orange Xp mark on the left, signal and battery on the right */
-.pp-phone[data-crown="bumper"] .pp-status {
-    gap: 5px;
-    justify-content: flex-start;
-    padding: 2px 5px;
+.pp-phone[data-crown="bumper"] .pp-lcd {
+    border: calc(var(--pp-phone-w) * 0.009) solid #000;
+    border-radius: 3px;
     background: #000;
-    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.6), 0 -1px 0 rgba(255, 255, 255, 0.08);
 }
 
-.pp-phone[data-crown="bumper"] .pp-status::before {
-    content: 'Xp';
-    order: 0;
-    font: italic 900 9px/1 "Arial Black", "Helvetica Neue", Arial, sans-serif;
-    letter-spacing: -0.06em;
-    background: linear-gradient(180deg, #ffd23e, #ff7a12 70%, #e8460c);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+.pp-phone[data-crown="bumper"] .pp-chin {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    height: var(--pp-sg-bot);
+    margin: 0;
+    padding-top: calc(var(--pp-phone-w) * 0.046);
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
 }
 
-.pp-phone[data-crown="bumper"] #pp-clock { order: 1; margin-left: auto; }
-.pp-phone[data-crown="bumper"] .pp-signal { order: 2; color: #9fe3ff; }
-.pp-phone[data-crown="bumper"] .pp-batt { order: 3; color: #9fe3ff; }
-.pp-phone[data-crown="bumper"] .pp-softbar { background: #050506; }
+/* Home button: red centre in a black ring */
+.pp-phone[data-crown="bumper"] .pp-home-btn {
+    position: relative;
+    z-index: 2;
+    width: calc(var(--pp-phone-w) * 0.108);
+    border: calc(var(--pp-phone-w) * 0.012) solid #1c1c1c;
+    background: radial-gradient(circle at 50% 38%, color-mix(in srgb, var(--pp-red-deep) 80%, #fff) 0, var(--pp-red-deep) 45%, color-mix(in srgb, var(--pp-red-deep) 60%, #000) 100%);
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.18), inset 0 1px 2px rgba(255, 255, 255, 0.3), inset 0 -2px 3px rgba(0, 0, 0, 0.45);
+}
+
+/* Status bar: black, the Xp mark and notification icons on the left, blue bars and battery */
+.pp-phone[data-crown="bumper"] .pp-status {
+    background: #000;
+}
+
+.pp-phone[data-crown="bumper"] .pp-sbars,
+.pp-phone[data-crown="bumper"] .pp-sbatt { color: #2aa4ee; fill: #2aa4ee; }
 
 /* ==========================================================================
    RINE — in-game look (Steins;Gate 0): silver header with the members' square
@@ -11477,3 +11452,172 @@ body.pt-no-msg-stamps .pt-story-stamp {
 
 .pt-rn-wall-add span { position: absolute; bottom: 0; background: transparent; }
 .pt-rn-sec small { color: #75818c; }
+
+
+/* ==========================================================================
+   Smartphones (touch body): status icons, the dock, app tiles, home screen
+   ========================================================================== */
+.pp-sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.pp-phone[data-body="touch"] .pp-status {
+    gap: calc(var(--pp-phone-w) * 0.016);
+    justify-content: flex-start;
+    height: calc(var(--pp-phone-w) * 0.072);
+    padding: 0 calc(var(--pp-phone-w) * 0.022);
+    font: 600 calc(var(--pp-phone-w) * 0.036)/1 "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    color: #f0f2f4;
+}
+
+.pp-phone[data-body="touch"] .pp-xp { flex: 0 0 auto; height: calc(var(--pp-phone-w) * 0.046); width: auto; aspect-ratio: 24 / 14; }
+.pp-notes { display: inline-flex; gap: calc(var(--pp-phone-w) * 0.018); align-items: center; }
+.pp-note { display: inline-flex; color: #d9dde2; }
+.pp-note svg { height: calc(var(--pp-phone-w) * 0.036); width: auto; }
+.pp-phone[data-body="touch"] #pp-clock { order: 1; margin-left: auto; }
+.pp-phone[data-body="touch"] .pp-signal { order: 2; display: inline-flex; opacity: 1; }
+.pp-phone[data-body="touch"] .pp-batt { order: 3; display: inline-flex; opacity: 1; }
+.pp-sbars, .pp-sbatt { height: calc(var(--pp-phone-w) * 0.034); width: auto; color: #e9edf1; fill: currentColor; }
+.pp-sbatt { height: calc(var(--pp-phone-w) * 0.036); }
+
+/* The dock: black, Home · Mail · Menu as grey-silver icons */
+.pp-phone[data-body="touch"] .pp-softbar {
+    min-height: calc(var(--pp-phone-w) * 0.124);
+    padding: 0 calc(var(--pp-phone-w) * 0.04);
+    border-top: 1px solid #262626;
+    background: linear-gradient(180deg, #222324 0%, #0b0b0c 55%, #000 100%);
+    color: #c8ccd2;
+}
+
+.pp-phone[data-body="touch"] .pp-softbar span[data-icon] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: calc(var(--pp-phone-w) * 0.012) calc(var(--pp-phone-w) * 0.04);
+    border: 0;
+    background: transparent;
+    color: #b9c0c8;
+    filter: drop-shadow(0 1px 0 rgba(0, 0, 0, 0.8));
+}
+
+.pp-phone[data-body="touch"] .pp-softbar span[data-icon] svg { height: calc(var(--pp-phone-w) * 0.062); width: auto; }
+.pp-phone[data-body="touch"] .pp-softbar span[data-icon]:active { color: #fff; background: rgba(255, 255, 255, 0.08); }
+.pp-phone[data-body="touch"] #pp-soft-center[data-icon] { color: #b9c0c8; }
+.pp-phone[data-body="touch"] #pp-soft-left[data-icon] { justify-self: start; }
+.pp-phone[data-body="touch"] #pp-soft-right[data-icon] { justify-self: end; }
+
+/* App tiles: glossy rounded squares, as on Okabe's phone */
+.pp-tile {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--pp-tile, calc(var(--pp-phone-w) * 0.18));
+    aspect-ratio: 1;
+    overflow: hidden;
+    border-radius: 16%;
+    background: linear-gradient(180deg, var(--t0) 0%, var(--t1) 50%, var(--t2) 100%);
+    box-shadow:
+        inset 0 0 0 1px rgba(255, 255, 255, 0.55),
+        inset 0 -2px 4px rgba(0, 0, 0, 0.18),
+        0 2px 4px rgba(0, 0, 0, 0.45);
+}
+
+.pp-tile::after {
+    content: '';
+    position: absolute;
+    inset: 0 0 50%;
+    border-radius: 20% 20% 45% 45% / 20% 20% 18% 18%;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.62), rgba(255, 255, 255, 0.12));
+    pointer-events: none;
+}
+
+.pp-tile svg { position: relative; z-index: 1; width: 84%; height: 84%; filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.3)); }
+.pp-tile-glyph { position: relative; z-index: 1; display: inline-flex; width: 62%; color: #fff; --pp-lcd-fg: #fff; --pp-accent: #fff; }
+.pp-tile-glyph svg { width: 100%; height: auto; filter: none; }
+.pp-tile-own { background: #000; }
+.pp-tile-own::after { opacity: 0.55; }
+.pp-tile-own img { width: 100%; height: 100%; object-fit: cover; }
+.pp-tile-empty { --t0: #f2f4f6; --t1: #c9cfd6; --t2: #9aa3ad; color: #5d6670; font-size: 1.4em; }
+
+/* Home screen: the app row near the bottom, names on dark plates */
+.pp-smart-home { display: flex; flex-direction: column; }
+.pp-home-apps {
+    display: grid;
+    grid-template-columns: repeat(var(--n), 1fr);
+    gap: calc(var(--pp-phone-w) * 0.022);
+    margin-top: auto;
+    padding: 0 calc(var(--pp-phone-w) * 0.035) calc(var(--pp-phone-w) * 0.03);
+}
+
+.pp-home-app {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: calc(var(--pp-phone-w) * 0.006);
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+    user-select: none;
+}
+
+.pp-home-app:active .pp-tile { filter: brightness(0.85); }
+.pp-home-label {
+    min-width: calc(var(--pp-phone-w) * 0.18);
+    padding: calc(var(--pp-phone-w) * 0.008) calc(var(--pp-phone-w) * 0.012);
+    border-radius: 0 0 calc(var(--pp-phone-w) * 0.025) calc(var(--pp-phone-w) * 0.025);
+    background: linear-gradient(180deg, rgba(10, 40, 90, 0.35), rgba(6, 22, 60, 0.7));
+    color: #fff;
+    font: 700 calc(var(--pp-phone-w) * 0.036)/1.15 "Segoe UI", "Hiragino Kaku Gothic Pro", "Meiryo", Arial, sans-serif;
+    text-shadow: 0 1px 1px rgba(0, 0, 0, 0.8);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+}
+
+.pp-home-app .pp-menu-badge { top: -3px; right: 4%; }
+
+/* The app drawer (≡) on a smartphone: tiles in the grid */
+.pp-phone[data-body="touch"] .pp-menu-cell { --pp-tile: calc(var(--pp-phone-w) * 0.15); gap: 3px; }
+.pp-phone[data-body="touch"] .pp-menu-cell > svg { display: none; }
+.pp-phone[data-body="touch"] .pp-menu-label { font-family: "Segoe UI", "Hiragino Kaku Gothic Pro", Arial, sans-serif; }
+
+/* Home screen icon editor */
+.pp-hi { display: flex; flex-direction: column; gap: 8px; padding: 6px 8px 10px; }
+.pp-hi-slots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+.pp-hi-slot {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    margin: 0;
+    padding: 4px 2px;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.04);
+    color: inherit;
+    font: inherit;
+    font-size: 0.85em;
+    cursor: pointer;
+    --pp-tile: calc(var(--pp-phone-w) * 0.13);
+}
+
+.pp-hi-slot span:last-child { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pp-hi-slot.pp-on { border-color: var(--pp-accent); background: color-mix(in srgb, var(--pp-accent) 14%, transparent); }
+.pp-hi-field { display: flex; flex-direction: column; gap: 2px; font-size: 0.9em; }
+.pp-hi-field select, .pp-hi-field input { width: 100%; padding: 3px 5px; border: 1px solid rgba(255, 255, 255, 0.25); border-radius: 4px; background: rgba(0, 0, 0, 0.35); color: inherit; font: inherit; }
+.pp-hi-icon { display: flex; align-items: center; gap: 8px; --pp-tile: calc(var(--pp-phone-w) * 0.2); }
+.pp-hi-btns { display: flex; flex-direction: column; gap: 4px; }
+.pp-hi-upload { cursor: pointer; }
+.pp-hi-note { margin: 0; opacity: 0.7; font-size: 0.8em; }
