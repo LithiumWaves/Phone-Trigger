@@ -116,7 +116,7 @@ Mail to **PhoneWave (name subject to change)** is a D-Mail: no character reply. 
 Each chat has a divergence reading (starts at `1.130426`). When a D-Mail produces a worldline fact, the AI picks the new value — small personal changes move only the last digits, drastic ones cross attractor fields (`0.x` ↔ `1.x`). Two cutscenes are available, chosen on first boot in a side-by-side comparison (re-open it from **Compare cutscenes** in the extension drawer or the phone's D-Mail settings):
 
 - **Original** (default) — the `divmeter.mp4` clip as-is. Its numbers are fixed (`1.130426 → 0.571024`), but the chat's divergence still updates and shows on the home screen.
-- **Progressive** — rendered live: tubes roll and lock left → right onto the new value, timed to the clip's soundtrack.
+- **Progressive** — rendered live, shot for shot like the clip: out of the dark on a blurred close-up of the tubes, the row flares, every tube rolls and they lock left → right onto the new value, while handwritten field equations fly at the camera through a tunnel of red ribbons and binary; then the row sinks back into the dark. Timed to the clip's soundtrack.
 
 Spectacle alone rolls back to the same reading. With **Propose**, the value is editable on the review screen and only committed on Continue. The phone's home screen shows the current reading; D-Mail settings can set it by hand or hide it.
 
