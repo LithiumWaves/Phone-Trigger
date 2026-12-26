@@ -1644,6 +1644,7 @@ function registerEvents() {
     if (event_types.GENERATION_STARTED) {
         eventSource.on(event_types.GENERATION_STARTED, (...args) => {
             updateIgnorePrompt();
+            updateStoryClockPrompt(); // the time as of this reply
             setInitiativeGenerationBusy(true);
             setCallInitiativeGenerationBusy(true);
             setWorldGenerationBusy(true);
