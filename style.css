@@ -11980,3 +11980,148 @@ dialog.pp-menu button.pp-sg-half.pp-sg-on {
     background: linear-gradient(180deg, rgba(240, 166, 74, 0.55), rgba(200, 110, 30, 0.45));
     color: #1a0d02;
 }
+
+/* RINE: hold a message or a chat — the action sheet, and editing in place */
+.pt-rn { position: relative; }
+
+.pt-rn-msg[data-msg] .pt-rn-row { -webkit-touch-callout: none; }
+
+.pt-rn-sheetwrap {
+    position: absolute;
+    inset: 0;
+    z-index: 20;
+    display: flex;
+    align-items: flex-end;
+    background: rgba(10, 14, 18, 0.38);
+    animation: pt-rn-fade 0.14s ease-out;
+}
+
+.pt-rn-sheet {
+    display: grid;
+    gap: 6px;
+    width: 100%;
+    padding: 6px 6px max(6px, env(safe-area-inset-bottom));
+    box-sizing: border-box;
+    animation: pt-rn-rise 0.18s cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+
+.pt-rn-sheet-group {
+    display: grid;
+    overflow: hidden;
+    border-radius: 10px;
+    background: #fafbfa;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+}
+
+.pt-rn-sheet-group > * + * { border-top: 1px solid rgba(0, 0, 0, 0.08); }
+
+.pt-rn-sheet-head {
+    display: grid;
+    gap: 1px;
+    padding: 7px 10px 6px;
+    color: #6b7270;
+    font-size: 9px;
+    text-align: center;
+}
+
+.pt-rn-sheet-head b {
+    color: #1d1f1e;
+    font-size: 10px;
+}
+
+.pt-rn-sheet-head span {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.pt-rn-sheet-ask {
+    margin: 0;
+    padding: 6px 12px 7px;
+    color: #3a3f3d;
+    font-size: 9.5px;
+    text-align: center;
+}
+
+.pt-rn-sheet-btn {
+    padding: 9px 10px;
+    border: 0;
+    background: transparent;
+    color: #1f7a45;
+    font: 600 11px/1.2 inherit;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.pt-rn-sheet-btn:hover,
+.pt-rn-sheet-btn:focus-visible {
+    background: rgba(0, 0, 0, 0.05);
+    outline: none;
+}
+
+.pt-rn-sheet-danger { color: #d23a3a; }
+
+.pt-rn-sheet-cancel {
+    border-radius: 10px;
+    background: #fafbfa;
+    color: #1d1f1e;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+}
+
+.pt-rn-sheet-cancel:hover,
+.pt-rn-sheet-cancel:focus-visible { background: #eef1ef; }
+
+.pt-rn-editform {
+    display: grid;
+    gap: 4px;
+    min-width: 0;
+    width: min(100%, 220px);
+    padding: 4px;
+    border-radius: 11px;
+    background: #fff;
+    box-shadow: 0 0 0 2px var(--pt-rn-green);
+}
+
+.pt-rn-editform textarea {
+    width: 100%;
+    box-sizing: border-box;
+    min-height: 2.6em;
+    padding: 3px 5px;
+    border: 0;
+    border-radius: 7px;
+    background: #f2f4f3;
+    color: #1d1f1e;
+    font: inherit;
+    resize: none;
+    outline: none;
+}
+
+.pt-rn-editbtns {
+    display: flex;
+    justify-content: flex-end;
+    gap: 4px;
+}
+
+.pt-rn-editbtn {
+    padding: 3px 9px;
+    border: 0;
+    border-radius: 9px;
+    background: #e8ecea;
+    color: #3a3f3d;
+    font: 600 9.5px/1.2 inherit;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.pt-rn-editsave {
+    background: var(--pt-rn-green);
+    color: #fff;
+}
+
+@keyframes pt-rn-fade { from { opacity: 0; } }
+@keyframes pt-rn-rise { from { transform: translateY(24px); opacity: 0.4; } }
+
+@media (prefers-reduced-motion: reduce) {
+    .pt-rn-sheetwrap,
+    .pt-rn-sheet { animation: none; }
+}
