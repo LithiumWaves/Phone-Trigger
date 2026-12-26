@@ -12296,3 +12296,6 @@ body:has(#pp-phone-root.pp-pos-left) .pp-toast.pp-toast-rine { align-self: flex-
 
 .pt-wm-seg-btn:focus-visible { outline: 2px solid #ffb36b; outline-offset: -2px; }
 .pt-wm-shift-field[hidden] { display: none; }
+
+/* Classic mail theme: compose toggles read on the white screen (flip phone and smartphones) */
+.pp-phone[data-mail-theme="classic"] .pp-view-mail .pp-toggle-title { color: var(--pp-lcd-fg); }
