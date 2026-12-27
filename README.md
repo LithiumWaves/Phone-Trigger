@@ -47,7 +47,7 @@ SillyTavern extension that recreates the Steins;Gate **Phone Trigger** loop: ope
 - **@channel** — an anonymous textboard app where characters post too
 - **Address book** — per chat: pick who starts in your phone, save them under your own names (the story keeps real names), add the rest later from their mail or call; each contact can have its own ringtone and mail tone
 - **Data folder** — every photo sent or received by mail; keep copies that survive deletion and worldline shifts, or make one the chat's wallpaper
-- **Amadeus** (preview) — the Amadeus call screens from the game: *Call from …* with CONNECT, the call over the lab's data screen with the character's picture, and *Disconnected.* Looks only for now: the menu item walks through the three screens (CONNECT → call → End → Disconnected)
+- **Amadeus** (preview) — the Amadeus call screens from the game: *Call from …* with CONNECT, the call over the lab's data screen with the character's *neutral* expression sprite standing on it (Character Expressions; the card's picture if there's none), and *Disconnected.* Looks only for now: the menu item walks through the three screens (CONNECT → call → End → Disconnected)
 - **Machine completed** — optional per-chat date (none by default): nobody can time leap to before the Time Leap Machine existed
 - **Fake call**, **TIPS** glossary, **lab members**, and optional consequences for ignored mail and calls
 
