@@ -1286,6 +1286,19 @@
                         <label><input id="pt_ama_on" type="checkbox" /><span>Amadeus</span></label>
                         <small>Open it from the phone's menu. Copies, their backups and talks are kept per chat. Works with or without time travel. Off = no Amadeus app, and copies never call.</small>
                     </div>
+                    <h3 class="pp-menu-sub">It calls you</h3>
+                    <div class="pp-settings-block">
+                        <label><input id="pt_ama_init" type="checkbox" /><span>Copies call on their own</span></label>
+                        <small>More often than people do, and even with Incoming call initiative off. It knows when you didn't pick up or hung up on it.</small>
+                        <label><input id="pt_ama_about" type="checkbox" /><span>Ring about its question</span></label>
+                        <small>After a talk a copy settles on something it's thinking about and one thing it wants to ask you; it may ring you about it.</small>
+                        <label for="pt_ama_hour"><span>Rings per hour (at most)</span></label>
+                        <input id="pt_ama_hour" type="number" class="text_pole" min="0" max="20" step="1" style="max-width:5em;" />
+                        <label for="pt_ama_day"><span>Rings per day (at most)</span></label>
+                        <input id="pt_ama_day" type="number" class="text_pole" min="0" max="100" step="1" style="max-width:5em;" />
+                        <small>All copies together. 0 = no limit. Quiet hours and the other Incoming gates apply.</small>
+                        <button id="pt_ama_ring_now" class="menu_button" type="button">Ring me now</button>
+                    </div>
             </section>
 
             <section class="pp-menu-cat" data-cat="board" data-title="@channel" data-icon="＠">
