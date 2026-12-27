@@ -33,6 +33,8 @@ import { updateWorldlinePrompt } from './lib/dmail.js';
 import { updateCallMemoryPrompt } from './lib/callMemory.js';
 import { updateTimeleapPrompt } from './lib/timeleap.js';
 import { initEchelonUi, refreshEchelon, updateSernPrompt } from './lib/echelon.js';
+import { rounderCommand, raidCommand, checkRaid } from './lib/rounders.js';
+import { initOmegaUi, refreshOmega } from './lib/omega.js';
 import './lib/echelonApp.js';
 import { initPowerUi, refreshPower, updatePowerPrompt, phoneDead } from './lib/power.js';
 import { initReadingSteinerUi, updateReadingSteinerPrompt, refreshSteinerPanels, steinerCommand } from './lib/readingSteiner.js';
@@ -1280,6 +1282,11 @@ function registerSlashCommands() {
         await openTips();
         return '';
     }, 'Open the TIPS glossary.');
+    simple('rounder', (text) => rounderCommand(text),
+        'SERN\'s Rounders. <code>/rounder</code> lists the character cards marked as Rounders; <code>/rounder Moeka leader</code> marks one (commander, leader, mercenary, none).',
+        ['rounders']);
+    simple('raid', (text) => raidCommand(text),
+        'SERN\'s raid. <code>/raid</code> reports it; <code>/raid start</code> sends the Rounders now, <code>/raid end</code> ends it, <code>/raid reset</code> forgets it.');
     simple('labmem', (text) => labMemCommand(text),
         'Lab members. <code>/labmem</code> lists them; <code>/labmem Kurisu 4 Assistant</code> sets a number and title.');
     simple('steiner', (text) => steinerCommand(text),
@@ -1519,6 +1526,7 @@ function initFeatureUi() {
         () => initReadingSteinerUi(),
         () => initPowerUi(),
         () => initEchelonUi(),
+        () => initOmegaUi(),
         () => initWorldlineUi(() => updateWorldlinePrompt()),
         () => setConvergenceChangeHandler(() => updateWorldlinePrompt()),
         () => document.getElementById('pp_open_worldline_map')?.addEventListener('click', () => {
@@ -1585,6 +1593,7 @@ function registerEvents() {
         refreshSteinerPanels();
         refreshPower();
         refreshEchelon();
+        refreshOmega();
         updateMenuStatus();
         updateMailPrompt();
         updateRinePrompts(resolveSpeakingContact());
@@ -1608,6 +1617,8 @@ function registerEvents() {
 
     eventSource.on(event_types.MESSAGE_RECEIVED, async (messageId) => {
         onStoryMessage(Number(messageId));
+        // A reply that ends SERN's raid: was its outcome pivotal enough to converge on?
+        setTimeout(() => checkRaid({ judge: true }), 1500);
         onFakeCallMessage();
         noteInitiativeActivity();
         noteCallInitiativeActivity();

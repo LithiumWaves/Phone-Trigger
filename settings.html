@@ -122,7 +122,7 @@
                             <input id="pp_manner_feature" type="checkbox" />
                             <span>Manner mode</span>
                         </label>
-                        <small>Adds a Manner mode switch to the phone's Settings: it vibrates instead of ringing or chiming (the phone and the MAIL chip shake, and phones that can vibrate do). An icon shows in the status bar while it's on.</small>
+                        <small>The phone vibrates instead of ringing or chiming (the phone and the MAIL chip shake, and phones that can vibrate do). An icon shows in the status bar while it's on. The phone's own Settings has Manner mode and Battery switches too.</small>
                         <label>
                             <input id="pp_manner_now" type="checkbox" />
                             <span>Manner mode is on</span>
@@ -964,9 +964,38 @@
                         </label>
                         <small>Crossing an attractor field makes the meter's first tube hesitate and adds one quiet line for the AI. Reaching your target reading gives the home meter a faint glow.</small>
                         <label for="pp_div_target">Target reading (optional)</label>
-                        <input id="pp_div_target" type="text" class="text_pole" placeholder="e.g. 1.048596" maxlength="8" />
+                        <input id="pp_div_target" type="text" class="text_pole" placeholder="e.g. 1.048596" maxlength="9" />
                     </div>
-                    <h3 class="pp-menu-sub">SERN / ECHELON</h3>
+                    <h3 class="pp-menu-sub">Omega attractor field</h3>
+                    <div class="pp-settings-block">
+                        <label>
+                            <input id="pp_omega_enabled" type="checkbox" />
+                            <span>Abusing D-Mails can fall into the Omega field</span>
+                        </label>
+                        <small>
+                            A D-Mail is <b>drastic</b> when it crosses an attractor field or moves the meter by 0.25 or more. Once too
+                            many are in effect at once, the next drastic one throws the worldline into the <b>Omega attractor field</b>:
+                            a negative reading the meter can only show without its first digit (<code>&nbsp;.275349</code>), with a
+                            drastic change of its own written into the D-Mail's and sent through your Propose / lorebook / card screens.
+                            Undo one of those D-Mails, or send a drastic one that escapes, to get out. A reading typed by hand is never
+                            overruled.
+                        </small>
+                        <label for="pp_omega_style">What the fall changes</label>
+                        <select id="pp_omega_style">
+                            <option value="creative">The AI decides (history, the people, the place, the sender's life…)</option>
+                            <option value="life">Always undo the sender's life</option>
+                        </select>
+                        <small>An undone life still leaves the sender a life: someone who never forgot them, a bond that formed instead, work, a passion.</small>
+                        <div>This chat: <b id="pp_omega_count">off</b></div>
+                        <label for="pp_omega_at">The drastic D-Mail that falls into Omega (counting those in effect)</label>
+                        <input id="pp_omega_at" type="number" min="1" max="20" step="1" class="text_pole" style="max-width:5em;" />
+                    </div>
+            </section>
+
+            <section class="pp-menu-cat" data-cat="sern" data-title="SERN" data-icon="◉">
+                <p class="pp-menu-lead">ECHELON listens. SERN keeps what it hears, and sends its Rounders.</p>
+                    <p class="pp-settings-note">Needs D-Mail (System → Time travel). Off by default.</p>
+                    <h3 class="pp-menu-sub">ECHELON</h3>
                     <div class="pp-settings-block">
                         <label>
                             <input id="pp_echelon_enabled" type="checkbox" />
@@ -994,7 +1023,51 @@
                             <span>Deleting a record can shift the worldline</span>
                         </label>
                         <small>After a deletion the worldline map opens ⚡ Shift with the change written in; send it or cancel.</small>
+                        <small>As in canon, the first D-Mail is always caught, and the worldline lands in the <b>alpha attractor field</b> (0.x) — unless you type the reading by hand.</small>
+                        <label>
+                            <input id="pp_echelon_alpha" type="checkbox" />
+                            <span>D-Mails always land in the alpha attractor field</span>
+                        </label>
+                        <small>
+                            As in the original game: while you're anywhere but alpha, a D-Mail that would stay in the field you're in lands
+                            in alpha instead. One that would reach a new attractor field altogether still goes there. D-RINEs, shifts from
+                            other causes and readings typed by hand are left alone.
+                        </small>
+                        <small>D-RINEs are never intercepted: RINE isn't mail, and slipping past ECHELON is what they're for.</small>
                         <button type="button" class="menu_button" id="pp_echelon_open">Open SERN DB</button>
+                    </div>
+                    <h3 class="pp-menu-sub">SERN's Rounders</h3>
+                    <div class="pp-settings-block">
+                        <small>
+                            SERN's armed field unit. Once SERN holds enough records it sends them to capture whoever is building the
+                            time machine: a few replies of warning signs, then the raid itself, then it's over. Deleting records before
+                            it hits calls it off; a time leap to before it was ordered undoes it. Mark character cards as Rounders
+                            (every chat they're in): a <b>Commander</b> gives orders from afar and never gets involved, a <b>Leader</b>
+                            leads the squad and takes part in the violence, a <b>Mercenary</b> does the dirty work. Roles without a card
+                            are written as story NPCs.
+                        </small>
+                        <label>
+                            <input id="pp_raid_enabled" type="checkbox" />
+                            <span>SERN raids once it holds enough records</span>
+                        </label>
+                        <label for="pp_raid_at">Records SERN must hold</label>
+                        <input id="pp_raid_at" type="number" min="1" max="50" step="1" class="text_pole" style="max-width:5em;" />
+                        <label for="pp_raid_warn">Replies of warning before it hits</label>
+                        <input id="pp_raid_warn" type="number" min="0" max="10" step="1" class="text_pole" style="max-width:5em;" />
+                        <label for="pp_raid_len">Replies the raid lasts</label>
+                        <input id="pp_raid_len" type="number" min="1" max="20" step="1" class="text_pole" style="max-width:5em;" />
+                        <label>
+                            <input id="pp_raid_convergence" type="checkbox" />
+                            <span>A raid can create a convergence point</span>
+                        </label>
+                        <small>
+                            When a raid is over, the AI looks at what happened. Only an outcome that would reshape history counts (the
+                            time machine destroyed or seized, someone killed or taken for good), and most raids have none. If one does,
+                            it becomes a convergence point in this attractor field: leap back and it happens again, another way.
+                        </small>
+                        <label>Rounders</label>
+                        <div id="pp_rounders_panel" class="pp-rs-panel"></div>
+                        <small>The SERN DB app shows the raid and can send the Rounders now, end the raid or forget it.</small>
                     </div>
             </section>
 
