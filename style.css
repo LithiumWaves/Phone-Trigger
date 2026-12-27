@@ -11669,7 +11669,7 @@ body.pt-no-msg-stamps .pt-story-stamp {
     pointer-events: none;
 }
 
-.pp-tile svg { position: relative; z-index: 1; width: 84%; height: 84%; filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.3)); }
+.pp-tile svg { position: relative; z-index: 1; width: 84%; height: 84%; overflow: visible; filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.3)); }
 .pp-tile-glyph { position: relative; z-index: 1; display: inline-flex; width: 62%; color: #fff; --pp-lcd-fg: #fff; --pp-accent: #fff; }
 .pp-tile-glyph svg { width: 100%; height: auto; filter: none; }
 .pp-tile-own { background: #000; }
