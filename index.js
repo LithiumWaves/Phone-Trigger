@@ -13,7 +13,7 @@ import {
     openTimeleapMachine,
     openCharacterPhone,
     userOpenPhone,
-    refreshPhoneDock,
+    refreshPhoneDock, refreshPhone3d,
 } from './lib/phone.js';
 import {
     registerEmailTool,
@@ -107,6 +107,7 @@ function bindSettingsUi() {
     $('#pp_sfx').prop('checked', s.sfxEnabled !== false);
     $('#pp_reduce_flashing').prop('checked', Boolean(s.reduceFlashing));
     $('#pp_open_shut').prop('checked', s.openShutFirst !== false);
+    $('#pp_phone_3d').prop('checked', s.phone3d !== false);
     $('#pp_side_dock').prop('checked', Boolean(s.phoneSideDock));
     $('#pp_inject').prop('checked', s.injectPrompt);
     $('#pp_char_mail_chat').prop('checked', s.charMailInChat !== false);
@@ -439,6 +440,7 @@ async function loadSettingsPanel() {
         refreshMenuMusic();
     });
     onToggle('openShutFirst', '#pp_open_shut');
+    onToggle('phone3d', '#pp_phone_3d', () => refreshPhone3d());
     onToggle('phoneSideDock', '#pp_side_dock', () => refreshPhoneDock());
     onToggle('charMailInChat', '#pp_char_mail_chat', () => updateMailPrompt());
     onToggle('injectPrompt', '#pp_inject', () => {

@@ -12704,3 +12704,303 @@ body:has(#pp-phone-root.pp-pos-left) .pp-toast.pp-toast-rine { align-self: flex-
         animation: none;
     }
 }
+
+/* —— 3D phone (lib/phone3d.js) ——
+   A slab of layers behind the lid, the hinge and the lower half. --f is a layer's depth (0..1).
+   Shut or moving: really stacked in 3D. Open: the chassis is flat, so the layers slide by
+   --ex / --ey (set per frame) to show the same edge. Off (.pp-3d missing): none of this applies. */
+.pp-slab {
+    display: none;
+}
+
+.pp-phone:not(.pp-3d) .pp-lower {
+    display: contents;
+}
+
+.pp-phone.pp-3d {
+    --pp-depth-lid: calc(var(--pp-phone-w) * 0.068);
+    --pp-depth-low: calc(var(--pp-phone-w) * 0.092);
+    --pp-side-hi: color-mix(in srgb, var(--pp-red) 82%, #fff);
+    --pp-side: color-mix(in srgb, color-mix(in srgb, var(--pp-red-deep) 72%, var(--pp-red)) 88%, #000);
+    --pp-side-lo: color-mix(in srgb, var(--pp-red-deep) 58%, #000);
+    perspective: none;
+    transform-origin: 50% 45%;
+    animation: none; /* a fade here would flatten the slabs: the wrapper fades instead */
+}
+
+.pp-phone.pp-3d:is([data-body="bar"], [data-body="touch"]) {
+    --pp-depth-lid: calc(var(--pp-phone-w) * 0.085);
+}
+
+.pp-phone.pp-3d[data-body="slider"] {
+    --pp-depth-low: var(--pp-depth-lid);
+}
+
+.pp-scale-wrap:has(.pp-3d) {
+    animation: pp-fade 0.22s ease;
+    transition: opacity 0.4s ease;
+}
+
+.pp-3d .pp-chassis {
+    perspective: none;
+}
+
+/* Open: one flat sheet that tilts as a whole. With depth inside it, browsers pick the wrong
+   layer under a tap. */
+.pp-phone.pp-3d-flat,
+.pp-3d-flat .pp-chassis {
+    transform-style: flat;
+}
+
+.pp-3d .pp-lower {
+    position: relative;
+    z-index: 2;
+}
+
+.pp-3d .pp-flip:not(.is-open) .pp-lower {
+    transform-style: preserve-3d;
+}
+
+.pp-3d .pp-slab {
+    position: absolute;
+    inset: 0;
+    display: block;
+    border-radius: inherit;
+    z-index: 0;
+    pointer-events: none;
+    --d: var(--pp-depth-lid);
+}
+
+.pp-3d .pp-flip:not(.is-open) .pp-slab {
+    transform-style: preserve-3d;
+}
+
+.pp-slab > i,
+.pp-slab-stack > span {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    transform: translateZ(calc(var(--d) * var(--f) * -1));
+}
+
+.pp-flip.is-open :is(.pp-slab > i, .pp-slab-stack > span) {
+    transform: translate(calc(var(--d) * var(--f) * var(--ex, 0)), calc(var(--d) * var(--f) * var(--ey, 0)));
+}
+
+/* Deepest first, so that flat layers cover each other the right way round */
+.pp-slab > i,
+.pp-slab-stack > span {
+    z-index: calc(8 - var(--i, 0));
+}
+
+.pp-slab > i {
+    background: linear-gradient(180deg, var(--pp-side) 0%, color-mix(in srgb, var(--pp-side) 70%, var(--pp-side-lo)) 100%);
+}
+
+.pp-slab > i:nth-of-type(1) { background: var(--pp-side-hi); }
+.pp-slab > i:nth-of-type(7) { background: color-mix(in srgb, var(--pp-side) 50%, var(--pp-side-lo)); }
+.pp-slab > i:nth-of-type(8) { background: var(--pp-side-lo); }
+
+/* Straight walls: they close the gaps between the layers when a part is seen edge-on. Only on
+   the part that turns and only while it does: browsers mis-sort planes that cross (the soft
+   shadow crosses them, so it waits too). */
+.pp-slab > b {
+    display: none;
+    position: absolute;
+    background: linear-gradient(180deg, var(--pp-side-hi) 0 10%, var(--pp-side) 18% 72%, var(--pp-side-lo));
+}
+
+.pp-3d.pp-3d-moving .pp-flip:not(.is-open) .pp-slab-lid > b,
+.pp-3d.pp-3d-moving[data-body="slider"] .pp-flip:not(.is-open) .pp-slab-low > b {
+    display: block;
+}
+
+.pp-slab > :is(.pp-slab-t, .pp-slab-b) {
+    left: 9px;
+    right: 9px;
+    height: var(--d);
+}
+
+.pp-slab > .pp-slab-t { top: 0; transform-origin: 50% 0; transform: rotateX(-90deg); }
+.pp-slab > .pp-slab-b { top: 100%; transform-origin: 50% 0; transform: rotateX(-90deg); }
+
+.pp-slab > :is(.pp-slab-l, .pp-slab-r) {
+    top: 9px;
+    bottom: 12px;
+    width: var(--d);
+    background: linear-gradient(90deg, var(--pp-side-hi) 0 10%, var(--pp-side) 18% 72%, var(--pp-side-lo));
+}
+
+.pp-slab > .pp-slab-l { left: 0; transform-origin: 0 50%; transform: rotateY(90deg); }
+.pp-slab > .pp-slab-r { left: 100%; transform-origin: 0 50%; transform: rotateY(90deg); }
+
+/* Lid of a flip phone: starts below a truss crown */
+.pp-3d .pp-slab-lid {
+    border-radius: 9px 9px 4px 4px;
+}
+
+.pp-3d:is([data-crown="truss"], :not([data-custom])) .pp-slab-lid {
+    top: var(--pp-truss-h);
+}
+
+/* Barrel hinge: its own gunmetal */
+.pp-3d .pp-slab-hinge {
+    --d: var(--pp-depth-low);
+    z-index: -1;
+    border-radius: 5px;
+    --pp-side-hi: var(--pp-gun-light);
+    --pp-side: var(--pp-gun-dark);
+    --pp-side-lo: color-mix(in srgb, var(--pp-gun-dark) 45%, #000);
+}
+
+.pp-3d .pp-flip.is-open .pp-hinge {
+    transform-style: flat;
+}
+
+/* Lower half: below the hinge; its shadow is the whole phone's */
+.pp-3d .pp-slab-low {
+    --d: var(--pp-depth-low);
+    top: calc(var(--pp-phone-w) * 0.19 - 2px);
+    border-radius: 4px 4px 12px 12px;
+}
+
+.pp-3d[data-body="touch"] .pp-lower {
+    display: none;
+}
+
+.pp-3d .pp-flip.is-shut .pp-slab-low {
+    bottom: var(--pp-shut-clip, 0px);
+}
+
+/* One shadow, behind everything: the parts' own would fall on the slabs */
+.pp-3d:is([data-body="flip"], [data-body="slider"]) .pp-slab-low > i:nth-of-type(8),
+.pp-3d:is([data-body="bar"], [data-body="touch"]) .pp-slab-lid > i:nth-of-type(8) {
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.5);
+    transition: box-shadow 0.3s ease;
+}
+
+.pp-phone.pp-3d.pp-3d-moving:not([data-body="flip"]) .pp-slab > i {
+    box-shadow: none !important;
+    transition: none;
+}
+
+.pp-3d.pp-shut:not([data-body="flip"]) .pp-slab > i:nth-of-type(8) {
+    box-shadow: none;
+}
+
+.pp-3d.pp-shut:not([data-body="flip"]) .pp-slab > i:nth-of-type(1) {
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.5);
+}
+
+.pp-phone.pp-3d .pp-base,
+.pp-phone.pp-3d .pp-lid-face,
+.pp-phone.pp-3d .pp-back {
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.35),
+        inset 1px 0 0 rgba(255, 255, 255, 0.12),
+        inset -1px 0 0 rgba(0, 0, 0, 0.2),
+        inset 0 -2px 0 rgba(0, 0, 0, 0.18);
+}
+
+.pp-phone.pp-3d[data-body="bar"] .pp-base {
+    box-shadow: none;
+}
+
+.pp-3d .pp-hinge {
+    box-shadow: none;
+}
+
+/* Folded: the lid rests on the keys, and its cover sits on the outside of the slab */
+.pp-3d[data-body="flip"] .pp-flip.is-shut .pp-lid {
+    transform: translateZ(2px) rotateX(-180deg);
+}
+
+.pp-3d .pp-lid-back {
+    transform: rotateX(180deg) translateZ(calc(var(--pp-depth-lid) + 0.5px));
+}
+
+/* Candybar, touchscreen and slider: the back is one slab (two for a slider) behind the front */
+.pp-3d:not([data-body="flip"]) .pp-back {
+    transform: rotateY(180deg) translateZ(calc(var(--pp-depth-lid) + 0.5px));
+}
+
+.pp-3d .pp-flip.is-open + .pp-back {
+    visibility: hidden;
+}
+
+.pp-3d[data-body="bar"] .pp-slab-lid { border-radius: 26px 26px 30px 30px; }
+.pp-3d[data-body="touch"] .pp-slab-lid { border-radius: 26px; }
+.pp-3d[data-crown="bumper"] .pp-slab-lid { border-radius: calc(var(--pp-phone-w) * 0.028); }
+.pp-3d[data-body="slider"] .pp-slab-lid { border-radius: 24px; }
+
+.pp-3d[data-body="slider"] .pp-slab-low {
+    top: 0;
+    border-radius: 20px 20px 24px 24px;
+    --pp-side-hi: #b9bec5;
+}
+
+.pp-3d:is([data-body="bar"], [data-body="touch"], [data-body="slider"]):not([data-crown="bumper"]) .pp-slab > :is(.pp-slab-t, .pp-slab-b) { left: 26px; right: 26px; }
+.pp-3d:is([data-body="bar"], [data-body="touch"], [data-body="slider"]):not([data-crown="bumper"]) .pp-slab > :is(.pp-slab-l, .pp-slab-r) { top: 26px; bottom: 30px; }
+
+.pp-3d[data-body="slider"] .pp-back {
+    transform: rotateY(180deg) translateZ(calc(var(--pp-depth-lid) * 2 + 0.5px));
+}
+
+.pp-3d[data-body="slider"] .pp-flip:not(.is-open) .pp-lower {
+    transform: translateZ(calc(var(--pp-depth-lid) * -1));
+}
+
+.pp-3d[data-body="slider"] .pp-flip:not(.is-open) .pp-slab-lid {
+    --d: calc(var(--pp-depth-lid) * 2);
+}
+
+/* Coming up and going away: the wrapper fades (opacity on the body would flatten it) */
+.pp-phone.pp-3d:is([data-body="bar"], [data-body="touch"]) .pp-flip {
+    opacity: 1;
+}
+
+.pp-scale-wrap:has(.pp-3d:is([data-body="bar"], [data-body="touch"]) .pp-flip:is(.is-closed, .is-closing)) {
+    opacity: 0;
+}
+
+/* Thin outlines: the truss crown and the strap knob */
+.pp-3d .pp-slab-truss {
+    bottom: auto;
+    height: var(--pp-truss-h);
+    --d: calc(var(--pp-depth-lid) * 0.7);
+}
+
+/* Like the crown itself: not drawn from behind */
+.pp-slab-truss > span {
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+.pp-slab-truss .pp-truss {
+    height: 100%;
+    margin: 0;
+    filter: none;
+}
+
+.pp-slab-truss :is(.pp-truss-frame, .pp-truss line) {
+    fill: color-mix(in srgb, var(--pp-truss) 70%, #888);
+    stroke: color-mix(in srgb, var(--pp-truss) 70%, #888);
+}
+
+.pp-3d .pp-slab-knob {
+    --d: calc(var(--pp-phone-w) * 0.045);
+    top: auto;
+    height: var(--pp-sg-bot);
+}
+
+.pp-slab-knob :is(rect, line) {
+    fill: color-mix(in srgb, var(--pp-red-edge) 55%, #000) !important;
+    stroke: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pp-scale-wrap:has(.pp-3d) {
+        animation: none;
+        transition: none;
+    }
+}
