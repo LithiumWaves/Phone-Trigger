@@ -13167,7 +13167,8 @@ body:has(#pp-phone-root.pp-pos-left) .pp-toast.pp-toast-rine { align-self: flex-
 /* —— The Amadeus system: its login screen's look ——
    Black screen, a faint grid, binary readouts, gold serif lettering with a glow, black fields
    with grey rims, under a grey title bar with the title engraved in it. */
-.pt-amx {
+.pt-amx,
+.pt-ama-held-acts {
     --amx-gold: #f4b030;
     --amx-gold-lite: #ffd98a;
     --amx-glow: 0 0 3px rgba(255, 150, 20, 0.75), 0 0 8px rgba(255, 120, 0, 0.3);
@@ -13185,6 +13186,7 @@ body:has(#pp-phone-root.pp-pos-left) .pp-toast.pp-toast-rine { align-self: flex-
 }
 
 .pt-amx-title {
+    position: relative;
     flex: none;
     height: 17px;
     display: flex;
@@ -14075,4 +14077,271 @@ body:has(#pp-phone-root.pp-pos-left) .pp-toast.pp-toast-rine { align-self: flex-
     .pt-amx-neuro {
         animation: none !important;
     }
+}
+
+/* —— Taken over: the way back in —— */
+.pt-ama-held-acts {
+    position: absolute;
+    left: 8%;
+    right: 8%;
+    bottom: 4%;
+    inset-block-start: auto;
+    top: auto;
+    display: flex;
+    flex-direction: column;
+    background: none;
+    overflow: visible;
+    z-index: 3;
+}
+
+.pt-amx-term {
+    font-size: 11px;
+    line-height: 1.5;
+    color: #9aa1a7;
+}
+
+.pt-amx-hack-log {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.pt-amx-hack-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 2px 8px;
+    background: rgba(0, 0, 0, 0.82);
+    border: 1px solid #3f4245;
+    letter-spacing: 0.3em;
+    color: var(--amx-gold-lite);
+}
+
+.pt-amx-hack-row b {
+    font-weight: normal;
+    letter-spacing: 0.15em;
+    color: var(--amx-gold);
+    text-shadow: var(--amx-glow);
+}
+
+.pt-amx-hack-form {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+}
+
+.pt-amx-hack-form input {
+    flex: 1;
+    min-width: 0;
+    height: 24px;
+    box-sizing: border-box;
+    text-align: center;
+    letter-spacing: 0.6em;
+    font-size: 15px !important;
+}
+
+.pt-amx-trace {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    color: var(--amx-dim);
+}
+
+.pt-amx-trace span {
+    margin-right: 4px;
+}
+
+.pt-amx-trace i {
+    flex: 1;
+    height: 6px;
+    background: #1a1c1e;
+    border: 1px solid #3f4245;
+}
+
+.pt-amx-trace i.on {
+    background: #ff5a3a;
+    border-color: #ff7a52;
+    box-shadow: 0 0 4px rgba(255, 60, 20, 0.6);
+}
+
+.pt-amx-granted {
+    margin: 2px 0 0;
+    text-align: center;
+    font-size: 14px;
+    letter-spacing: 0.2em;
+    color: var(--amx-gold);
+    text-shadow: var(--amx-glow);
+}
+
+.pt-amx-btn[disabled].pt-amx-danger {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* The lock bar sits above the way in. */
+.pt-ama-held-acts ~ .pt-ama-held,
+.pt-ama-held:has(~ .pt-ama-held-acts) {
+    bottom: 22%;
+}
+
+/* A long page scrolls; nothing on it gets squeezed. */
+.pt-amx-body > * {
+    flex-shrink: 0;
+}
+
+.pt-amx-btn:not(.pt-amx-go-btn) {
+    padding-right: 10px;
+}
+
+/* —— Hidden controls: make a copy call you, guide its next line —— */
+.pt-amx-signal,
+.pt-ama-guide-hot {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 34px;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: default;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.pt-amx-signal:focus-visible,
+.pt-ama-guide-hot:focus-visible {
+    outline: 1px dotted rgba(255, 200, 120, 0.5);
+}
+
+.pt-ama-guide-hot {
+    height: 30px;
+    z-index: 3;
+}
+
+/* The tools leave the corner free. */
+.pt-ama-tools {
+    right: 40px;
+}
+
+.pt-amx-force select,
+.pt-amx-force textarea,
+.pt-amx-edit textarea {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.pt-amx-edit {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.pt-amx-edit textarea {
+    font: 12px/1.4 var(--amx-font);
+    color: #e9dcc0;
+    background: rgba(0, 0, 0, 0.85);
+    border: 1px solid #3f4245;
+    padding: 3px 5px;
+    resize: vertical;
+}
+
+.pt-amx-learned {
+    align-items: flex-start;
+}
+
+.pt-amx-acts {
+    display: flex;
+    flex: none;
+    gap: 3px;
+    margin-left: 6px;
+}
+
+/* On a call: tap a line to delete it; Stop and the versions under the lines; the guide panel. */
+.pt-ama-line {
+    position: relative;
+    cursor: pointer;
+}
+
+.pt-ama-line.pt-ama-sel {
+    opacity: 1;
+    outline: 1px solid #f4b030;
+    padding-right: 24px;
+}
+
+.pt-ama-del {
+    position: absolute;
+    top: 50%;
+    right: 3px;
+    transform: translateY(-50%);
+    width: 18px;
+    height: 18px;
+    padding: 0;
+    border: 1px solid #ff7a52;
+    border-radius: 50%;
+    background: #1a0805;
+    color: #ff9a76;
+    font-size: 10px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.pt-ama-ctl {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 6px;
+    min-height: 0;
+    font: 11px "PT Kosugi", Kosugi, monospace;
+    color: #dccd8f;
+}
+
+.pt-ama-ctl:empty {
+    display: none;
+}
+
+.pt-ama-ctl button,
+.pt-ama-guide-acts button {
+    font: 11px "PT Kosugi", Kosugi, monospace;
+    color: #dccd8f;
+    background: rgba(6, 9, 12, 0.85);
+    border: 1px solid #3a434c;
+    border-radius: 999px;
+    padding: 1px 9px;
+    cursor: pointer;
+}
+
+.pt-ama-ctl button[disabled] {
+    opacity: 0.35;
+    cursor: default;
+}
+
+.pt-ama-ctl [data-ctl="stop"] {
+    border-color: #ff7a52;
+    color: #ffb59a;
+}
+
+.pt-ama-guide {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 5px;
+    background: rgba(6, 9, 12, 0.92);
+    border: 1px solid #f4b030;
+}
+
+.pt-ama-guide textarea {
+    font: 12px "PT Kosugi", Kosugi, monospace;
+    color: #e8eef3;
+    background: #0a0d10;
+    border: 1px solid #3a434c;
+    padding: 3px 5px;
+    resize: none;
+}
+
+.pt-ama-guide-acts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
 }
