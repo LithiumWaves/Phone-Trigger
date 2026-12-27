@@ -13315,3 +13315,18 @@ body:has(#pp-phone-root.pp-pos-left) .pp-toast.pp-toast-rine { align-self: flex-
     border-radius: 4px;
     cursor: pointer;
 }
+
+/* Taken over: the faction's lock over the Disconnected screen. */
+.pt-ama-held {
+    position: absolute;
+    left: 10%;
+    right: 10%;
+    bottom: 18%;
+    padding: 6px 8px;
+    text-align: center;
+    font: 12px "PT Kosugi", Kosugi, monospace;
+    letter-spacing: 0.12em;
+    color: #fff;
+    background: var(--pt-ama-held, #7a2c2c);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+}
