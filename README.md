@@ -284,7 +284,7 @@ The **SERN DB** app (menu page 2, or the app drawer) is a terminal on SERN's rec
 
 **The first D-Mail.** As in canon, with ECHELON on the first D-Mail that changes the worldline is always caught (whatever the intercept chance), and the worldline lands in the **alpha attractor field** (0.x; 0.571024 if the meter gives nothing usable). A reading typed by hand (⚡ Shift's *Land on*) is never overruled.
 
-**D-Mails always land in alpha** (off by default, SERN tab). As in the original game: while the worldline is anywhere but alpha (beta, Steins;Gate, even Omega), a D-Mail that would stay in the field it's in lands in alpha instead. One that would reach a new attractor field altogether still goes there (so does a fall into Omega).
+**D-Mails always land in alpha** (off by default, SERN tab). As in the original game: while the worldline is anywhere but alpha or Omega (beta, Steins;Gate…), a D-Mail that would stay in the field it's in lands in alpha instead. One that would reach a new attractor field altogether still goes there (so does a fall into Omega). Omega holds on: there's no pull out of it, so leaving takes an undo or a drastic D-Mail.
 
 **D-RINEs are never intercepted.** RINE isn't mail, and slipping past ECHELON is the point: a D-RINE leaves no record in SERN's database, doesn't count as "the first D-Mail", and SERN's pull toward alpha doesn't apply to it.
 
