@@ -119,6 +119,41 @@
                     </div>
                     <div class="pp-settings-block">
                         <label>
+                            <input id="pp_manner_feature" type="checkbox" />
+                            <span>Manner mode</span>
+                        </label>
+                        <small>Adds a Manner mode switch to the phone's Settings: it vibrates instead of ringing or chiming (the phone and the MAIL chip shake, and phones that can vibrate do). An icon shows in the status bar while it's on.</small>
+                        <label>
+                            <input id="pp_manner_now" type="checkbox" />
+                            <span>Manner mode is on</span>
+                        </label>
+                    </div>
+                    <div class="pp-settings-block">
+                        <label>
+                            <input id="pp_battery_enabled" type="checkbox" />
+                            <span>Battery</span>
+                        </label>
+                        <small>
+                            Your phone's battery drains as story time passes and during calls. At 0% the phone is dead:
+                            it won't open, calls are missed, mail and RINE wait unseen, and the story knows you can't be reached,
+                            until you plug it in (phone Settings, or the dead screen).
+                        </small>
+                        <div>Battery in this chat: <b id="pp_battery_now">off</b></div>
+                        <label for="pp_battery_drain">Drain per story hour (%)</label>
+                        <input id="pp_battery_drain" type="number" min="0" max="50" step="0.5" class="text_pole" style="max-width:5em;" />
+                        <label for="pp_battery_call_drain">Extra drain per minute of call (%)</label>
+                        <input id="pp_battery_call_drain" type="number" min="0" max="10" step="0.1" class="text_pole" style="max-width:5em;" />
+                        <label>
+                            <input id="pp_battery_sleep" type="checkbox" />
+                            <span>Sleeping charges it (Clock → Sleep)</span>
+                        </label>
+                        <div style="display:flex;flex-wrap:wrap;gap:4px;">
+                            <button id="pp_battery_full" class="menu_button" type="button">Charge fully</button>
+                            <button id="pp_battery_empty" class="menu_button" type="button">Drain it now</button>
+                        </div>
+                    </div>
+                    <div class="pp-settings-block">
+                        <label>
                             <input id="pp_reduce_flashing" type="checkbox" />
                             <span>Reduce flashing</span>
                         </label>
@@ -923,6 +958,36 @@
                         <label for="pp_div_target">Target reading (optional)</label>
                         <input id="pp_div_target" type="text" class="text_pole" placeholder="e.g. 1.048596" maxlength="8" />
                     </div>
+                    <h3 class="pp-menu-sub">SERN / ECHELON</h3>
+                    <div class="pp-settings-block">
+                        <label>
+                            <input id="pp_echelon_enabled" type="checkbox" />
+                            <span>ECHELON intercepts D-Mails</span>
+                        </label>
+                        <small>
+                            D-Mails can be caught by ECHELON and kept in SERN's database. The more records SERN holds, the more it
+                            notices (logged → investigating → acting), and the AI is told, as narrator knowledge only. The
+                            <b>SERN DB</b> app on the phone lists the records; a hacker can delete one if the lab can read SERN's
+                            legacy format (an IBN 5100). An undone D-Mail was never sent, so its record goes too.
+                        </small>
+                        <div>This chat: <b id="pp_echelon_count">off</b></div>
+                        <label for="pp_echelon_chance">Chance each D-Mail is intercepted (%)</label>
+                        <input id="pp_echelon_chance" type="number" min="0" max="100" step="5" class="text_pole" style="max-width:5em;" />
+                        <label>
+                            <input id="pp_echelon_notes" type="checkbox" />
+                            <span>Tell the AI how much SERN knows</span>
+                        </label>
+                        <label>
+                            <input id="pp_echelon_ibn" type="checkbox" />
+                            <span>The lab can read SERN's legacy database (this chat)</span>
+                        </label>
+                        <label>
+                            <input id="pp_echelon_shift" type="checkbox" />
+                            <span>Deleting a record can shift the worldline</span>
+                        </label>
+                        <small>After a deletion the worldline map opens ⚡ Shift with the change written in; send it or cancel.</small>
+                        <button type="button" class="menu_button" id="pp_echelon_open">Open SERN DB</button>
+                    </div>
             </section>
 
             <section class="pp-menu-cat" data-cat="timeleap" data-title="Time Leap" data-icon="⟲">
@@ -968,12 +1033,41 @@
                         <button id="pp_timeleap_cutscene_compare" class="menu_button" type="button">Compare cutscenes</button>
                     </div>
 
+                    <h3 class="pp-menu-sub">Reading Steiner</h3>
+                    <div class="pp-settings-block">
+                        <small>
+                            You always remember the worldline before a shift. Characters can too, at their own strength:
+                            <b>Déjà vu</b> (now and then a vague feeling that something should be different),
+                            <b>Flashes</b> (fragments they can't place, when the scene echoes them) or
+                            <b>Full</b> (they remember, as you do). Each D-Mail, undone D-Mail, time leap or shift
+                            leaves a trace for whoever had a Reading Steiner at that moment.
+                        </small>
+                        <label>
+                            <input id="pp_rs_enabled" type="checkbox" />
+                            <span>Characters can have a Reading Steiner</span>
+                        </label>
+                        <label>This chat</label>
+                        <div id="pp_rs_panel" class="pp-rs-panel"></div>
+                        <label for="pp_rs_default">Everyone else</label>
+                        <select id="pp_rs_default">
+                            <option value="0">None (only you remember)</option>
+                            <option value="1">Déjà vu (everyone keeps a faint trace)</option>
+                            <option value="2">Flashes</option>
+                            <option value="3">Full</option>
+                        </select>
+                        <label for="pp_rs_dejavu">Chance a déjà vu surfaces in a reply (%)</label>
+                        <input id="pp_rs_dejavu" type="number" min="0" max="100" step="5" class="text_pole" style="max-width:5em;" />
+                        <label for="pp_rs_fade">Déjà vu and flashes fade after this many shifts</label>
+                        <input id="pp_rs_fade" type="number" min="1" max="20" step="1" class="text_pole" style="max-width:5em;" />
+                        <button id="pp_rs_clear" class="menu_button" type="button">Forget all traces in this chat</button>
+                    </div>
+
                     <h3 class="pp-menu-sub">Characters: D-Mail &amp; Time Leap</h3>
                     <div class="pp-settings-block">
                         <small>
                             Characters can send D-Mails and time leap too: from their phone (grab it), when you make them,
                             or on their own. When a character's D-Mail shifts the worldline only you notice (Reading Steiner);
-                            the sender does not remember sending it.
+                            the sender does not remember sending it, unless they have a Reading Steiner of their own (above).
                         </small>
                         <label>Who knows about time leaping (this chat)</label>
                         <div id="pp_leap_aware" class="pp-leap-aware"></div>
