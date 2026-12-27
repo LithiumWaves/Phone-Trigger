@@ -168,6 +168,11 @@
     overscroll-behavior: contain;
 }
 
+/* The dialog itself holds the focus on opening (lib/phone.js holdFocus). */
+#pp-overlay.pp-overlay:focus {
+    outline: none;
+}
+
 #pp-overlay.pp-overlay::backdrop {
     background: rgba(8, 6, 6, 0.72);
 }
