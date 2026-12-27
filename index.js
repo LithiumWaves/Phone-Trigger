@@ -50,6 +50,7 @@ import { initMachineFloorUi } from './lib/timeleapApp.js';
 import { initMultiplayer } from './lib/multiplayer.js';
 import './lib/dataFolderApp.js';
 import './lib/rineMp.js';
+import { initAmadeusUi, onAmadeusChatMessage, onAmadeusChatChanged, updateAmadeusPrompts, updateAmadeusRolePrompt, handleAmadeusTags } from './lib/amadeus.js';
 import { resetRineNav } from './lib/rineApp.js';
 import { ingestRineFromMessage, updateRinePrompts } from './lib/rineChat.js';
 import { initRineMenu, syncRineMenu } from './lib/rineMenu.js';
@@ -1517,6 +1518,7 @@ function initFeatureUi() {
         () => initFakeCallUi(),
         () => initBoardUi(),
         () => initRineMenu(),
+        () => initAmadeusUi(),
         () => initTipsUi(),
         () => initLabUi(),
         () => initAddressBookUi(),
@@ -1594,6 +1596,7 @@ function registerEvents() {
         refreshPower();
         refreshEchelon();
         refreshOmega();
+        safeAmadeus(() => onAmadeusChatChanged());
         updateMenuStatus();
         updateMailPrompt();
         updateRinePrompts(resolveSpeakingContact());
@@ -1620,6 +1623,7 @@ function registerEvents() {
         // A reply that ends SERN's raid: was its outcome pivotal enough to converge on?
         setTimeout(() => checkRaid({ judge: true }), 1500);
         onFakeCallMessage();
+        safeAmadeus(() => onAmadeusChatMessage(Number(messageId)));
         noteInitiativeActivity();
         noteCallInitiativeActivity();
         try {
@@ -1628,6 +1632,8 @@ function registerEvents() {
             if (msg && !msg.is_user && !msg.is_system) {
                 noteTipsMessage();
                 const speaker = resolveSpeakingContact(msg) || null;
+                // An Amadeus administrator granting or revoking your access (tag removed).
+                safeAmadeus(() => handleAmadeusTags(Number(messageId), speaker));
                 // A leap-aware character's <timeleap/> marker: stripped, and they leap.
                 const marked = /<timeleap\b/i.test(String(msg.mes || ''));
                 handleLeapMarker(Number(messageId), speaker);
@@ -1681,6 +1687,7 @@ function registerEvents() {
             updateTimeleapPrompt(speaker);
             updateLeapAwarePrompt(speaker);
             updateReadingSteinerPrompt(speaker);
+            safeAmadeus(() => updateAmadeusRolePrompt(speaker));
         } catch (err) {
             console.debug(LOG, 'mail memory refresh failed', err);
         }
@@ -1691,6 +1698,7 @@ function registerEvents() {
             updateStoryClockPrompt(); // the time as of this reply
             updatePowerPrompt(); // the battery as of this reply
             updateSernPrompt();
+            safeAmadeus(() => updateAmadeusPrompts());
             setInitiativeGenerationBusy(true);
             setCallInitiativeGenerationBusy(true);
             setWorldGenerationBusy(true);
@@ -1721,6 +1729,15 @@ function registerEvents() {
             clearGenBusy();
             refreshIfOpen();
         });
+    }
+}
+
+/** Amadeus hooks never break the chat's own handling. */
+function safeAmadeus(fn) {
+    try {
+        fn();
+    } catch (err) {
+        console.debug(LOG, 'Amadeus hook failed', err);
     }
 }
 

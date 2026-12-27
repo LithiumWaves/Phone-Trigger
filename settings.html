@@ -1296,6 +1296,64 @@
                     <h3 class="pp-menu-sub">Your stamps</h3>
                     <div class="pp-settings-block pp-rine-stamps-menu" id="pp_rine_stamps"></div>
             </section>
+            <section class="pp-menu-cat" data-cat="amadeus" data-title="Amadeus" data-icon="△">
+                <p class="pp-menu-lead">An AI made from a backup of someone's memories. Pick a character and where their backup ends; the copy knows it is a copy, remembers only up to there, and learns from what you tell it.</p>
+                    <div class="pp-settings-block">
+                        <label><input id="pt_ama_on" type="checkbox" /><span>Amadeus</span></label>
+                        <small>Open it from the phone's menu. Copies, their backups and talks are kept per chat. Works with or without time travel. Off = no Amadeus app, and copies never call.</small>
+                        <label for="pt_ama_role"><span>Your role (this chat)</span></label>
+                        <select id="pt_ama_role">
+                            <option value="">Not chosen yet (setting up)</option>
+                            <option value="admin">System administrator</option>
+                            <option value="user">User</option>
+                            <option value="none">Unrelated (no app)</option>
+                        </select>
+                        <small>Administrators make copies, back them up and restore them, read the conversation logs and set which characters have access (in the app: Access). Users can only talk with the copies. Unrelated: no Amadeus on your phone until a character who administers it grants you access in the story.</small>
+                        <label for="pt_ama_title"><span>Your position (optional)</span></label>
+                        <input id="pt_ama_title" class="text_pole" type="text" maxlength="40" placeholder="e.g. tester, developer, researcher" />
+                        <small>What you are on the project; the copies and characters with access are told.</small>
+                        <label><input id="pt_ama_preset" type="checkbox" /><span>Calls use the chat preset</span></label>
+                        <small>On: a copy's lines are written like regular messages, with your preset and the whole chat, so it sees what is going on around you (it's a video call) — it's still told that only its backup is memory. Off: written on their own, with only the latest few messages as what its camera sees.</small>
+                        <label><input id="pt_ama_cardfeed" type="checkbox" /><span>Show the card picture on calls</span></label>
+                        <small>For characters without expression sprites. Off: they're shown as a neuro-visualizer whose colour and waves follow their expression.</small>
+                        <button id="pt_ama_reset_login" class="menu_button" type="button">Forget the administrator login</button>
+                        <small>Administrators set up a user ID and password the first time and log in to manage the server (copies, backups, memories, logs, access). It's for the feel of it, kept in the chat file — not real security. Forgot it? This clears it; the next login makes a new one.</small>
+                    </div>
+                    <h3 class="pp-menu-sub">It calls you</h3>
+                    <div class="pp-settings-block">
+                        <label><input id="pt_ama_init" type="checkbox" /><span>Copies call on their own</span></label>
+                        <small>More often than people do, and even with Incoming call initiative off. It knows when you didn't pick up or hung up on it.</small>
+                        <label><input id="pt_ama_about" type="checkbox" /><span>Ring about its question</span></label>
+                        <small>After a talk a copy settles on something it's thinking about and one thing it wants to ask you; it may ring you about it.</small>
+                        <label for="pt_ama_hour"><span>Rings per hour (at most)</span></label>
+                        <input id="pt_ama_hour" type="number" class="text_pole" min="0" max="20" step="1" style="max-width:5em;" />
+                        <label for="pt_ama_day"><span>Rings per day (at most)</span></label>
+                        <input id="pt_ama_day" type="number" class="text_pole" min="0" max="100" step="1" style="max-width:5em;" />
+                        <small>All copies together. 0 = no limit. Quiet hours and the other Incoming gates apply.</small>
+                        <button id="pt_ama_ring_now" class="menu_button" type="button">Ring me now</button>
+                    </div>
+                    <h3 class="pp-menu-sub">Your phone</h3>
+                    <div class="pp-settings-block">
+                        <label><input id="pt_ama_peek" type="checkbox" /><span>It looks through your phone on its own</span></label>
+                        <small>During a call a copy may glance at your mail and RINE and bring it up. The 🔒 on the call locks a copy out. Share screen (on the call) shows it what you open, either way.</small>
+                        <small>🔊 Speaker on the call puts the phone down: a strip over the chat shows its lines, it hears the scene and may chime in, and the others hear it. Nobody in the story knows about a copy until you put it on speaker or tell them (on its page).</small>
+                    </div>
+                    <h3 class="pp-menu-sub">Time travel</h3>
+                    <div class="pp-settings-block">
+                        <small>A time leap drops the backups, talks and things a copy learned after the point you arrive at, like mail (unless Keep future phone is on).</small>
+                        <label><input id="pt_ama_survive" type="checkbox" /><span>Memories survive worldline shifts</span></label>
+                        <small>Off: when a D-Mail changes the past, a copy's memories are rewritten to match at its next talk, and undoing the D-Mail brings the old ones back. On: they stay as they were, so the copy may be the only one who remembers the old world.</small>
+                    </div>
+                    <h3 class="pp-menu-sub">Story</h3>
+                    <div class="pp-settings-block">
+                        <label><input id="pt_ama_factions" type="checkbox" /><span>Factions want Amadeus</span></label>
+                        <small>DURPA, STRATFOC and the US and Russian governments. Using a copy draws them a little, putting it on speaker or telling people more, and a copy holding time machine research most of all. The narrator hears how far each has gone; at the end one takes Amadeus over: the app locks and the copies' calls become theirs, to trace you. If the thesis is why, answering or ignoring those calls can shift the worldline. A leap to before the takeover undoes it.</small>
+                        <button id="pt_ama_release" class="menu_button" type="button">Give Amadeus back</button>
+                        <label><input id="pt_ama_tragedy" type="checkbox" /><span>Amadeus leads to tragedy</span></label>
+                        <small>With time travel on, the first copy sets a convergence point the world heads for because it exists: with time machine research in its memories, a war over it; otherwise a tragedy fitted to whose memories they are. It shows with the other convergence points.</small>
+                    </div>
+            </section>
+
             <section class="pp-menu-cat" data-cat="board" data-title="@channel" data-icon="＠">
                 <p class="pp-menu-lead">An anonymous textboard on the phone. Posts are written only when you open a board or thread, or press Load more.</p>
                     <div class="pp-settings-block">
