@@ -12378,6 +12378,21 @@ body:has(#pp-phone-root.pp-pos-left) .pp-toast.pp-toast-rine { align-self: flex-
     background: rgba(255, 207, 106, 0.22);
 }
 
+.pp-rounders .pp-rs-lv.pp-on.pp-rd-commander,
+.pp-rounders .pp-rs-lv.pp-on.pp-rd-leader,
+.pp-rounders .pp-rs-lv.pp-on.pp-rd-mercenary {
+    border-color: #ff6a5a;
+    background: rgba(255, 77, 61, 0.2);
+}
+
+.pp-rounders .pp-rs-name small {
+    opacity: 0.6;
+}
+
+.pp-rd-add select {
+    max-width: 16em;
+}
+
 .pp-rs-reset {
     border-style: dashed;
     font-size: 0.75em;
@@ -12550,6 +12565,34 @@ body:has(#pp-phone-root.pp-pos-left) .pp-toast.pp-toast-rine { align-self: flex-
     padding: 4px 6px;
     opacity: 0.85;
     line-height: 1.35;
+}
+
+.pp-sern-raid {
+    margin: 2px 5px 4px;
+    padding: 4px 6px;
+    line-height: 1.35;
+    border: 1px dashed rgba(87, 227, 137, 0.3);
+}
+
+.pp-sern-raid-imminent,
+.pp-sern-raid-underway {
+    border: 1px solid #ff4d3d;
+    color: #ff8a7a;
+    background: rgba(255, 77, 61, 0.08);
+}
+
+.pp-sern-raid-underway b {
+    animation: pp-sern-raid-blink 1s steps(2, start) infinite;
+}
+
+@keyframes pp-sern-raid-blink {
+    to { visibility: hidden; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pp-sern-raid-underway b {
+        animation: none;
+    }
 }
 
 .pp-sern-list {

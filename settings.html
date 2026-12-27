@@ -956,7 +956,25 @@
                         </label>
                         <small>Crossing an attractor field makes the meter's first tube hesitate and adds one quiet line for the AI. Reaching your target reading gives the home meter a faint glow.</small>
                         <label for="pp_div_target">Target reading (optional)</label>
-                        <input id="pp_div_target" type="text" class="text_pole" placeholder="e.g. 1.048596" maxlength="8" />
+                        <input id="pp_div_target" type="text" class="text_pole" placeholder="e.g. 1.048596" maxlength="9" />
+                    </div>
+                    <h3 class="pp-menu-sub">Omega attractor field</h3>
+                    <div class="pp-settings-block">
+                        <label>
+                            <input id="pp_omega_enabled" type="checkbox" />
+                            <span>Abusing D-Mails can fall into the Omega field</span>
+                        </label>
+                        <small>
+                            A D-Mail is <b>drastic</b> when it crosses an attractor field or moves the meter by 0.25 or more. Once too
+                            many are in effect at once, the next drastic one throws the worldline into the <b>Omega attractor field</b>:
+                            a negative reading the meter can only show without its first digit (<code>&nbsp;.275349</code>), and the
+                            sender's life is undone at the root (who they met, what they built, the lab itself), written into the change
+                            and sent through your Propose / lorebook / card screens. Undo one of those D-Mails, or send a drastic one that
+                            escapes, to get out. A reading typed by hand is never overruled.
+                        </small>
+                        <div>This chat: <b id="pp_omega_count">off</b></div>
+                        <label for="pp_omega_at">The drastic D-Mail that falls into Omega (counting those in effect)</label>
+                        <input id="pp_omega_at" type="number" min="1" max="20" step="1" class="text_pole" style="max-width:5em;" />
                     </div>
                     <h3 class="pp-menu-sub">SERN / ECHELON</h3>
                     <div class="pp-settings-block">
@@ -986,7 +1004,32 @@
                             <span>Deleting a record can shift the worldline</span>
                         </label>
                         <small>After a deletion the worldline map opens ⚡ Shift with the change written in; send it or cancel.</small>
+                        <small>As in canon, the first D-Mail is always caught, and the worldline lands in the <b>alpha attractor field</b> (0.x) — unless you type the reading by hand.</small>
                         <button type="button" class="menu_button" id="pp_echelon_open">Open SERN DB</button>
+                    </div>
+                    <h3 class="pp-menu-sub">SERN's Rounders</h3>
+                    <div class="pp-settings-block">
+                        <small>
+                            SERN's armed field unit. Once SERN holds enough records it sends them to capture whoever is building the
+                            time machine: a few replies of warning signs, then the raid itself, then it's over. Deleting records before
+                            it hits calls it off; a time leap to before it was ordered undoes it. Mark character cards as Rounders
+                            (every chat they're in): a <b>Commander</b> gives orders from afar and never gets involved, a <b>Leader</b>
+                            leads the squad and takes part in the violence, a <b>Mercenary</b> does the dirty work. Roles without a card
+                            are written as story NPCs.
+                        </small>
+                        <label>
+                            <input id="pp_raid_enabled" type="checkbox" />
+                            <span>SERN raids once it holds enough records</span>
+                        </label>
+                        <label for="pp_raid_at">Records SERN must hold</label>
+                        <input id="pp_raid_at" type="number" min="1" max="50" step="1" class="text_pole" style="max-width:5em;" />
+                        <label for="pp_raid_warn">Replies of warning before it hits</label>
+                        <input id="pp_raid_warn" type="number" min="0" max="10" step="1" class="text_pole" style="max-width:5em;" />
+                        <label for="pp_raid_len">Replies the raid lasts</label>
+                        <input id="pp_raid_len" type="number" min="1" max="20" step="1" class="text_pole" style="max-width:5em;" />
+                        <label>Rounders</label>
+                        <div id="pp_rounders_panel" class="pp-rs-panel"></div>
+                        <small>The SERN DB app shows the raid and can send the Rounders now, end the raid or forget it.</small>
                     </div>
             </section>
 
