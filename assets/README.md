@@ -28,3 +28,13 @@ The Progressive D-Mail cutscene writes its field equations by hand with two font
 
 - `fonts/caveat-latin.woff2` — Caveat, Latin subset ([OFL-Caveat.txt](fonts/OFL-Caveat.txt))
 - `fonts/kurenaido-greek.woff2` — Zen Kurenaido, just the Greek letters the equations use ([OFL-ZenKurenaido.txt](fonts/OFL-ZenKurenaido.txt))
+
+The Amadeus screens (`lib/amadeus.js`) write their captions in Kosugi, just its ASCII, under the Apache License 2.0 ([Apache-Kosugi.txt](fonts/Apache-Kosugi.txt)):
+
+- `fonts/kosugi-ascii.woff2`
+
+Their CONNECT is drawn from Liberation Serif Bold's outlines (SIL OFL 1.1), baked into the code as a path.
+
+## Amadeus
+
+- `amadeus/logo.webp` — the Amadeus lettering, as supplied; the call screens soften and tone it the way the game shows it.

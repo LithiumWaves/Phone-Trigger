@@ -48,6 +48,7 @@ import { initLabUi, refreshLab, labMemCommand } from './lib/labMembers.js';
 import { initAddressBookUi, resetAddressBookNav } from './lib/addressBook.js';
 import { initMachineFloorUi } from './lib/timeleapApp.js';
 import './lib/dataFolderApp.js';
+import './lib/amadeus.js';
 import { resetRineNav } from './lib/rineApp.js';
 import { ingestRineFromMessage, updateRinePrompts } from './lib/rineChat.js';
 import { initRineMenu, syncRineMenu } from './lib/rineMenu.js';
