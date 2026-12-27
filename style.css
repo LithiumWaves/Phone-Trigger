@@ -13154,7 +13154,8 @@ body:has(#pp-phone-root.pp-pos-left) .pp-toast.pp-toast-rine { align-self: flex-
 /* —— The Amadeus system: its login screen's look ——
    Black screen, a faint grid, binary readouts, gold serif lettering with a glow, black fields
    with grey rims, under a grey title bar with the title engraved in it. */
-.pt-amx {
+.pt-amx,
+.pt-ama-held-acts {
     --amx-gold: #f4b030;
     --amx-gold-lite: #ffd98a;
     --amx-glow: 0 0 3px rgba(255, 150, 20, 0.75), 0 0 8px rgba(255, 120, 0, 0.3);
@@ -14062,4 +14063,120 @@ body:has(#pp-phone-root.pp-pos-left) .pp-toast.pp-toast-rine { align-self: flex-
     .pt-amx-neuro {
         animation: none !important;
     }
+}
+
+/* —— Taken over: the way back in —— */
+.pt-ama-held-acts {
+    position: absolute;
+    left: 8%;
+    right: 8%;
+    bottom: 4%;
+    inset-block-start: auto;
+    top: auto;
+    display: flex;
+    flex-direction: column;
+    background: none;
+    overflow: visible;
+    z-index: 3;
+}
+
+.pt-amx-term {
+    font-size: 11px;
+    line-height: 1.5;
+    color: #9aa1a7;
+}
+
+.pt-amx-hack-log {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.pt-amx-hack-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 2px 8px;
+    background: rgba(0, 0, 0, 0.82);
+    border: 1px solid #3f4245;
+    letter-spacing: 0.3em;
+    color: var(--amx-gold-lite);
+}
+
+.pt-amx-hack-row b {
+    font-weight: normal;
+    letter-spacing: 0.15em;
+    color: var(--amx-gold);
+    text-shadow: var(--amx-glow);
+}
+
+.pt-amx-hack-form {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+}
+
+.pt-amx-hack-form input {
+    flex: 1;
+    min-width: 0;
+    height: 24px;
+    box-sizing: border-box;
+    text-align: center;
+    letter-spacing: 0.6em;
+    font-size: 15px !important;
+}
+
+.pt-amx-trace {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    color: var(--amx-dim);
+}
+
+.pt-amx-trace span {
+    margin-right: 4px;
+}
+
+.pt-amx-trace i {
+    flex: 1;
+    height: 6px;
+    background: #1a1c1e;
+    border: 1px solid #3f4245;
+}
+
+.pt-amx-trace i.on {
+    background: #ff5a3a;
+    border-color: #ff7a52;
+    box-shadow: 0 0 4px rgba(255, 60, 20, 0.6);
+}
+
+.pt-amx-granted {
+    margin: 2px 0 0;
+    text-align: center;
+    font-size: 14px;
+    letter-spacing: 0.2em;
+    color: var(--amx-gold);
+    text-shadow: var(--amx-glow);
+}
+
+.pt-amx-btn[disabled].pt-amx-danger {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* The lock bar sits above the way in. */
+.pt-ama-held-acts ~ .pt-ama-held,
+.pt-ama-held:has(~ .pt-ama-held-acts) {
+    bottom: 22%;
+}
+
+/* A long page scrolls; nothing on it gets squeezed. */
+.pt-amx-body > * {
+    flex-shrink: 0;
+}
+
+.pt-amx-btn:not(.pt-amx-go-btn) {
+    padding-right: 10px;
 }
