@@ -13330,3 +13330,86 @@ body:has(#pp-phone-root.pp-pos-left) .pp-toast.pp-toast-rine { align-self: flex-
     background: var(--pt-ama-held, #7a2c2c);
     border: 1px solid rgba(255, 255, 255, 0.35);
 }
+
+/* No sprites: the card's picture as a video feed. A new expression eases in. */
+.pt-ama-feed-img {
+    transform-box: fill-box;
+    transform-origin: 50% 20%;
+    animation: pt-ama-feed-in 0.45s ease-out;
+}
+
+.pt-ama-feed-tint {
+    animation: pt-ama-tint-in 0.6s ease-out;
+}
+
+.pt-ama-feed-live {
+    animation: pt-ama-live 1.6s steps(2, jump-none) infinite;
+}
+
+@keyframes pt-ama-feed-in {
+    from { transform: scale(1.035); filter: brightness(1.25); }
+    to { transform: none; filter: none; }
+}
+
+@keyframes pt-ama-tint-in {
+    from { opacity: 0; }
+}
+
+@keyframes pt-ama-live {
+    50% { opacity: 0.25; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pt-ama-feed-img,
+    .pt-ama-feed-tint,
+    .pt-ama-feed-live {
+        animation: none;
+    }
+}
+
+/* Roles */
+.pt-ama-role {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    width: 100%;
+    padding: 8px;
+    text-align: left;
+    font: inherit;
+    color: #d6dde3;
+    background: #10161c;
+    border: 1px solid #3a434c;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.pt-ama-role b {
+    color: #f0e4b0;
+    font-weight: normal;
+    font-size: 13px;
+}
+
+.pt-ama-role:hover,
+.pt-ama-role:focus-visible,
+.pt-ama-role.pt-ama-on {
+    border-color: #dccd8f;
+    outline: none;
+}
+
+.pt-ama-toolrow {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.pt-ama-think .pt-ama-mini {
+    margin-top: 4px;
+}
+
+.pt-ama-item select {
+    font: inherit;
+    color: #e8eef3;
+    background: #0a0d10;
+    border: 1px solid #3a434c;
+    border-radius: 3px;
+}

@@ -1285,6 +1285,16 @@
                     <div class="pp-settings-block">
                         <label><input id="pt_ama_on" type="checkbox" /><span>Amadeus</span></label>
                         <small>Open it from the phone's menu. Copies, their backups and talks are kept per chat. Works with or without time travel. Off = no Amadeus app, and copies never call.</small>
+                        <label for="pt_ama_role"><span>Your role (this chat)</span></label>
+                        <select id="pt_ama_role">
+                            <option value="">Not chosen yet (setting up)</option>
+                            <option value="admin">System administrator</option>
+                            <option value="user">User</option>
+                            <option value="none">Unrelated (no app)</option>
+                        </select>
+                        <small>Administrators make copies, back them up and restore them, read the conversation logs and set which characters have access (in the app: Access). Users can only talk with the copies. Unrelated: no Amadeus on your phone until a character who administers it grants you access in the story.</small>
+                        <label><input id="pt_ama_preset" type="checkbox" /><span>Calls use the chat preset</span></label>
+                        <small>On: a copy's lines are written like regular messages, with your preset and the whole chat, so it sees what is going on around you (it's a video call) — it's still told that only its backup is memory. Off: written on their own, with only the latest few messages as what its camera sees.</small>
                     </div>
                     <h3 class="pp-menu-sub">It calls you</h3>
                     <div class="pp-settings-block">

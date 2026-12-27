@@ -48,7 +48,7 @@ import { initLabUi, refreshLab, labMemCommand } from './lib/labMembers.js';
 import { initAddressBookUi, resetAddressBookNav } from './lib/addressBook.js';
 import { initMachineFloorUi } from './lib/timeleapApp.js';
 import './lib/dataFolderApp.js';
-import { initAmadeusUi, onAmadeusChatMessage, onAmadeusChatChanged, updateAmadeusPrompts } from './lib/amadeus.js';
+import { initAmadeusUi, onAmadeusChatMessage, onAmadeusChatChanged, updateAmadeusPrompts, updateAmadeusRolePrompt, handleAmadeusTags } from './lib/amadeus.js';
 import { resetRineNav } from './lib/rineApp.js';
 import { ingestRineFromMessage, updateRinePrompts } from './lib/rineChat.js';
 import { initRineMenu, syncRineMenu } from './lib/rineMenu.js';
@@ -1619,6 +1619,8 @@ function registerEvents() {
             if (msg && !msg.is_user && !msg.is_system) {
                 noteTipsMessage();
                 const speaker = resolveSpeakingContact(msg) || null;
+                // An Amadeus administrator granting or revoking your access (tag removed).
+                safeAmadeus(() => handleAmadeusTags(Number(messageId), speaker));
                 // A leap-aware character's <timeleap/> marker: stripped, and they leap.
                 const marked = /<timeleap\b/i.test(String(msg.mes || ''));
                 handleLeapMarker(Number(messageId), speaker);
@@ -1672,6 +1674,7 @@ function registerEvents() {
             updateTimeleapPrompt(speaker);
             updateLeapAwarePrompt(speaker);
             updateReadingSteinerPrompt(speaker);
+            safeAmadeus(() => updateAmadeusRolePrompt(speaker));
         } catch (err) {
             console.debug(LOG, 'mail memory refresh failed', err);
         }
