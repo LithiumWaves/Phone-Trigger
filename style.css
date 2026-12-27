@@ -13239,3 +13239,79 @@ body:has(#pp-phone-root.pp-pos-left) .pp-toast.pp-toast-rine { align-self: flex-
     border-radius: 3px;
     padding: 2px 4px;
 }
+
+/* Speaker mode: the copy, shrunk to a strip over the chat. */
+#pt-ama-strip {
+    position: fixed;
+    top: calc(var(--topBarBlockSize, 40px) + 8px);
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(560px, calc(100vw - 16px));
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 8px;
+    background: linear-gradient(#141a20, #07090b);
+    border: 1px solid #dccd8f;
+    border-radius: 8px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.55);
+    color: #e8eef3;
+    font: 12px/1.35 "PT Kosugi", Kosugi, monospace;
+    z-index: 3000;
+}
+
+.pt-ama-strip-face {
+    width: 40px;
+    height: 40px;
+    flex: none;
+    object-fit: cover;
+    object-position: 50% 10%;
+    border: 1px solid #3a434c;
+    background: #1a2129;
+}
+
+.pt-ama-strip-main {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.pt-ama-strip-name {
+    color: #dccd8f;
+    font-size: 11px;
+}
+
+.pt-ama-strip-line {
+    max-height: 4.1em;
+    overflow-y: auto;
+}
+
+.pt-ama-strip-say input {
+    width: 100%;
+    box-sizing: border-box;
+    font: inherit;
+    color: #e8eef3;
+    background: #0a0d10;
+    border: 1px solid #3a434c;
+    border-radius: 3px;
+    padding: 2px 6px;
+}
+
+.pt-ama-strip-btns {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.pt-ama-strip-btns button {
+    width: 26px;
+    height: 22px;
+    padding: 0;
+    color: #dccd8f;
+    background: #10161c;
+    border: 1px solid #3a434c;
+    border-radius: 4px;
+    cursor: pointer;
+}

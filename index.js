@@ -48,7 +48,7 @@ import { initLabUi, refreshLab, labMemCommand } from './lib/labMembers.js';
 import { initAddressBookUi, resetAddressBookNav } from './lib/addressBook.js';
 import { initMachineFloorUi } from './lib/timeleapApp.js';
 import './lib/dataFolderApp.js';
-import { initAmadeusUi } from './lib/amadeus.js';
+import { initAmadeusUi, onAmadeusChatMessage, onAmadeusChatChanged, updateAmadeusPrompts } from './lib/amadeus.js';
 import { resetRineNav } from './lib/rineApp.js';
 import { ingestRineFromMessage, updateRinePrompts } from './lib/rineChat.js';
 import { initRineMenu, syncRineMenu } from './lib/rineMenu.js';
@@ -1583,6 +1583,7 @@ function registerEvents() {
         refreshPower();
         refreshEchelon();
         refreshOmega();
+        safeAmadeus(() => onAmadeusChatChanged());
         updateMenuStatus();
         updateMailPrompt();
         updateRinePrompts(resolveSpeakingContact());
@@ -1609,6 +1610,7 @@ function registerEvents() {
         // A reply that ends SERN's raid: was its outcome pivotal enough to converge on?
         setTimeout(() => checkRaid({ judge: true }), 1500);
         onFakeCallMessage();
+        safeAmadeus(() => onAmadeusChatMessage(Number(messageId)));
         noteInitiativeActivity();
         noteCallInitiativeActivity();
         try {
@@ -1680,6 +1682,7 @@ function registerEvents() {
             updateStoryClockPrompt(); // the time as of this reply
             updatePowerPrompt(); // the battery as of this reply
             updateSernPrompt();
+            safeAmadeus(() => updateAmadeusPrompts());
             setInitiativeGenerationBusy(true);
             setCallInitiativeGenerationBusy(true);
             setWorldGenerationBusy(true);
@@ -1710,6 +1713,15 @@ function registerEvents() {
             clearGenBusy();
             refreshIfOpen();
         });
+    }
+}
+
+/** Amadeus hooks never break the chat's own handling. */
+function safeAmadeus(fn) {
+    try {
+        fn();
+    } catch (err) {
+        console.debug(LOG, 'Amadeus hook failed', err);
     }
 }
 
