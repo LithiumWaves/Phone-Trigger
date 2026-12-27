@@ -11191,6 +11191,127 @@ body.pt-no-msg-stamps .pt-story-stamp {
 .pp-phone[data-crown="bumper"] .pp-sbars,
 .pp-phone[data-crown="bumper"] .pp-sbatt { color: #2aa4ee; fill: #2aa4ee; }
 
+/* —— Maho's WOKIA smartphone (Steins;Gate 0): a touch body in the WOKIA frame ——
+   The whole body is one SVG (lib/smartphone.js wokiaFrameHtml) on the reference's own
+   724 × 1387 box; these sizes put the glass where it sits there: 14.9% in from each side,
+   107 units from the top (ear row), 899 tall, and 381 units of chin under it. */
+.pp-phone[data-body="touch"][data-crown="wokia"] {
+    --pp-wk-w: var(--pp-phone-w);
+    --pp-wk-top: calc(var(--pp-phone-w) * 0.14779);
+    --pp-wk-bot: calc(var(--pp-phone-w) * 0.52624);
+    /* glass 899 tall, less its top edge and the status bar and dock (at the screen's own scale) */
+    --pp-view-h: calc(var(--pp-phone-w) * (1.24171 - 0.007 - 0.7465 * (0.072 + 0.124)) - 1px);
+}
+
+.pp-phone[data-crown="wokia"] .pp-lid-face {
+    padding: 0 14.917%;
+    overflow: visible;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    filter: drop-shadow(0 16px 18px rgba(0, 0, 0, 0.42));
+}
+
+.pp-phone[data-crown="wokia"] .pp-lid-face::before,
+.pp-phone[data-crown="wokia"] .pp-lid-face::after,
+.pp-back-wokia::before,
+.pp-back-wokia::after { content: none; }
+
+.pp-wk {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+}
+
+.pp-wk-silver { fill: var(--pp-red); }
+.pp-wk-navy { fill: var(--pp-red-deep); }
+.pp-wk-neon { fill: var(--pp-accent); }
+.pp-wk-u { fill: none; stroke: var(--pp-accent); stroke-width: 8; stroke-linejoin: round; }
+.pp-wk-edge { fill: none; stroke: rgba(255, 255, 255, 0.35); stroke-width: 1.5; }
+.pp-wk-rimline { fill: none; stroke: rgba(0, 0, 0, 0.16); stroke-width: 1.2; }
+.pp-wk-rim { fill: rgba(70, 66, 52, 0.3); }
+.pp-wk-hi { fill: none; stroke: rgba(255, 255, 255, 0.75); stroke-width: 3; stroke-linecap: round; }
+.pp-wk-bezel { fill: rgba(255, 255, 255, 0.5); }
+.pp-wk-bezel-r { fill: rgba(255, 255, 255, 0.12); }
+.pp-wk-glass { fill: #000; }
+.pp-wk-bowlrim { fill: none; stroke: rgba(160, 182, 214, 0.35); stroke-width: 2; }
+.pp-wk-grille { fill: #050a16; stroke: rgba(130, 152, 186, 0.55); stroke-width: 0.9; }
+.pp-wk-logo { font: italic 700 25px Arial, "Helvetica Neue", sans-serif; letter-spacing: 0.5px; fill: #dde4ec; }
+.pp-wk-logo-back { font-size: 58px; letter-spacing: 2px; fill: var(--pp-red-deep); opacity: 0.85; }
+.pp-wk-tray { fill: color-mix(in srgb, var(--pp-red) 90%, #fff); stroke: rgba(60, 66, 72, 0.5); stroke-width: 1.6; }
+.pp-wk-crease { fill: none; stroke: rgba(255, 255, 255, 0.6); stroke-width: 1.2; }
+.pp-wk-bay { fill: rgba(30, 40, 55, 0.35); }
+.pp-wk-keyrim { fill: none; stroke: rgba(150, 175, 200, 0.55); stroke-width: 1.4; }
+.pp-wk-keydots { fill: rgba(140, 165, 195, 0.75); }
+.pp-wk-slot { fill: #03060c; }
+.pp-wk-earplate { fill: color-mix(in srgb, var(--pp-red) 88%, #fff); stroke: rgba(80, 84, 92, 0.45); stroke-width: 1.4; }
+.pp-wk-speaker { fill: #141414; stroke: rgba(0, 0, 0, 0.4); }
+
+/* The top of the body holds the earpiece plate and camera (drawn in the SVG) */
+.pp-phone[data-crown="wokia"] .pp-ear-row { height: var(--pp-wk-top); }
+.pp-phone[data-crown="wokia"] .pp-ear-row > * { visibility: hidden; }
+
+.pp-phone[data-crown="wokia"] .pp-screen {
+    /* Inside the glass everything is sized off the glass, which is narrower than the body:
+       0.7465 × puts the status bar, tiles and dock in the same proportion to the glass as on
+       Okabe's phone. The chin keeps the body's unit (--pp-wk-w). */
+    --pp-phone-w: calc(var(--pp-wk-w) * 0.7465);
+    position: relative;
+    z-index: 2;
+    padding: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+.pp-phone[data-crown="wokia"] .pp-lcd {
+    border: 0;
+    border-top: calc(var(--pp-wk-w) * 0.007) solid #161616;
+    border-radius: 0;
+    background: #000;
+    box-shadow: none;
+}
+
+/* The chin is all frame: WOKIA bowl, tray and key are drawn; the key is a hit area over it */
+.pp-phone[data-crown="wokia"] .pp-chin {
+    position: relative;
+    display: block;
+    height: var(--pp-wk-bot);
+    margin: 0;
+    padding: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+.pp-phone[data-crown="wokia"] .pp-home-btn {
+    position: absolute;
+    left: calc(var(--pp-wk-w) * 0.23204);
+    top: calc(var(--pp-wk-w) * 0.20304);
+    width: calc(var(--pp-wk-w) * 0.23757);
+    height: calc(var(--pp-wk-w) * 0.06354);
+    aspect-ratio: auto;
+    border: 0;
+    border-radius: calc(var(--pp-wk-w) * 0.011);
+    background: transparent;
+    box-shadow: none;
+}
+
+.pp-phone[data-crown="wokia"] .pp-home-btn:active { background: rgba(0, 0, 0, 0.28); filter: none; }
+
+/* The back (wokiaBackSvg) */
+.pp-back.pp-back-wokia {
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    filter: drop-shadow(0 14px 18px rgba(0, 0, 0, 0.42));
+}
+
 /* ==========================================================================
    RINE — in-game look (Steins;Gate 0): silver header with the members' square
    pictures, pale blue backdrop, names over white tailed bubbles, reader
