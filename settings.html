@@ -122,7 +122,7 @@
                             <input id="pp_manner_feature" type="checkbox" />
                             <span>Manner mode</span>
                         </label>
-                        <small>Adds a Manner mode switch to the phone's Settings: it vibrates instead of ringing or chiming (the phone and the MAIL chip shake, and phones that can vibrate do). An icon shows in the status bar while it's on.</small>
+                        <small>The phone vibrates instead of ringing or chiming (the phone and the MAIL chip shake, and phones that can vibrate do). An icon shows in the status bar while it's on. The phone's own Settings has Manner mode and Battery switches too.</small>
                         <label>
                             <input id="pp_manner_now" type="checkbox" />
                             <span>Manner mode is on</span>
@@ -967,16 +967,27 @@
                         <small>
                             A D-Mail is <b>drastic</b> when it crosses an attractor field or moves the meter by 0.25 or more. Once too
                             many are in effect at once, the next drastic one throws the worldline into the <b>Omega attractor field</b>:
-                            a negative reading the meter can only show without its first digit (<code>&nbsp;.275349</code>), and the
-                            sender's life is undone at the root (who they met, what they built, the lab itself), written into the change
-                            and sent through your Propose / lorebook / card screens. Undo one of those D-Mails, or send a drastic one that
-                            escapes, to get out. A reading typed by hand is never overruled.
+                            a negative reading the meter can only show without its first digit (<code>&nbsp;.275349</code>), with a
+                            drastic change of its own written into the D-Mail's and sent through your Propose / lorebook / card screens.
+                            Undo one of those D-Mails, or send a drastic one that escapes, to get out. A reading typed by hand is never
+                            overruled.
                         </small>
+                        <label for="pp_omega_style">What the fall changes</label>
+                        <select id="pp_omega_style">
+                            <option value="creative">The AI decides (history, the people, the place, the sender's life…)</option>
+                            <option value="life">Always undo the sender's life</option>
+                        </select>
+                        <small>An undone life still leaves the sender a life: someone who never forgot them, a bond that formed instead, work, a passion.</small>
                         <div>This chat: <b id="pp_omega_count">off</b></div>
                         <label for="pp_omega_at">The drastic D-Mail that falls into Omega (counting those in effect)</label>
                         <input id="pp_omega_at" type="number" min="1" max="20" step="1" class="text_pole" style="max-width:5em;" />
                     </div>
-                    <h3 class="pp-menu-sub">SERN / ECHELON</h3>
+            </section>
+
+            <section class="pp-menu-cat" data-cat="sern" data-title="SERN" data-icon="◉">
+                <p class="pp-menu-lead">ECHELON listens. SERN keeps what it hears, and sends its Rounders.</p>
+                    <p class="pp-settings-note">Needs D-Mail (System → Time travel). Off by default.</p>
+                    <h3 class="pp-menu-sub">ECHELON</h3>
                     <div class="pp-settings-block">
                         <label>
                             <input id="pp_echelon_enabled" type="checkbox" />
@@ -1027,6 +1038,15 @@
                         <input id="pp_raid_warn" type="number" min="0" max="10" step="1" class="text_pole" style="max-width:5em;" />
                         <label for="pp_raid_len">Replies the raid lasts</label>
                         <input id="pp_raid_len" type="number" min="1" max="20" step="1" class="text_pole" style="max-width:5em;" />
+                        <label>
+                            <input id="pp_raid_convergence" type="checkbox" />
+                            <span>A raid can become a convergence point</span>
+                        </label>
+                        <small>
+                            When a raid is over, the AI looks at what happened. Only an outcome that would reshape history counts (the
+                            time machine destroyed or seized, someone killed or taken for good), and most raids have none. If one does,
+                            it becomes a convergence point in this attractor field: leap back and it happens again, another way.
+                        </small>
                         <label>Rounders</label>
                         <div id="pp_rounders_panel" class="pp-rs-panel"></div>
                         <small>The SERN DB app shows the raid and can send the Rounders now, end the raid or forget it.</small>

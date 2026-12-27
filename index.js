@@ -33,7 +33,7 @@ import { updateWorldlinePrompt } from './lib/dmail.js';
 import { updateCallMemoryPrompt } from './lib/callMemory.js';
 import { updateTimeleapPrompt } from './lib/timeleap.js';
 import { initEchelonUi, refreshEchelon, updateSernPrompt } from './lib/echelon.js';
-import { rounderCommand, raidCommand } from './lib/rounders.js';
+import { rounderCommand, raidCommand, checkRaid } from './lib/rounders.js';
 import { initOmegaUi, refreshOmega } from './lib/omega.js';
 import './lib/echelonApp.js';
 import { initPowerUi, refreshPower, updatePowerPrompt, phoneDead } from './lib/power.js';
@@ -1604,6 +1604,8 @@ function registerEvents() {
 
     eventSource.on(event_types.MESSAGE_RECEIVED, async (messageId) => {
         onStoryMessage(Number(messageId));
+        // A reply that ends SERN's raid: was its outcome pivotal enough to converge on?
+        setTimeout(() => checkRaid({ judge: true }), 1500);
         onFakeCallMessage();
         noteInitiativeActivity();
         noteCallInitiativeActivity();
