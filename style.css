@@ -11212,10 +11212,11 @@ body.pt-no-msg-stamps .pt-story-stamp {
     filter: drop-shadow(0 16px 18px rgba(0, 0, 0, 0.42));
 }
 
+/* Its own drawn shape: no square finish/deco layers (they'd show as a box around it). */
 .pp-phone[data-crown="wokia"] .pp-lid-face::before,
 .pp-phone[data-crown="wokia"] .pp-lid-face::after,
-.pp-back-wokia::before,
-.pp-back-wokia::after { content: none; }
+.pp-phone .pp-back.pp-back-wokia::before,
+.pp-phone .pp-back.pp-back-wokia::after { content: none !important; }
 
 .pp-wk {
     position: absolute;
@@ -14331,4 +14332,92 @@ body:has(#pp-phone-root.pp-pos-left) .pp-toast.pp-toast-rine { align-self: flex-
     display: flex;
     flex-wrap: wrap;
     gap: 4px;
+}
+
+/* —— Calls: delete a line, stop a reply, the hidden guide box —— */
+.pp-call-header {
+    position: relative;
+}
+
+.pp-call-guide-hot {
+    position: absolute;
+    top: 6px;
+    right: 8px;
+}
+
+.pp-call-bubble[data-call-turn] {
+    position: relative;
+    cursor: pointer;
+}
+
+.pp-call-bubble.pp-call-sel {
+    outline: 1px solid currentColor;
+    outline-offset: 1px;
+}
+
+.pp-call-del {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    width: 18px;
+    height: 18px;
+    padding: 0;
+    border: 1px solid #b3412b;
+    border-radius: 50%;
+    background: #fff;
+    color: #b3412b;
+    font-size: 10px;
+    line-height: 1;
+    cursor: pointer;
+    z-index: 1;
+}
+
+.pp-call-stop {
+    display: block;
+    margin-top: 3px;
+    padding: 1px 8px;
+    font: inherit;
+    font-size: 10px;
+    color: #b3412b;
+    background: transparent;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    cursor: pointer;
+}
+
+.pp-call-guide {
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin: 4px 6px 0;
+    padding: 5px;
+    border: 1px dashed rgba(120, 150, 180, 0.6);
+    border-radius: 4px;
+}
+
+.pp-call-guide textarea {
+    font: inherit;
+    resize: none;
+    max-width: 100%;
+}
+
+.pp-call-guide-acts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+}
+
+.pp-call-guide-acts .pp-btn {
+    flex: 1;
+    width: auto;
+    min-height: 0;
+    padding: 3px 6px;
+    font-size: 10px;
+}
+
+/* A character's position, under their access. */
+.pt-amx-card-title {
+    margin: -2px 6px 4px;
+    font-size: 11px !important;
 }
