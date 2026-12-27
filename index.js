@@ -32,6 +32,10 @@ import { ensureNotifyHost } from './lib/notify.js';
 import { updateWorldlinePrompt } from './lib/dmail.js';
 import { updateCallMemoryPrompt } from './lib/callMemory.js';
 import { updateTimeleapPrompt } from './lib/timeleap.js';
+import { initEchelonUi, refreshEchelon, updateSernPrompt } from './lib/echelon.js';
+import './lib/echelonApp.js';
+import { initPowerUi, refreshPower, updatePowerPrompt, phoneDead } from './lib/power.js';
+import { initReadingSteinerUi, updateReadingSteinerPrompt, refreshSteinerPanels, steinerCommand } from './lib/readingSteiner.js';
 import { initMailUi } from './lib/mailUi.js';
 import { initContextMenu } from './lib/contextMenu.js';
 import { initConsequences, refreshConsequences, updateIgnorePrompt } from './lib/consequences.js';
@@ -296,6 +300,7 @@ function onFeaturesChanged() {
         }
         updateTimeleapPrompt();
         updateLeapAwarePrompt();
+        updateReadingSteinerPrompt();
     } catch (err) {
         console.warn(LOG, 'refreshing time travel prompts failed', err);
     }
@@ -1277,6 +1282,8 @@ function registerSlashCommands() {
     }, 'Open the TIPS glossary.');
     simple('labmem', (text) => labMemCommand(text),
         'Lab members. <code>/labmem</code> lists them; <code>/labmem Kurisu 4 Assistant</code> sets a number and title.');
+    simple('steiner', (text) => steinerCommand(text),
+        'Reading Steiner. <code>/steiner</code> lists each character\'s; <code>/steiner Kurisu flashes</code> sets one (none, deja vu, flashes, full).');
     simple('cardundo', (text) => cardUndoCommand(text),
         'Undo Phone Trigger\'s last rewrite of a character card (the active character, or a name).');
     simple('fakecall', (text) => {
@@ -1446,6 +1453,10 @@ function registerSlashCommands() {
             if (!body) {
                 return 'Usage: /mailsend subject="Hello" Your message here';
             }
+            if (phoneDead()) {
+                toast('Your phone is dead. Charge it first (phone Settings, or Menu → System).', 'warning', 'PHONE');
+                return 'Your phone is dead';
+            }
             await sendUserEmail({
                 subject: String(subject),
                 body,
@@ -1505,6 +1516,9 @@ function initFeatureUi() {
         () => initMachineFloorUi(),
         () => initMultiplayer(),
         () => initCardHistoryUi(),
+        () => initReadingSteinerUi(),
+        () => initPowerUi(),
+        () => initEchelonUi(),
         () => initWorldlineUi(() => updateWorldlinePrompt()),
         () => setConvergenceChangeHandler(() => updateWorldlinePrompt()),
         () => document.getElementById('pp_open_worldline_map')?.addEventListener('click', () => {
@@ -1545,6 +1559,7 @@ function registerEvents() {
         }
         updateTimeleapPrompt();
         updateLeapAwarePrompt();
+        updateReadingSteinerPrompt();
         renderLeapAwareList();
         updateSnoopPrompt();
         noteInitiativeActivity();
@@ -1567,6 +1582,9 @@ function registerEvents() {
         markNewChatForRine();
         syncRineMenu();
         refreshWorldlinePanels();
+        refreshSteinerPanels();
+        refreshPower();
+        refreshEchelon();
         updateMenuStatus();
         updateMailPrompt();
         updateRinePrompts(resolveSpeakingContact());
@@ -1578,6 +1596,7 @@ function registerEvents() {
         }
         updateTimeleapPrompt();
         updateLeapAwarePrompt();
+        updateReadingSteinerPrompt();
         renderLeapAwareList();
         updateSnoopPrompt();
         refreshIfOpen();
@@ -1650,6 +1669,7 @@ function registerEvents() {
             updateRinePrompts(speaker);
             updateTimeleapPrompt(speaker);
             updateLeapAwarePrompt(speaker);
+            updateReadingSteinerPrompt(speaker);
         } catch (err) {
             console.debug(LOG, 'mail memory refresh failed', err);
         }
@@ -1658,6 +1678,8 @@ function registerEvents() {
         eventSource.on(event_types.GENERATION_STARTED, (...args) => {
             updateIgnorePrompt();
             updateStoryClockPrompt(); // the time as of this reply
+            updatePowerPrompt(); // the battery as of this reply
+            updateSernPrompt();
             setInitiativeGenerationBusy(true);
             setCallInitiativeGenerationBusy(true);
             setWorldGenerationBusy(true);
@@ -1756,7 +1778,7 @@ setMailReceivedHandler((email) => {
     refreshIfOpen();
     updateFabVisibility();
     const s = getSettings();
-    if (s.autoOpenOnMail) {
+    if (s.autoOpenOnMail && !phoneDead()) {
         openPhone('inbox');
     }
     console.debug(LOG, 'Mail received', email.id, email.subject);

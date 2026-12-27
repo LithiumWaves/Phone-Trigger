@@ -39,6 +39,9 @@ SillyTavern extension that recreates the Steins;Gate **Phone Trigger** loop: ope
 - **Undoing D-Mails** — a D-Mail that contradicts an earlier one cancels it and the meter goes back
 - **Worldline map** — every D-Mail, undo and leap on an oscilloscope-style chart of attractor fields (**1.048596**, the Steins;Gate worldline, gets its own gold band between β and α — and there no convergence point binds); **⚡ Shift** moves the worldline from the map itself: write what changes and it goes through like a D-Mail (cards and lorebooks edited per your D-Mail settings, then the meter), or leave it empty and the meter just plays and the worldline moves — either way you can name the reading or let the meter pick, and say whether a D-Mail caused it (the default) or something else (named, or left unknown — then it isn't counted or described as a D-Mail); **Add by hand** (in its log) adds a D-Mail fact without moving the meter; a worldline shift without a fact, either *now* (the meter moves) or *earlier*, slotted in after any point on the timeline while the meter stays put; or the chat's starting point. Hand-added entries can be removed with ×
 - **Convergence & milestones** — outcomes the worldline keeps reaching; field crossings and a target reading
+- **Reading Steiner for characters** — each character can keep a trace of abandoned worldlines: **Déjà vu**, **Flashes** or **Full**; every D-Mail, undone D-Mail or shift leaves one for whoever had it at that moment (not time leaps: only the leaper remembers those), and only the speaker's goes into the prompt
+- **SERN / ECHELON** (optional, off by default) — D-Mails can be intercepted and kept in SERN's database; SERN's attention grows with what it holds (told to the AI as narrator knowledge); the **SERN DB** app lets a hacker delete records, which can shift the worldline
+- **Manner mode & battery** (optional, each off by default) — the phone vibrates instead of ringing; the battery drains with story time and calls, and at 0% the phone is dead until you plug it in
 - **RINE** — a chat messenger app laid out like the one in Steins;Gate 0 (silver header with the members' pictures, names over white bubbles, little reader pictures under each message, round stamp and send buttons, a **wallpaper per conversation**): one-on-one and group chats with the people in your address book in short bubbles (typing dots, read pictures, stamps — built-in or your own PNGs); characters text you on their own and from the main chat, the story remembers it, and D-RINE sends D-Mails from it. **Hold a contact** (or right-click it) to pick their profile picture: their character card picture (the default, moved and zoomed inside the frame), the first letter of their name, or a picture you upload and crop; hold your own picture in a chat to set yours (your persona's picture by default). **Force a RINE** with the faint signal bars in RINE's top bar (or hold its title): pick who writes and what about — on the chats list it arrives in your latest chat with them, inside a chat (groups too) it arrives there; or `/forcerine Name guidance`. **Write RINE like a regular chat message** (Menu → RINE) sends RINE through SillyTavern's normal pipeline — preset, lorebooks, author's note, full card and chat history — on its own switch, separate from mail's
 - **@channel** — an anonymous textboard app where characters post too
 - **Address book** — per chat: pick who starts in your phone, save them under your own names (the story keeps real names), add the rest later from their mail or call; each contact can have its own ringtone and mail tone
@@ -94,6 +97,7 @@ Works with [ST-Multiplayer](https://github.com/LithiumWaves/ST-Muliplayer) **1.6
 | `/cardundo [name]` | Roll a character card back to before Phone Trigger's last rewrite |
 | `/forcerine <name> [guidance]` (`/rineforce`) | Make a character RINE you now |
 | `/labmem [name number title]` | List lab members, or set one (`/labmem Kurisu 4 Assistant`) |
+| `/steiner [name level]` | List characters' Reading Steiner, or set one (`/steiner Kurisu flashes`: none, deja vu, flashes, full) |
 
 ## Character mail
 
@@ -257,6 +261,30 @@ D-Mail screen → **Worldline map**, Menu → D-Mail, or `/worldlines`. D-Mails 
 ### Convergence & milestones
 
 **Convergence points** (D-Mail settings or the phone's D-Mail screen) are outcomes the worldline reaches however anyone tries to stop them — until the divergence crosses into another attractor field, or reaches the Steins;Gate worldline (1.048596), where nothing is fated. Each point has a **Knows** row: tap you or a chat character to mark who knows it's fated; by default nobody does, so the AI treats it as narrator knowledge and doesn't write anyone as having lived through it before. Optionally count how often each is reached (checked after each time leap). **Milestones** (optional): crossing a field makes the meter's first tube hesitate, and a target reading of your choice makes the home meter glow.
+
+### Reading Steiner (characters)
+
+You always remember the worldline from before a shift. Characters can too (Menu → Time Leap → *Reading Steiner*, the worldline map's **Reading Steiner** section, or `/steiner`), at one of four levels per chat:
+
+- **None** (the default) — they live in the new worldline and remember nothing else.
+- **Déjà vu** — now and then (25% of their replies by default) a passing sense that something should be different, never a clear memory.
+- **Flashes** — fragments they can't place, surfacing when the scene echoes them.
+- **Full** — they remember the worldline before the shift, as you do.
+
+Every D-Mail, undone D-Mail and shift by hand leaves a trace for whoever had a Reading Steiner at that moment (time leaps don't: only the leaper remembers the future they left); the map lists who sensed each shift (◉). Only the speaking character's traces go into the prompt. Raising someone's level later doesn't give them older traces, lowering it dulls what they have, and déjà vu and flashes fade after a few more shifts (Full keeps four times as many). *Everyone else* sets a level for all characters without their own: **Déjà vu** for everyone means the whole cast keeps a faint trace.
+
+### SERN / ECHELON
+
+Off by default (Menu → D-Mail → *SERN / ECHELON*). D-Mails are ordinary text mail on the way, so ECHELON can catch them (100% by default) and SERN keeps what it catches. As the records SERN holds pile up (1, 3, 6), a narrator-only note tells the AI that SERN has **logged** anomalous mails, is **investigating**, then is **acting**. Characters only know if the story shows them; @channel threads that follow the story pick up rumors from *investigating* on. Shifts by hand from something other than a D-Mail aren't intercepted.
+
+The **SERN DB** app (menu page 2, or the app drawer) is a terminal on SERN's records, with how far its attention has gone. Pick a **hacker** (you or anyone in the chat) and **Delete** a record — only if the lab can read SERN's legacy format (*legacy decoder (IBN 5100)*, per chat). With *Deleting a record can shift the worldline* on, the worldline map then opens **⚡ Shift** filled in (caused by *SERN record deleted*): send it or cancel. **undo** puts a deleted record back. An undone D-Mail was never sent, so its record goes too.
+
+### Manner mode and battery
+
+Both off by default (Menu → System).
+
+- **Manner mode** adds a switch to the phone's Settings: mail tones, RINE tones and ringtones become a vibration (the phone and the MAIL chip shake; phones that can vibrate do), with an icon in the status bar.
+- **Battery**: your phone's battery drains as story time passes (2% per story hour) and faster during calls (0.5% per minute). It shows in the status bar and blinks red at 15%; the AI is told when it's low. At 0% the phone is dead: it opens on an empty battery, incoming calls are missed, mail and RINE arrive unseen, `/mailsend` refuses, and the AI is told your phone is off. **Plug in** (the dead screen or phone Settings → *Battery*) charges it and brings it back on, with a note of what came in while it was off. Sleeping (Clock → Sleep) charges it fully. Other people's phones are never affected.
 
 ### RINE
 
