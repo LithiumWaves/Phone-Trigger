@@ -12861,7 +12861,7 @@ body:has(#pp-phone-root.pp-pos-left) .pp-toast.pp-toast-rine { align-self: flex-
     stroke: #fff2c0;
 }
 
-/* The app's own pages: copy list, copy, new backup — the lab's dark data screen. */
+/* The app's own pages: the Amadeus system's screen (see the pt-amx rules further down). */
 .pp-view-app.pp-app-amadeus {
     position: relative;
     display: flex;
@@ -12871,222 +12871,6 @@ body:has(#pp-phone-root.pp-pos-left) .pp-toast.pp-toast-rine { align-self: flex-
     font-size: 12px;
 }
 
-.pt-ama-head {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 6px 10px;
-    border-bottom: 1px solid #3a434c;
-    background: linear-gradient(#141a20, #0a0d10);
-    flex: none;
-}
-
-.pt-ama-head img {
-    height: 18px;
-    width: auto;
-}
-
-.pt-ama-head span {
-    font-size: 13px;
-    letter-spacing: 0.04em;
-    overflow: hidden;
-    white-space: nowrap;
-    text-overflow: ellipsis;
-}
-
-.pt-ama-scroll {
-    flex: 1;
-    min-height: 0;
-    overflow-y: auto;
-    padding: 8px 10px 12px;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    background: radial-gradient(ellipse at 50% 0%, #1a2129, #07090b 70%);
-}
-
-.pt-ama-row {
-    display: flex;
-    gap: 8px;
-    align-items: center;
-    width: 100%;
-    padding: 6px;
-    text-align: left;
-    color: inherit;
-    font: inherit;
-    background: #10161c;
-    border: 1px solid #3a434c;
-    border-radius: 4px;
-    cursor: pointer;
-}
-
-.pt-ama-row:hover,
-.pt-ama-row:focus-visible {
-    border-color: #dccd8f;
-    outline: none;
-}
-
-.pt-ama-face {
-    width: 36px;
-    height: 36px;
-    flex: none;
-    object-fit: cover;
-    object-position: 50% 15%;
-    border: 1px solid #3a434c;
-    background: #1a2129;
-}
-
-.pt-ama-face-big {
-    width: 56px;
-    height: 56px;
-}
-
-.pt-ama-row-main {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    min-width: 0;
-}
-
-.pt-ama-row-name {
-    font-size: 14px;
-    color: #f0e4b0;
-}
-
-.pt-ama-row-meta,
-.pt-ama-row-think,
-.pt-ama-note,
-.pt-ama-empty {
-    color: #8e9aa5;
-    font-size: 11px;
-}
-
-.pt-ama-row-think {
-    font-style: italic;
-    overflow: hidden;
-    white-space: nowrap;
-    text-overflow: ellipsis;
-}
-
-.pt-ama-empty,
-.pt-ama-note {
-    margin: 0;
-    line-height: 1.4;
-}
-
-.pt-ama-card {
-    display: flex;
-    gap: 8px;
-    align-items: center;
-}
-
-.pt-ama-think {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    padding: 6px 8px;
-    border-left: 2px solid #dccd8f;
-    background: #10161c;
-    line-height: 1.4;
-    color: #d6dde3;
-}
-
-.pt-ama-think b {
-    color: #dccd8f;
-    font-weight: normal;
-    font-size: 10px;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-}
-
-.pt-ama-btn,
-.pt-ama-mini {
-    font: inherit;
-    color: #2a1400;
-    background: linear-gradient(#f3e3a2, #c9a64d);
-    border: 1px solid #8c2200;
-    border-radius: 999px;
-    padding: 6px 12px;
-    cursor: pointer;
-}
-
-.pt-ama-btn[disabled] {
-    opacity: 0.6;
-    cursor: progress;
-}
-
-.pt-ama-mini {
-    padding: 2px 8px;
-    font-size: 11px;
-    align-self: flex-start;
-}
-
-.pt-ama-danger {
-    color: #ffd8cc;
-    background: #3a1008;
-    margin-top: 6px;
-}
-
-.pt-ama-sec summary {
-    cursor: pointer;
-    color: #dccd8f;
-    padding: 2px 0;
-}
-
-.pt-ama-sec[open] {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-}
-
-.pt-ama-item {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 6px;
-    padding: 4px 6px;
-    background: #10161c;
-    color: #d6dde3;
-    line-height: 1.35;
-}
-
-.pt-ama-item em {
-    color: #8e9aa5;
-}
-
-.pt-ama-on {
-    border-left: 2px solid #dccd8f;
-}
-
-.pt-ama-archived {
-    opacity: 0.5;
-}
-
-.pt-ama-mem {
-    white-space: pre-wrap;
-    color: #d6dde3;
-    line-height: 1.4;
-}
-
-.pt-ama-form label {
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-}
-
-.pt-ama-form label.pt-ama-radio {
-    flex-direction: row;
-    align-items: center;
-    gap: 6px;
-}
-
-.pt-ama-label {
-    margin: 4px 0 0;
-}
-
-.pt-ama-form select,
-.pt-ama-form input[type="text"],
-.pt-ama-form input[type="datetime-local"],
 .pt-ama-say textarea {
     font: inherit;
     color: #e8eef3;
@@ -13367,49 +13151,915 @@ body:has(#pp-phone-root.pp-pos-left) .pp-toast.pp-toast-rine { align-self: flex-
     }
 }
 
-/* Roles */
-.pt-ama-role {
+/* —— The Amadeus system: its login screen's look ——
+   Black screen, a faint grid, binary readouts, gold serif lettering with a glow, black fields
+   with grey rims, under a grey title bar with the title engraved in it. */
+.pt-amx {
+    --amx-gold: #f4b030;
+    --amx-gold-lite: #ffd98a;
+    --amx-glow: 0 0 3px rgba(255, 150, 20, 0.75), 0 0 8px rgba(255, 120, 0, 0.3);
+    --amx-rim: #8d8f92;
+    --amx-dim: #7d8389;
+    --amx-font: "PT Sawarabi Mincho", "Sawarabi Mincho", "Yu Mincho", "MS Mincho", "Hiragino Mincho ProN", serif;
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    color: #e9dcc0;
+    font: 12px/1.45 var(--amx-font);
+    background: #2a2b2d;
+}
+
+.pt-amx-title {
+    flex: none;
+    height: 17px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 6px;
+    background: linear-gradient(#77797c, #5a5c5f 45%, #4b4d50);
+    border-bottom: 1px solid #1a1b1c;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+.pt-amx-title span {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font: 10px var(--amx-font);
+    letter-spacing: 0.02em;
+    color: #2e2f31;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.32), 0 -1px 0 rgba(0, 0, 0, 0.4);
+}
+
+.pt-amx-screen {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    margin: 0 3px 3px;
+    border: 1px solid #161718;
+    box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.9);
+    background:
+        radial-gradient(ellipse at 50% 45%, transparent 40%, rgba(0, 0, 0, 0.7) 100%),
+        linear-gradient(rgba(90, 100, 110, 0.07) 1px, transparent 1px) 0 0 / 9px 9px,
+        linear-gradient(90deg, rgba(90, 100, 110, 0.07) 1px, transparent 1px) 0 0 / 9px 9px,
+        linear-gradient(160deg, #141516, #0b0c0d 55%, #101112);
+    overflow: hidden;
+}
+
+/* The binary readouts, faint, down the right. */
+.pt-amx-bin {
+    position: absolute;
+    top: 6px;
+    right: -4px;
+    width: 64%;
     display: flex;
     flex-direction: column;
     gap: 3px;
+    font: 10px/1.3 var(--amx-font);
+    color: #6a6f74;
+    opacity: 0.32;
+    white-space: nowrap;
+    overflow: hidden;
+    pointer-events: none;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 25%, #000 80%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 25%, #000 80%, transparent);
+}
+
+.pt-amx-body.pp-scroll {
+    background: transparent;
+}
+
+.pt-amx-body {
+    position: absolute;
+    inset: 0;
+    overflow-y: auto;
+    padding: 8px 9px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.pt-amx-banner {
+    display: block;
+    width: 62%;
+    margin: 2px auto 0;
+    filter: drop-shadow(0 0 6px rgba(255, 120, 0, 0.25));
+}
+
+.pt-amx-h {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 3px;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: var(--amx-gold);
+    text-shadow: var(--amx-glow);
+}
+
+.pt-amx-h::after {
+    content: "";
+    flex: 1;
+    border-top: 1px dashed #4a4d50;
+}
+
+.pt-amx-meta,
+.pt-amx-note,
+.pt-amx-empty {
+    color: var(--amx-dim);
+    font-size: 10.5px;
+    margin: 0;
+}
+
+.pt-amx-meta {
+    letter-spacing: 0.04em;
+}
+
+.pt-amx-row,
+.pt-amx-role,
+.pt-amx-item,
+.pt-amx-box,
+.pt-amx-log {
+    background: rgba(0, 0, 0, 0.82);
+    border: 1px solid #55585b;
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.6);
+}
+
+.pt-amx-row,
+.pt-amx-role {
+    display: flex;
+    gap: 8px;
+    align-items: center;
     width: 100%;
-    padding: 8px;
+    padding: 5px 6px;
     text-align: left;
+    color: inherit;
     font: inherit;
-    color: #d6dde3;
-    background: #10161c;
-    border: 1px solid #3a434c;
-    border-radius: 4px;
     cursor: pointer;
 }
 
-.pt-ama-role b {
-    color: #f0e4b0;
+.pt-amx-role {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 2px;
+}
+
+.pt-amx-role b {
     font-weight: normal;
+    color: var(--amx-gold);
+    text-shadow: var(--amx-glow);
+    letter-spacing: 0.05em;
+}
+
+.pt-amx-row:hover,
+.pt-amx-row:focus-visible,
+.pt-amx-role:hover,
+.pt-amx-role:focus-visible,
+.pt-amx-role.pt-amx-on {
+    outline: none;
+    border-color: var(--amx-rim);
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.6), 0 0 6px rgba(255, 150, 20, 0.25);
+}
+
+.pt-amx-face {
+    width: 34px;
+    height: 34px;
+    flex: none;
+    object-fit: cover;
+    object-position: 50% 15%;
+    border: 1px solid #55585b;
+    background: #15171a;
+    filter: grayscale(1) sepia(0.55) brightness(0.85) contrast(1.15);
+}
+
+.pt-amx-face-big {
+    width: 52px;
+    height: 52px;
+}
+
+.pt-amx-row-main,
+.pt-amx-card-main {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    min-width: 0;
+}
+
+.pt-amx-row-name {
+    font-size: 14px;
+    color: var(--amx-gold);
+    text-shadow: var(--amx-glow);
+}
+
+.pt-amx-row-think {
+    color: #b8ad92;
+    font-style: italic;
+    font-size: 10.5px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.pt-amx-card {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.pt-amx-box {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 6px 8px;
+    color: #e0d6bf;
+}
+
+.pt-amx-box b {
+    font-weight: normal;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    color: var(--amx-gold);
+    text-shadow: var(--amx-glow);
+}
+
+.pt-amx-box .pt-amx-mini {
+    margin-top: 4px;
+}
+
+/* Buttons: a black field with a grey rim and gold lettering; the main ones end in the login's round arrow. */
+.pt-amx-btn,
+.pt-amx-mini {
+    position: relative;
+    font: inherit;
+    color: var(--amx-gold);
+    text-shadow: var(--amx-glow);
+    background: #000;
+    border: 1px solid var(--amx-rim);
+    box-shadow: inset 0 0 0 1px #000, inset 0 0 8px rgba(255, 255, 255, 0.04);
+    cursor: pointer;
+    letter-spacing: 0.04em;
+}
+
+.pt-amx-btn {
+    min-height: 26px;
+    padding: 4px 34px 4px 10px;
+    text-align: left;
     font-size: 13px;
 }
 
-.pt-ama-role:hover,
-.pt-ama-role:focus-visible,
-.pt-ama-role.pt-ama-on {
-    border-color: #dccd8f;
-    outline: none;
+.pt-amx-mini {
+    align-self: flex-start;
+    padding: 1px 8px;
+    font-size: 11px;
 }
 
-.pt-ama-toolrow {
+.pt-amx-btn:hover,
+.pt-amx-mini:hover,
+.pt-amx-btn:focus-visible,
+.pt-amx-mini:focus-visible {
+    outline: none;
+    border-color: #c9cbcd;
+    color: var(--amx-gold-lite);
+}
+
+.pt-amx-btn[disabled] {
+    opacity: 0.6;
+    cursor: progress;
+}
+
+.pt-amx-danger {
+    color: #ff7a52;
+    text-shadow: 0 0 3px rgba(255, 60, 20, 0.6);
+    margin-top: 6px;
+}
+
+/* The login's round orange arrow: as a button of its own, and at the end of the main buttons. */
+.pt-amx-go,
+.pt-amx-go-btn::after {
+    width: 20px;
+    height: 20px;
+    flex: none;
+    padding: 0;
+    border: 1px solid #6b2a05;
+    border-radius: 50%;
+    cursor: pointer;
+    background:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M4.6 8.2h5.6V5.4l5.2 4.6-5.2 4.6v-2.8H4.6z' fill='%23261103' stroke='%23140800' stroke-width='.6' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100% no-repeat,
+        radial-gradient(circle at 38% 30%, #ffd59a 0, #ffa83c 28%, #ef7413 62%, #a8420a 100%);
+    box-shadow: 0 0 5px rgba(255, 120, 10, 0.55), inset 0 -2px 3px rgba(90, 30, 0, 0.45);
+}
+
+.pt-amx-go-btn::after {
+    content: "";
+    position: absolute;
+    right: 4px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 18px;
+    height: 18px;
+}
+
+.pt-amx-go:hover,
+.pt-amx-go:focus-visible {
+    outline: none;
+    filter: brightness(1.15);
+}
+
+.pt-amx-toolrow {
     display: flex;
     gap: 6px;
     flex-wrap: wrap;
 }
 
-.pt-ama-think .pt-ama-mini {
-    margin-top: 4px;
+.pt-amx-who .pt-amx-mini {
+    white-space: nowrap;
+    align-self: center;
 }
 
-.pt-ama-item select {
-    font: inherit;
-    color: #e8eef3;
-    background: #0a0d10;
-    border: 1px solid #3a434c;
-    border-radius: 3px;
+.pt-amx-who {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    margin-top: 4px;
+    padding-top: 6px;
+    border-top: 1px dashed #3f4245;
+    color: var(--amx-dim);
+    font-size: 10.5px;
+}
+
+.pt-amx-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 6px;
+    color: #e0d6bf;
+}
+
+.pt-amx-item em,
+.pt-amx-log em {
+    color: var(--amx-dim);
+    font-style: normal;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+}
+
+.pt-amx-on {
+    border-color: var(--amx-gold);
+}
+
+.pt-amx-log {
+    padding: 4px 6px;
+    color: #e0d6bf;
+}
+
+.pt-amx-archived {
+    opacity: 0.5;
+}
+
+.pt-amx-sec summary {
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: var(--amx-gold);
+    text-shadow: var(--amx-glow);
+}
+
+.pt-amx-sec summary::-webkit-details-marker {
+    display: none;
+}
+
+.pt-amx-sec summary::after {
+    content: "";
+    flex: 1;
+    border-top: 1px dashed #4a4d50;
+}
+
+.pt-amx-sec summary::before {
+    content: "▸";
+    font-size: 9px;
+}
+
+.pt-amx-sec[open] summary::before {
+    content: "▾";
+}
+
+.pt-amx-sec[open] {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+/* Fields: black, a grey rim, gold lettering. */
+.pt-amx select,
+.pt-amx input[type="text"],
+.pt-amx input[type="password"],
+.pt-amx input[type="datetime-local"],
+.pt-amx textarea,
+.pt-ama-say textarea {
+    font: 12px var(--amx-font, inherit);
+    color: var(--amx-gold-lite, #ffd98a);
+    background: #000;
+    border: 1px solid var(--amx-rim, #8d8f92);
+    border-radius: 0;
+    box-shadow: inset 0 0 0 1px #000;
+    padding: 3px 6px;
+    max-width: 100%;
+    caret-color: #ffb43c;
+}
+
+.pt-amx select:focus,
+.pt-amx input:focus,
+.pt-amx textarea:focus,
+.pt-ama-say textarea:focus {
+    outline: none;
+    border-color: #c9cbcd;
+}
+
+.pt-amx-mem {
+    width: 100%;
+    box-sizing: border-box;
+    resize: vertical;
+    line-height: 1.45;
+    font-size: 11px !important;
+    color: #f0e6cc !important;
+}
+
+.pt-amx-formcol {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.pt-amx-lbl {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    color: var(--amx-gold);
+    text-shadow: var(--amx-glow);
+}
+
+.pt-amx-radio,
+.pt-amx-check {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    cursor: pointer;
+    color: #e0d6bf;
+}
+
+.pt-amx-radio input,
+.pt-amx-check input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.pt-amx-radio i,
+.pt-amx-check i {
+    width: 10px;
+    height: 10px;
+    flex: none;
+    background: #000;
+    border: 1px solid var(--amx-rim);
+    box-shadow: inset 0 0 0 2px #000;
+}
+
+.pt-amx-radio i {
+    border-radius: 50%;
+}
+
+.pt-amx-radio input:checked + i,
+.pt-amx-check input:checked + i {
+    background: var(--amx-gold);
+    box-shadow: inset 0 0 0 2px #000, 0 0 4px rgba(255, 150, 20, 0.6);
+}
+
+.pt-amx-radio input:focus-visible + i,
+.pt-amx-check input:focus-visible + i {
+    border-color: #fff;
+}
+
+/* —— The login screen —— */
+.pt-amx-photo {
+    position: absolute;
+    left: -4%;
+    top: 0;
+    width: 50%;
+    height: auto;
+    opacity: 0.9;
+    pointer-events: none;
+}
+
+.pt-amx-login .pt-amx-logo {
+    position: absolute;
+    left: 25%;
+    top: 5%;
+    width: 70%;
+    pointer-events: none;
+    filter: drop-shadow(0 0 4px rgba(0, 0, 0, 0.8));
+}
+
+.pt-amx-login .pt-amx-bin {
+    top: 4%;
+    width: 60%;
+    opacity: 0.38;
+}
+
+.pt-amx-form {
+    position: absolute;
+    left: 6px;
+    right: 6px;
+    bottom: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 0;
+}
+
+.pt-amx-field {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.pt-amx-field span {
+    width: 70px;
+    flex: none;
+    text-align: right;
+    white-space: nowrap;
+    font-size: 11px;
+    color: var(--amx-gold);
+    text-shadow: var(--amx-glow);
+}
+
+.pt-amx-field input {
+    flex: 1;
+    min-width: 0;
+    height: 20px;
+    box-sizing: border-box;
+    font-size: 12.5px !important;
+}
+
+.pt-amx-pwrow {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-right: 0;
+}
+
+/* The fields line up whether or not a row ends in the arrow. */
+.pt-amx-form > .pt-amx-field,
+.pt-amx-pwrow > .pt-amx-field:only-child {
+    margin-right: 25px;
+}
+
+.pt-amx-form .pt-amx-check {
+    margin-left: 76px;
+    font-size: 11px;
+    color: var(--amx-gold);
+    text-shadow: var(--amx-glow);
+}
+
+.pt-amx-why {
+    margin: 0 0 2px;
+    text-align: center;
+    font-size: 10.5px;
+    color: #cfc4a8;
+}
+
+.pt-amx-err {
+    margin: 0;
+    text-align: center;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: #ff5a3a;
+    text-shadow: 0 0 4px rgba(255, 40, 0, 0.7);
+}
+
+.pt-amx-shake {
+    animation: pt-amx-shake 0.32s;
+}
+
+@keyframes pt-amx-shake {
+    20%, 60% { transform: translateX(-4px); }
+    40%, 80% { transform: translateX(4px); }
+}
+
+.pt-amx-fadein {
+    animation: pt-amx-fade 0.35s ease-out;
+}
+
+@keyframes pt-amx-fade {
+    from { opacity: 0; }
+}
+
+/* —— After logging in: dot, blip, sparks, the neon outline piece by piece, a white-hot flash with streaks, the logo, black —— */
+.pt-amx-boot {
+    position: absolute;
+    inset: 0;
+    z-index: 40;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.05) 0 1px, transparent 1.5px) 0 0 / 23px 29px,
+        radial-gradient(circle at 70% 60%, rgba(255, 255, 255, 0.04) 0 1px, transparent 1.5px) 0 0 / 31px 37px,
+        radial-gradient(ellipse at 50% 60%, #15181c, #000 75%);
+}
+
+.pt-amx-boot i {
+    position: absolute;
+    display: block;
+}
+
+.pt-amx-b-dot {
+    left: 50%;
+    top: 50%;
+    width: 3px;
+    height: 3px;
+    margin: -1.5px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 0 4px #fff;
+    opacity: 0;
+    animation: pt-amx-dot 0.3s linear;
+}
+
+@keyframes pt-amx-dot {
+    0%, 90% { opacity: 1; }
+    100% { opacity: 0; }
+}
+
+.pt-amx-b-blip {
+    inset: 0;
+    background: #fff;
+    opacity: 0;
+    animation: pt-amx-blip 0.1s linear 0.3s;
+}
+
+@keyframes pt-amx-blip {
+    0%, 50% { opacity: 0.85; }
+    100% { opacity: 0; }
+}
+
+.pt-amx-b-logo {
+    position: absolute;
+    left: 7%;
+    right: 7%;
+    top: 50%;
+    aspect-ratio: 490 / 336;
+    transform: translateY(-50%);
+}
+
+.pt-amx-b-outline {
+    position: absolute;
+    inset: 0;
+    filter: drop-shadow(0 0 2px #ff5a1a) drop-shadow(0 0 5px rgba(255, 50, 0, 0.75));
+    animation: pt-amx-outline-out 0.12s linear 0.93s forwards;
+}
+
+@keyframes pt-amx-outline-out {
+    to { opacity: 0; }
+}
+
+.pt-amx-b-piece {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    animation: pt-amx-piece 0.16s linear forwards;
+}
+
+@keyframes pt-amx-piece {
+    0% { opacity: 0; }
+    30% { opacity: 1; }
+    45% { opacity: 0.35; }
+    65%, 100% { opacity: 1; }
+}
+
+.pt-amx-b-spark {
+    width: 14px;
+    height: 14px;
+    margin: -7px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #fff 0 12%, #ffd36a 25%, rgba(255, 150, 20, 0.6) 45%, transparent 70%);
+    opacity: 0;
+    transform: scale(0.3);
+    animation: pt-amx-spark 0.26s ease-out forwards;
+}
+
+.pt-amx-b-spark::before,
+.pt-amx-b-spark::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 26px;
+    height: 1px;
+    margin: -0.5px -13px;
+    background: linear-gradient(90deg, transparent, #ffe9a8, transparent);
+}
+
+.pt-amx-b-spark::after {
+    transform: rotate(90deg) scaleX(0.6);
+}
+
+@keyframes pt-amx-spark {
+    0% { opacity: 0; transform: scale(0.3); }
+    25% { opacity: 1; transform: scale(1.25); }
+    100% { opacity: 0; transform: scale(0.6); }
+}
+
+.pt-amx-b-line {
+    left: -20%;
+    right: -20%;
+    top: 69%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255, 200, 150, 0.5), transparent);
+    opacity: 0;
+    animation: pt-amx-line 0.3s linear 0.5s;
+}
+
+@keyframes pt-amx-line {
+    0%, 70% { opacity: 1; }
+    100% { opacity: 0; }
+}
+
+.pt-amx-b-gold {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    animation: pt-amx-gold 0.3s ease-out 0.93s forwards;
+}
+
+@keyframes pt-amx-gold {
+    0% { opacity: 1; filter: brightness(3.4) saturate(0.25) drop-shadow(0 0 6px #fff) drop-shadow(0 0 14px #ffb040); }
+    40% { opacity: 1; filter: brightness(1.8) drop-shadow(0 0 6px #ffb040); }
+    100% { opacity: 1; filter: drop-shadow(0 0 3px rgba(255, 120, 0, 0.45)); }
+}
+
+.pt-amx-b-streak {
+    left: -40%;
+    right: -40%;
+    top: 58%;
+    height: 7px;
+    margin-top: -3.5px;
+    border-radius: 50%;
+    background: radial-gradient(ellipse, #fff 0 10%, rgba(255, 210, 140, 0.85) 25%, rgba(255, 110, 20, 0.45) 50%, transparent 72%);
+    opacity: 0;
+    animation: pt-amx-streak 0.26s ease-out 0.92s;
+}
+
+.pt-amx-b-streak2 {
+    top: 40%;
+    height: 4px;
+    animation-delay: 0.95s;
+}
+
+@keyframes pt-amx-streak {
+    0% { opacity: 1; transform: scaleX(0.3); }
+    100% { opacity: 0; transform: scaleX(1.3); }
+}
+
+.pt-amx-b-out {
+    inset: 0;
+    background: #000;
+    opacity: 0;
+    animation: pt-amx-out 0.12s linear 1.6s forwards;
+}
+
+@keyframes pt-amx-out {
+    to { opacity: 1; }
+}
+
+/* Reduced motion: a plain fade to the logo and out. */
+.pt-amx-boot-quick * {
+    animation: none !important;
+}
+
+.pt-amx-boot-quick .pt-amx-b-gold {
+    opacity: 1;
+}
+
+/* —— The neuro-visualizer (callers without sprites) —— */
+.pt-amx-n-sig {
+    animation: pt-amx-sig 2s linear infinite;
+}
+
+@keyframes pt-amx-sig {
+    from { stroke-dashoffset: var(--len); }
+    to { stroke-dashoffset: 0; }
+}
+
+.pt-amx-n-node {
+    animation: pt-amx-node 3s ease-in-out infinite;
+}
+
+@keyframes pt-amx-node {
+    0%, 100% { opacity: 0.35; }
+    50% { opacity: 1; }
+}
+
+.pt-amx-n-wave {
+    animation: pt-amx-wave 5s linear infinite;
+}
+
+@keyframes pt-amx-wave {
+    to { transform: translateX(calc(-1 * var(--w))); }
+}
+
+.pt-amx-n-scan {
+    animation: pt-amx-scan 4.5s linear infinite;
+}
+
+@keyframes pt-amx-scan {
+    from { transform: translateY(0); }
+    to { transform: translateY(var(--h)); }
+}
+
+.pt-amx-n-lbl {
+    fill: #8a8f94;
+    stroke: none;
+    font: 13px "PT Sawarabi Mincho", "Sawarabi Mincho", serif;
+    letter-spacing: 0.08em;
+}
+
+.pt-amx-neuro {
+    animation: pt-amx-fade 0.4s ease-out;
+}
+
+/* While it's thinking of what to say: everything runs faster. */
+.pt-amx-busy .pt-amx-n-sig,
+.pt-amx-busy .pt-amx-n-node {
+    animation-duration: 0.7s !important;
+}
+
+.pt-amx-busy .pt-amx-n-wave {
+    animation-duration: 1.4s !important;
+}
+
+/* On a call: the tools, lines and text box in the system's look. */
+.pt-ama-tools button {
+    font-family: "PT Sawarabi Mincho", "Sawarabi Mincho", serif !important;
+    color: #f4b030 !important;
+    background: rgba(0, 0, 0, 0.85) !important;
+    border-color: #6d7073 !important;
+    border-radius: 0 !important;
+}
+
+.pt-ama-tools button[aria-pressed="true"] {
+    border-color: #f4b030 !important;
+    text-shadow: 0 0 3px rgba(255, 150, 20, 0.75);
+}
+
+.pt-ama-talk {
+    font-family: "PT Sawarabi Mincho", "Sawarabi Mincho", serif;
+}
+
+.pt-ama-line.pt-ama-char {
+    background: rgba(0, 0, 0, 0.88);
+    color: #f6ecd2;
+    border: 1px solid #6d7073;
+    border-radius: 0;
+}
+
+.pt-ama-line.pt-ama-user {
+    background: rgba(0, 0, 0, 0.6);
+    color: #f4b030;
+    border: 1px solid #3f4245;
+    border-radius: 0;
+}
+
+.pt-ama-say {
+    align-items: center;
+}
+
+.pt-ama-say .pt-amx-go {
+    width: 24px;
+    height: 24px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pt-amx-n-sig,
+    .pt-amx-n-node,
+    .pt-amx-n-wave,
+    .pt-amx-n-scan,
+    .pt-amx-shake,
+    .pt-amx-fadein,
+    .pt-amx-neuro {
+        animation: none !important;
+    }
 }
