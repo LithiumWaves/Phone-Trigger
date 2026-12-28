@@ -957,6 +957,13 @@
                             <span>Phone records follow the worldline</span>
                         </label>
                         <small>After a D-Mail, recent mail is rewritten to match the new past (one extra generation). You keep what you remember: ◇ on a mail shows the old version; mail that never existed hides under the inbox. Undoing the D-Mail puts it all back.</small>
+                        <label>
+                            <input id="pp_dmail_rewrite_chat" type="checkbox" />
+                            <span>The chat follows the worldline</span>
+                        </label>
+                        <small>After the past changes, the chat's last messages are rewritten as they would have gone on the new worldline, your own included, and the scene picks up from there (one extra generation). Off by default: in Steins;Gate only you remember the old worldline, and the chat is that memory. ◇ on a rewritten message shows how it read before; undoing the change puts the messages back (any you edited since stay as they are).</small>
+                        <label for="pp_dmail_rewrite_chat_n">Messages it rewrites</label>
+                        <input id="pp_dmail_rewrite_chat_n" type="number" min="1" max="30" step="1" class="text_pole" style="max-width:5em;" />
                     </div>
                     <h3 class="pp-menu-sub">Card history</h3>
                     <div class="pp-settings-block">
