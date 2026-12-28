@@ -14505,3 +14505,10 @@ body:has(#pp-phone-root.pp-pos-left) .pp-toast.pp-toast-rine { align-self: flex-
     border-color: #ff6a5a;
     background: rgba(255, 77, 61, 0.2);
 }
+
+/* "Show the other cards" under a role panel. */
+.pp-rs-more {
+    justify-self: start;
+    width: auto;
+    font-size: 0.85em;
+}
