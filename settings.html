@@ -881,38 +881,32 @@
                     <div class="pp-dm-only">
                     <h3 class="pp-menu-sub">What a D-Mail does</h3>
                     <div class="pp-settings-block">
-                        <small>These stack: any mix can be on.</small>
-                        <label>
-                            <input id="pp_dmail_spectacle" type="checkbox" />
-                            <span>Spectacle</span>
-                        </label>
-                        <small>Play the divergence-meter cutscene. Doesn't change the worldline by itself.</small>
-                        <label>
-                            <input id="pp_dmail_propose" type="checkbox" />
-                            <span>Propose</span>
-                        </label>
-                        <small>Ask first: an edit screen on the phone shows the change and the reading before anything is written.</small>
-                        <label>
-                            <input id="pp_inject_worldline" type="checkbox" />
-                            <span>Worldline (soft)</span>
-                        </label>
-                        <small>The change goes into the AI's context as a worldline fact. The chat itself is never edited.</small>
-                        <label>
-                            <input id="pp_dmail_apply" type="checkbox" />
-                            <span>Apply (hard)</span>
-                        </label>
-                        <small>Afterwards, offer to write the change into a lorebook and smoothly into the character's card. Each can be skipped, and nothing is pasted into the chat.</small>
-                        <div class="pp-apply-only">
+                        <div class="pp-dm-modes" role="radiogroup" aria-label="What a D-Mail does">
+                            <button type="button" class="pp-dm-mode" data-dm-mode="spectacle" role="radio" aria-checked="false">
+                                <b>Spectacle</b>
+                                <span>Only the cutscene plays. Nothing in the story changes.</span>
+                            </button>
+                            <button type="button" class="pp-dm-mode" data-dm-mode="soft" role="radio" aria-checked="false">
+                                <b>Lorebook and Character changes (soft)</b>
+                                <span>The past changes, and you approve each step on the phone: the change and the new reading, then the lorebook entry, then the character's card. Edit or skip any of them.</span>
+                            </button>
+                            <button type="button" class="pp-dm-mode" data-dm-mode="hard" role="radio" aria-checked="false">
+                                <b>Lorebook and Character changes (hard)</b>
+                                <span>The past changes and everything is written at once, without asking: you find out what changed after the cutscene. Card history keeps a copy of every card it rewrites.</span>
+                            </button>
+                        </div>
+                        <small>Either way the cutscene plays, and in both change modes the AI is told the new worldline.</small>
+                        <div class="pp-change-only">
                         <label>
                             <input id="pp_dmail_apply_lore" type="checkbox" />
-                            <span>…offer the lorebook</span>
+                            <span>Write the change into a lorebook</span>
                         </label>
+                        <label for="pp_dmail_lorebook">Lorebook</label>
+                        <select id="pp_dmail_lorebook"></select>
                         <label>
                             <input id="pp_dmail_apply_card" type="checkbox" />
-                            <span>…offer the character card</span>
+                            <span>Rewrite the character's card to match</span>
                         </label>
-                        <label for="pp_dmail_lorebook">Default lorebook</label>
-                        <select id="pp_dmail_lorebook"></select>
                         </div>
                     </div>
                     <h3 class="pp-menu-sub">Writing D-Mails</h3>
@@ -1018,7 +1012,7 @@
                             A D-Mail is <b>drastic</b> when it crosses an attractor field or moves the meter by 0.25 or more. Once too
                             many are in effect at once, the next drastic one throws the worldline into the <b>Omega attractor field</b>:
                             a negative reading the meter can only show without its first digit (<code>&nbsp;.275349</code>), with a
-                            drastic change of its own written into the D-Mail's and sent through your Propose / lorebook / card screens.
+                            drastic change of its own written into the D-Mail's, and approved or written like any change (soft or hard).
                             Undo one of those D-Mails, or send a drastic one that escapes, to get out. A reading typed by hand is never
                             overruled.
                         </small>

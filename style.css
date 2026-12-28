@@ -14513,3 +14513,48 @@ body:has(#pp-phone-root.pp-pos-left) .pp-toast.pp-toast-rine { align-self: flex-
     min-width: 0;
     padding: 2px 8px;
 }
+
+/* Menu → D-Mail → What a D-Mail does: one of three. */
+.pp-dm-modes {
+    display: grid;
+    gap: 6px;
+    margin-bottom: 4px;
+}
+
+dialog.pp-menu .pp-dm-mode {
+    display: grid;
+    gap: 2px;
+    padding: 8px 10px;
+    border: 1px solid rgba(160, 180, 220, 0.22);
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.03);
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+dialog.pp-menu .pp-dm-mode span {
+    opacity: 0.75;
+    font-size: 0.9em;
+}
+
+dialog.pp-menu .pp-dm-mode:hover {
+    border-color: rgba(240, 166, 74, 0.5);
+}
+
+dialog.pp-menu .pp-dm-mode.pp-on {
+    border-color: var(--m-amber);
+    background: rgba(240, 166, 74, 0.14);
+    box-shadow: 0 0 10px rgba(240, 166, 74, 0.25) inset;
+}
+
+dialog.pp-menu .pp-dm-mode.pp-on b {
+    color: var(--m-amber);
+}
+
+.pp-change-only {
+    display: grid;
+    gap: 4px;
+    margin-top: 6px;
+}

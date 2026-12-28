@@ -112,7 +112,6 @@ function bindSettingsUi() {
     $('#pp_side_dock').prop('checked', Boolean(s.phoneSideDock));
     $('#pp_inject').prop('checked', s.injectPrompt);
     $('#pp_char_mail_chat').prop('checked', s.charMailInChat !== false);
-    $('#pp_inject_worldline').prop('checked', s.dmailWorldline !== false);
     $('#pp_mail_memory_scope').val(s.mailMemoryScope === 'all' ? 'all' : 'speaker');
     $('#pp_mail_memory_max').val(s.mailMemoryMax ?? 6);
     $('#pp_mail_memory_preview').val(s.mailMemoryPreviewLength ?? 140);
@@ -450,20 +449,6 @@ async function loadSettingsPanel() {
     onToggle('injectPrompt', '#pp_inject', () => {
         syncInjectFields();
         updateMailPrompt();
-    });
-    onToggle('dmailWorldline', '#pp_inject_worldline', (s) => {
-        s.injectWorldline = s.dmailWorldline !== false;
-        saveSettings();
-        if (s.dmailWorldline === false) {
-            try {
-                const ctx = getContext();
-                ctx.setExtensionPrompt?.('phone_trigger_worldline', '', 1, 0);
-            } catch {
-                /* ignore */
-            }
-        } else {
-            updateWorldlinePrompt();
-        }
     });
     $('#pp_mail_memory_scope').on('change', () => {
         const s = getSettings();
