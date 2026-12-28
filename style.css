@@ -14571,3 +14571,29 @@ dialog.pp-menu .pp-dm-mode.pp-on b {
     gap: 4px;
     margin-top: 6px;
 }
+
+/* ◇ on a chat message the worldline rewrote (lib/chatRewrite.js). */
+.pt-shift-mark {
+    margin-left: 6px;
+    color: #c9a0ff;
+    cursor: pointer;
+    opacity: 0.75;
+    user-select: none;
+}
+
+.pt-shift-mark:hover,
+.pt-shift-mark.pt-on {
+    opacity: 1;
+    text-shadow: 0 0 6px rgba(201, 160, 255, 0.8);
+}
+
+.pt-shift-old > small {
+    display: block;
+    margin-bottom: 4px;
+    color: #c9a0ff;
+    font-style: italic;
+}
+
+.pt-shift-old-text {
+    opacity: 0.75;
+}

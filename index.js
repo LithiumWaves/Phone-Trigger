@@ -58,6 +58,13 @@ import { markNewChatForRine } from './lib/rineStore.js';
 import { initCardHistoryUi, cardUndoCommand } from './lib/cardHistory.js';
 import { initWorldlineUi, refreshWorldlinePanels, setConvergenceChangeHandler } from './lib/worldline.js';
 import { initStoryClockUi, syncStoryClockFlow, onStoryMessage, onStoryChatChanged, updateStoryClockPrompt, storyTimeCommand, renderMessageStamps } from './lib/storyClock.js';
+import { renderShiftMarks } from './lib/chatRewrite.js';
+
+/** Marks on the chat's messages: story time stamps, and ◇ where the worldline changed one. */
+function renderChatMarks() {
+    renderMessageStamps();
+    renderShiftMarks();
+}
 import { mountMenu, openMenu, closeMenu, updateMenuStatus, syncFeatureTabs } from './lib/menu.js';
 import { initDmailMenu, refreshDmailMenu } from './lib/dmailMenu.js';
 import { registerPhonesMenu, registerPhoneCardAction } from './lib/phonesMenu.js';
@@ -1575,8 +1582,8 @@ function registerEvents() {
     eventSource.on(event_types.CHAT_CHANGED, () => {
         onStoryChatChanged();
         // SillyTavern renders the chat after this event: draw story stamps once it has.
-        setTimeout(() => renderMessageStamps(), 300);
-        setTimeout(() => renderMessageStamps(), 1500);
+        setTimeout(() => renderChatMarks(), 300);
+        setTimeout(() => renderChatMarks(), 1500);
         refreshConsequences();
         resetBoardNav();
         refreshTips();
@@ -1654,7 +1661,7 @@ function registerEvents() {
 
     for (const ev of ['MORE_MESSAGES_LOADED', 'MESSAGE_SWIPED', 'MESSAGE_EDITED', 'MESSAGE_UPDATED', 'MESSAGE_DELETED']) {
         if (event_types[ev]) {
-            eventSource.on(event_types[ev], () => setTimeout(() => renderMessageStamps(), 50));
+            eventSource.on(event_types[ev], () => setTimeout(() => renderChatMarks(), 50));
         }
     }
     if (event_types.MESSAGE_SENT) {
@@ -1666,7 +1673,7 @@ function registerEvents() {
     }
     if (event_types.USER_MESSAGE_RENDERED) {
         eventSource.on(event_types.USER_MESSAGE_RENDERED, () => {
-            renderMessageStamps();
+            renderChatMarks();
             noteInitiativeActivity();
             noteCallInitiativeActivity();
         });
@@ -1720,7 +1727,7 @@ function registerEvents() {
     // Some ST versions emit CHARACTER_MESSAGE_RENDERED after DOM paint
     if (event_types.CHARACTER_MESSAGE_RENDERED) {
         eventSource.on(event_types.CHARACTER_MESSAGE_RENDERED, () => {
-            renderMessageStamps();
+            renderChatMarks();
             clearGenBusy();
             refreshIfOpen();
         });
