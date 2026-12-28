@@ -64,7 +64,7 @@ All optional:
 - **Character Expressions** (built into SillyTavern) — Amadeus's face follows the copy's expression sprites.
 - **[Dynamic Audio](https://github.com/SillyTavern/Extension-Audio)** — menu music and Lab Radio.
 - **[Presence](https://github.com/lackyas/SillyTavern-Presence)** — knows exactly which characters were in the scene when Amadeus was on speaker, and so who has heard of it.
-- **ST-Multiplayer** (1.6.0+, on the `multiplayer-support` branch) — share D-Mails and time leaps with the other players in a room.
+- **[ST-Multiplayer](https://github.com/LithiumWaves/ST-Muliplayer)** (1.6.0+, on the `multiplayer-support` branch) — the other players join your address book, RINE and calls, and share your D-Mails and time leaps.
 
 ## Commands
 
