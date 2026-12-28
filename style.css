@@ -14499,3 +14499,17 @@ body:has(#pp-phone-root.pp-pos-left) .pp-toast.pp-toast-rine { align-self: flex-
     width: auto;
     font-size: 0.85em;
 }
+
+/* Menu → D-Mail → Worldline facts. */
+.pp-wl-facts {
+    display: grid;
+    gap: 4px;
+    margin: 4px 0;
+}
+
+.pp-wl-facts .pp-fact-row .pp-wl-fact-del {
+    flex: 0 0 auto;
+    width: auto;
+    min-width: 0;
+    padding: 2px 8px;
+}

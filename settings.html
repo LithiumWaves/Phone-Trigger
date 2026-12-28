@@ -25,35 +25,6 @@
 <div id="pp-menu-sections" hidden>
             <section class="pp-menu-cat" data-cat="system" data-title="System" data-icon="⚙">
                 <p class="pp-menu-lead">Launchers, sounds and alerts.</p>
-                    <h3 class="pp-menu-sub">Time travel</h3>
-                    <div class="pp-settings-block">
-                        <label>
-                            <input id="pp_time_travel" type="checkbox" />
-                            <span>Time travel</span>
-                        </label>
-                        <small>
-                            D-Mail, the Time Leap Machine, the divergence meter, the worldline map, and characters reaching
-                            into the past. Off = a plain phone for mail, calls, other people's phones, @channel and the rest.
-                        </small>
-                    </div>
-                    <div class="pp-settings-block pp-tt-only">
-                        <label>
-                            <input id="pp_dmail_enabled" type="checkbox" />
-                            <span>D-Mail</span>
-                        </label>
-                        <small>Mail <b>PhoneWave</b> (from your phone or anyone's) to send a D-Mail; characters can send them too.</small>
-                    </div>
-                    <div class="pp-settings-block pp-tt-only">
-                        <label>
-                            <input id="pp_timeleap_enabled" type="checkbox" />
-                            <span>Time Leap Machine</span>
-                        </label>
-                        <small>
-                            Call <b>PhoneWave</b> (from your phone or anyone's, or <code>/timeleap</code>) to open TLM.EXE: pick who leaps
-                            (you or a character), the message to arrive at, and the story times. The chat is branched at that
-                            message; the leaper keeps compressed memories of the abandoned future.
-                        </small>
-                    </div>
                     <h3 class="pp-menu-sub">Extension &amp; UI</h3>
                     <div class="pp-settings-block">
                         <label>
@@ -882,20 +853,87 @@
                         <input id="pp_clock_depth" type="number" min="0" max="99" step="1" class="text_pole" />
                     </div>
             </section>
+            <section class="pp-menu-cat" data-cat="timetravel" data-title="Time Travel" data-icon="⧗">
+                <p class="pp-menu-lead">D-Mail, the Time Leap Machine and the worldlines.</p>
+                    <div class="pp-settings-block">
+                        <label>
+                            <input id="pp_time_travel" type="checkbox" />
+                            <span>Time travel</span>
+                        </label>
+                        <small>
+                            D-Mail, the Time Leap Machine, the divergence meter, the worldline map, SERN, and characters reaching
+                            into the past. Off = a plain phone for mail, calls, other people's phones, @channel and the rest, and the
+                            D-Mail, Time Leap and SERN tabs leave this menu.
+                        </small>
+                    </div>
+            </section>
+
             <section class="pp-menu-cat" data-cat="dmail" data-title="D-Mail" data-icon="⌁">
                 <p class="pp-menu-lead">Mail to the past through PhoneWave.</p>
                     <div class="pp-settings-block">
                         <label>
-                            <input id="pp_inject_worldline" type="checkbox" />
-                            <span>Inject worldline after D-Mail</span>
+                            <input id="pp_dmail_enabled" type="checkbox" />
+                            <span>D-Mail</span>
                         </label>
-                        <small>
-                            Same as phone Settings → D-Mail → Worldline (soft) prompt inject.
-                            Full tier controls live on the handset:
-                            Spectacle / Propose / Worldline (soft) / Apply
-                            (optional lorebook picker + smooth card rewrite confirms).
-                        </small>
+                        <small>Mail <b>PhoneWave</b> (from your phone or anyone's, or the phone's D-Mail app) to send a D-Mail; characters can send them too.</small>
                     </div>
+                    <p class="pp-settings-note pp-dm-off">D-Mail is off. The worldline below is shared with the Time Leap Machine, Amadeus and SERN, so it stays.</p>
+                    <div class="pp-dm-only">
+                    <h3 class="pp-menu-sub">What a D-Mail does</h3>
+                    <div class="pp-settings-block">
+                        <small>These stack: any mix can be on.</small>
+                        <label>
+                            <input id="pp_dmail_spectacle" type="checkbox" />
+                            <span>Spectacle</span>
+                        </label>
+                        <small>Play the divergence-meter cutscene. Doesn't change the worldline by itself.</small>
+                        <label>
+                            <input id="pp_dmail_propose" type="checkbox" />
+                            <span>Propose</span>
+                        </label>
+                        <small>Ask first: an edit screen on the phone shows the change and the reading before anything is written.</small>
+                        <label>
+                            <input id="pp_inject_worldline" type="checkbox" />
+                            <span>Worldline (soft)</span>
+                        </label>
+                        <small>The change goes into the AI's context as a worldline fact. The chat itself is never edited.</small>
+                        <label>
+                            <input id="pp_dmail_apply" type="checkbox" />
+                            <span>Apply (hard)</span>
+                        </label>
+                        <small>Afterwards, offer to write the change into a lorebook and smoothly into the character's card. Each can be skipped, and nothing is pasted into the chat.</small>
+                        <div class="pp-apply-only">
+                        <label>
+                            <input id="pp_dmail_apply_lore" type="checkbox" />
+                            <span>…offer the lorebook</span>
+                        </label>
+                        <label>
+                            <input id="pp_dmail_apply_card" type="checkbox" />
+                            <span>…offer the character card</span>
+                        </label>
+                        <label for="pp_dmail_lorebook">Default lorebook</label>
+                        <select id="pp_dmail_lorebook"></select>
+                        </div>
+                    </div>
+                    <h3 class="pp-menu-sub">Writing D-Mails</h3>
+                    <div class="pp-settings-block">
+                        <label>
+                            <input id="pp_dmail_36" type="checkbox" />
+                            <span>36-character limit</span>
+                        </label>
+                        <small>English/ASCII only, at most 36 characters, like the original phone. On by default.</small>
+                        <label>
+                            <input id="pp_dmail_outbox" type="checkbox" />
+                            <span>Show D-Mails in the Outbox</span>
+                        </label>
+                        <small>For debugging. Off = they only show as transmissions.</small>
+                        <label>
+                            <input id="pp_dmail_mem_unchecked" type="checkbox" />
+                            <span>Leave characters' D-Mails unchecked in Mail memory</span>
+                        </label>
+                        <small>D-Mails sent through a character still appear in Mail memory, just not ticked.</small>
+                    </div>
+                    <h3 class="pp-menu-sub">Cutscene</h3>
                     <div class="pp-settings-block">
                         <label>
                             <input id="pp_dmail_sound" type="checkbox" />
@@ -911,15 +949,8 @@
                         </select>
                         <button id="pp_dmail_cutscene_compare" class="menu_button" type="button">Compare cutscenes</button>
                     </div>
+                    <h3 class="pp-menu-sub">Undoing and rewriting</h3>
                     <div class="pp-settings-block">
-                        <label>
-                            <input id="pp_home_meter" type="checkbox" />
-                            <span>Divergence meter on home screen</span>
-                        </label>
-                    </div>
-                                <h3 class="pp-menu-sub">Worldlines</h3>
-                    <div class="pp-settings-block">
-                        <button type="button" class="menu_button" id="pp_open_worldline_map">◈ Open the worldline map</button>
                         <button type="button" class="menu_button" id="pp_check_earlier_dmails">Check for earlier D-Mails</button>
                         <small>Lists every D-Mail this chat kept (including ones from older versions), lets you put them on the map or take them off, and can estimate the readings they never recorded.</small>
                         <label>
@@ -937,6 +968,24 @@
                     <div class="pp-settings-block">
                         <small>Before a D-Mail or D-RINE rewrites a character card, a copy of the whole card is kept here: roll the card back to any of them whenever you want, or make one a proper new character in your list (picture included). Rolling back keeps a copy of the card as it was too, so it can be undone. Stored only in this SillyTavern's extension settings — never inside the card file, so exporting or sharing a card doesn't carry it. Undoing a D-Mail also offers to restore the card it changed. <code>/cardundo [name]</code></small>
                         <div id="pp_card_history" class="pp-card-history"></div>
+                    </div>
+                    </div>
+                    <h3 class="pp-menu-sub">Worldline</h3>
+                    <div class="pp-settings-block">
+                        <button type="button" class="menu_button" id="pp_open_worldline_map">◈ Open the worldline map</button>
+                        <label>
+                            <input id="pp_home_meter" type="checkbox" />
+                            <span>Divergence meter on home screen</span>
+                        </label>
+                        <label for="pp_div_value">Current divergence (this chat)</label>
+                        <div class="pp-inline-row">
+                            <input id="pp_div_value" type="text" inputmode="decimal" class="text_pole" placeholder="0.571024" maxlength="9" style="max-width:8em;" />
+                            <button type="button" class="menu_button" id="pp_div_set">Set</button>
+                        </div>
+                        <small>Typed by hand, the reading is never overruled.</small>
+                        <label>Worldline facts (this chat)</label>
+                        <div id="pp_worldline_facts" class="pp-wl-facts"></div>
+                        <button type="button" class="menu_button" id="pp_worldline_clear">Clear worldline facts</button>
                     </div>
                     <h3 class="pp-menu-sub">Convergence</h3>
                     <div class="pp-settings-block">
@@ -958,6 +1007,7 @@
                         <label for="pp_div_target">Target reading (optional)</label>
                         <input id="pp_div_target" type="text" class="text_pole" placeholder="e.g. 1.048596" maxlength="9" />
                     </div>
+                    <div class="pp-dm-only">
                     <h3 class="pp-menu-sub">Omega attractor field</h3>
                     <div class="pp-settings-block">
                         <label>
@@ -982,11 +1032,12 @@
                         <label for="pp_omega_at">The drastic D-Mail that falls into Omega (counting those in effect)</label>
                         <input id="pp_omega_at" type="number" min="1" max="20" step="1" class="text_pole" style="max-width:5em;" />
                     </div>
+                    </div>
             </section>
 
             <section class="pp-menu-cat" data-cat="sern" data-title="SERN" data-icon="◉">
                 <p class="pp-menu-lead">ECHELON listens. SERN keeps what it hears, and sends its Rounders.</p>
-                    <p class="pp-settings-note">Needs D-Mail (System → Time travel). Off by default.</p>
+                    <p class="pp-settings-note">Needs D-Mail (the D-Mail tab). Off by default.</p>
                     <h3 class="pp-menu-sub">ECHELON</h3>
                     <div class="pp-settings-block">
                         <label>
@@ -1065,7 +1116,20 @@
 
             <section class="pp-menu-cat" data-cat="timeleap" data-title="Time Leap" data-icon="⟲">
                 <p class="pp-menu-lead">Memories sent back through PhoneWave.</p>
-                    <p class="pp-settings-note">Switch the machine on or off under System → Time travel.</p>
+                    <div class="pp-settings-block">
+                        <label>
+                            <input id="pp_timeleap_enabled" type="checkbox" />
+                            <span>Time Leap Machine</span>
+                        </label>
+                        <small>
+                            Call <b>PhoneWave</b> (from your phone or anyone's, or <code>/timeleap</code>) to open TLM.EXE: pick who leaps
+                            (you or a character), the message to arrive at, and the story times. The chat is branched at that
+                            message; the leaper keeps compressed memories of the abandoned future.
+                        </small>
+                        <button type="button" class="menu_button pp-tl-only" id="pp_open_tlm">☎ Open the Time Leap Machine</button>
+                    </div>
+                    <p class="pp-settings-note pp-tl-off">The machine is off. Reading Steiner and what characters do on their own below still apply to D-Mails.</p>
+                    <div class="pp-tl-only">
                     <div class="pp-settings-block">
                         <label>
                             <input id="pp_timeleap_inject" type="checkbox" />
@@ -1104,6 +1168,7 @@
                             <option value="progressive">Progressive (counts back to your destination)</option>
                         </select>
                         <button id="pp_timeleap_cutscene_compare" class="menu_button" type="button">Compare cutscenes</button>
+                    </div>
                     </div>
 
                     <h3 class="pp-menu-sub">Reading Steiner</h3>
