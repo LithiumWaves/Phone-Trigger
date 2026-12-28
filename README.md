@@ -7,7 +7,7 @@ A SillyTavern extension that recreates the Steins;Gate **Phone Trigger** system 
 - **Phone skins** — 24 fashion styles to pick from with further customization options: four bodies, prints, finishes, key styles, rhinestones, charms and draggable stickers on the cover, front and keypad. You can also allow your API of choice to design a phone for you or characters.
 - **Other people's phones** — grab a character's phone through the system menu or an app to read, edit or delete their mail, check their call log, or send mail and make calls as them; characters can show you their phone themselves with a `<phone>` tag
 - **Phone UI** — draggable MAIL chip, Extensions wand menu, `/phone`
-- **Story Clock** - You are able to set and progress a fictional time through the clock app.
+- **Story Clock** — You are able to set and progress a fictional time through the clock app.
 
 ## ![Features - Phone](assets/features-phone-glow-dark.gif)
 
@@ -17,21 +17,21 @@ A SillyTavern extension that recreates the Steins;Gate **Phone Trigger** system 
 
 - **Character initiative** — optional setting where characters may mail or call you by their own with interval, chance, idle, caps, quiet hours, and contact rules (off by default)
 
-- **Guided Generations** - each and every app where a character may contact you (emails, calls, RINE...) have a hidden guided generation button where you may request them to contact you. For E-Mails, RINE and calls it is the signal bars on the top right.
+- **Guided Generations** — each and every app where a character may contact you (emails, calls, RINE...) have a hidden guided generation button where you may request them to contact you. For E-Mails, RINE and calls it is the signal bars on the top right.
 
-- **RINE** - a modern-style messenger app where you can create group chats, send stickers and more.
+- **RINE** — a modern-style messenger app where you can create group chats, send stickers and more.
 
-- **@channel** - browse the infamous japanese board site.
+- **@channel** — browse the infamous Japanese board site.
 
 ## ![Features - Time Travel](assets/features-time-travel-glow-dark.gif)
 
 - **Time travel switch** — Menu → *Time Travel* hides D-Mail, the Time Leap Machine, the divergence meter, the worldline map, SERN and other such things, and takes their tabs out of the menu. D-Mail and the Time Leap Machine each have their own switch at the top of their tab
 
-- **D-Mail** — When on, you have a permanent contact for the **PhoneWave (name subject to change)**. When emailing it, you'll have a limited 36 characters by default to compose a message that will be sent to the past. In the system menu you may customize what exactly a D-Mail can do by toggling each option between just a simple cutscene, or hard changes in a lorebook of your choosing or even a character card (which is backed-up and you can make a copy of the original). Nothing is edited without consent as you need to approve the changes yourself.
+- **D-Mail** — When on, you have a permanent contact for the **PhoneWave (name subject to change)**. When emailing it, you'll have a limited 36 characters by default to compose a message that will be sent to the past. In the system menu you may choose what a D-Mail does: just the cutscene (**Spectacle**), or real changes to a lorebook of your choosing and the character's card (which is backed up, and you can make a copy of the original) — either **soft**, where you approve each change yourself, or **hard**, where it's all written without asking so you're caught by surprise.
 
-When you change the past via a D-Mail the Divergence Meter will move and you will shift through Worldlines. You may see each one you've through on the Worldline Map app, which is also where you configure Convergence and details about Reading Steiner.
+When you change the past via a D-Mail the Divergence Meter will move and you will shift through Worldlines. You may see each one you've been through on the Worldline Map app, which is also where you configure Convergence and details about Reading Steiner.
 
-Convergence are events that always repeat as long as you are in the same Attractor Field. You may escape one with the right D-Mail. To undo a D-Mail, simply send a contradicting one.
+Convergence points are events that always repeat as long as you are in the same Attractor Field. You may escape one with the right D-Mail. To undo a D-Mail, simply send a contradicting one.
 
 D-Mails are an unpredictable way to change the past. Abusing them can lead to devastating consequences, not only through butterfly effect, but someone may be tracking what you send...
 
@@ -39,24 +39,32 @@ D-Mails are an unpredictable way to change the past. Abusing them can lead to de
 
 Time leaping is a far more secure way of changing the future, but it does not avoid convergence.
 
-- **SERN / ECHELON** (optional, off by default) — D-Mails can be intercepted and kept in SERN's database; SERN's attention grows with what it holds (told to the AI as narrator knowledge); the **SERN DB** app lets a hacker delete records, which can shift the worldline; the first D-Mail is always caught and lands in the alpha field; hold enough and SERN's **Rounders** raid the lab (character cards can be marked commander, leader or mercenary). To slip past ECHELON, you may opt to send a D-RINE.
+- **SERN / ECHELON** (optional, off by default) — D-Mails can be intercepted and kept in SERN's database; SERN's attention grows with what it holds (told to the AI as narrator knowledge); the **SERN DB** app lets a hacker delete records, which can shift the worldline; the first D-Mail is always caught and lands in the alpha field; hold enough and SERN's **Rounders** raid the lab (character cards can be marked commander, leader, mercenary or a role you write yourself). To slip past ECHELON, you may opt to send a D-RINE.
 
 - **Omega attractor field** — too many drastic D-Mails in effect and the next one throws the worldline below zero, with drastic consequences. 
 
-# ![Features - Amadeus](assets/features-amadeus-glow-dark.gif)
+## ![Features - Amadeus](assets/features-amadeus-glow-dark.gif)
 
-- **Amadeus** — an AI made from a backup of someone's memories (Extensions → Amadeus; works with or without time travel). Pick a character card and where the backup ends (a message in the chat, or a point in their life like "last summer"); the copy remembers only up to there, knows it's a copy, knows today's story date, how old its backup is and how long since you last opened it, and learns only what you tell it. It's a video call: it sees what's going on around you. Its face follows the expression it picks (Character Expressions sprites; with none, a neuro-visualizer — a brain mapped as a network with signals running through it and brain waves below, coloured and paced by the expression — or the card's picture, if you switch that on). After each talk it settles on something it's thinking about and one thing it wants to ask and it may ring you about it (copies call more often than people, with hourly/daily caps, and know when you ignored them). Backups can be added and restored; the old talks stay in its file.
-  - **The app** is how you accesz the Amadeus system.
-  - **Roles (per chat):** once it's set up you choose who you are to it — *System administrator* (copies, backups, restores, editing a copy's memories by hand and marking whether it holds the thesis, conversation logs, who has access; behind a user ID and password you set up the first time. *User* (you can only talk with the copies) or *Unrelated* (no app), plus your position if you like (tester, developer…), which the copies and characters with access are told. Characters can be made administrators or users too; administrator characters read the logs and can grant or revoke your access in the story.
-  - **Steering it:** on a call, ■ Stop cuts its reply off, ◀ ▶ under its latest line flip between versions (past the last, ↻ writes a new one), and tapping a line shows ✕ to delete it. The hidden spot in the call screen's top-right corner (or holding the screen) opens a guide box: *Say it now* has it speak its next line your way, *Rewrite its last line* redoes it. On the app's pages the hidden spot at the right of the title bar (or holding the title) makes a copy call you, with an optional guide for why. On the Access page, administrators and users among the characters get a position you write yourself (lead researcher, tester…), which their prompt carries. A time leap to before a talk removes it, with what the copy learned and thought from it (always: the copy lives on its server, not your phone). Administrators can edit or delete what a copy learned, teach it something, and edit or clear what's on its mind and what it wants to ask. Character pickers (whose memories, card access) list this chat's characters first; *Show the other cards* lists the rest.
-  - **Your phone:** ⧉ leaves the call screen without hanging up (a picture-in-picture tile stays over the phone), *Share screen* lets it see what you open and comment, and with peeking on it may look through your mail and RINE by itself — 🔒 locks it out.
-  - **Speaker:** 🔊 puts the phone down; a strip over the chat shows its lines, it hears the scene and may chime in, and the characters hear it. That's how others find out about a copy: whoever is there when it's on speaker knows about it from then on (with the Presence extension, exactly who was present; without it, whoever speaks, and in a one-on-one chat its character). Each new person who hears it is word getting around, which the factions notice.
+- **Amadeus** — an AI made from a backup of someone's memories (Menu → Amadeus; works with or without time travel). Pick a character card and where the backup ends; the copy remembers only up to there, knows it's a copy and learns only what you tell it. Talk over a video call: its face follows its expression (Character Expressions sprites, or a neuro-visualizer), and it may ring you about what's on its mind.
 
-  - **Story (off by default):** DURPA, STRATFOC and the US and Russian governments want it — more with use, more when people know, most when a copy holds time machine research. At the end one takes it over: the app locks and the copies' calls become theirs, tracing you, and (over the thesis) answering or ignoring them can shift the worldline — for better or worse, depending on the situation. **Taking it back:** why they took it decides the way out — over the thesis, deleting the memory data of the copies that hold it; when they want the AI itself, deleting the entire program (a system administrator's job, and it's gone for good unless you leap back); or something else the AI fits to the story (a button inside their systems, or only in the story). You get in by hacking them: *Break in* on the locked app is a puzzle (crack their four-digit key — run out of tries and they trace you), or a character in the story hacks them. Taking it back can shift the worldline too. **Your own factions:** besides the canon four (each can be switched off), write factions yourself — a name, what it's for, how it operates, a colour for the lock screen — and they want Amadeus and can take it over like the others. Character cards can belong to any faction as Commander, Leader, Agent or a role you write: members in the chat secretly work for it once it's interested, the rest can be brought in once it's investigating. *Amadeus leads to tragedy* sets a convergence point the world heads for because the copy exists.
+- **Roles** — be its *System administrator* (copies, backups, logs, access; behind a login you set up), a *User* who can only talk with it, or *Unrelated*. Characters can be given roles too, with a position you write yourself.
 
-## Instalation
+- **On a call** — stop, swipe, delete and guide its replies like any call. Leave the call screen without hanging up, share your screen, or put it on speaker so the characters in the scene hear it (and find out it exists).
+
+- **Story** (off by default) — factions want Amadeus, more the more it's used and known. The canon ones, or factions you write yourself, with character cards as their members. Eventually one takes it over and the copies' calls become theirs. Take it back by hacking them, deleting the copies' data or wiping the whole program, and expect the worldline to shift.
+
+## Installation
 
 Extensions → Install extension → `https://github.com/LithiumWaves/Phone-Trigger`
+
+### Works with
+
+All optional:
+
+- **Character Expressions** (built into SillyTavern) — Amadeus's face follows the copy's expression sprites.
+- **[Dynamic Audio](https://github.com/SillyTavern/Extension-Audio)** — menu music and Lab Radio.
+- **[Presence](https://github.com/lackyas/SillyTavern-Presence)** — knows exactly which characters were in the scene when Amadeus was on speaker, and so who has heard of it.
+- **ST-Multiplayer** (1.6.0+, on the `multiplayer-support` branch) — share D-Mails and time leaps with the other players in a room.
 
 ## Commands
 
@@ -81,7 +89,7 @@ Extensions → Install extension → `https://github.com/LithiumWaves/Phone-Trig
 | `/forcerine <name> [guidance]` (`/rineforce`) | Make a character RINE you now |
 | `/labmem [name number title]` | List lab members, or set one (`/labmem Kurisu 4 Assistant`) |
 | `/steiner [name level]` | List characters' Reading Steiner, or set one (`/steiner Kurisu flashes`: none, deja vu, flashes, full) |
-| `/rounder [name role]` (`/rounders`) | List the character cards marked as SERN's Rounders, or mark one (`/rounder Moeka leader`: commander, leader, mercenary, none) |
+| `/rounder [name role]` (`/rounders`) | List the character cards marked as SERN's Rounders, or mark one (`/rounder Moeka leader`: commander, leader, mercenary, none; write your own role in Menu → SERN) |
 | `/raid [start\|end\|reset]` | Where SERN's raid stands; send the Rounders now, end the raid, or forget it |
 
 ## Character mail
@@ -107,3 +115,7 @@ With the [Dynamic Audio](https://github.com/SillyTavern/Extension-Audio) extensi
 With Dynamic Audio installed, **Lab Radio** slides in while music plays. It is the Divergence Meter's sibling: the meter's own nixie tubes stand on a perfboard deck showing the track number and time (`03.01:27`), with the board on an aluminium box. A recessed window in the box holds the title in an amber VFD tube and a neon bargraph for the position (click or drag along it to jump). Below that are push buttons for previous / play-pause / next with a neon lamp that lights while playing, a toggle switch for play in order / shuffle / repeat one, a white trimmer knob for Dynamic Audio's volume (drag or scroll), and LIST for the song list: Dynamic Audio's library (plus any character songs it lists), a search box, and playlists you make yourself (＋ New, then ＋ on a song to add it). The list you pick from becomes the queue.
 
 Songs play on Dynamic Audio's own player, picked through its song list, and Dynamic Audio is locked onto your pick so it doesn't switch by expression. Drag the panel by its tape label, fold it to a strip with the top rocker switch, or hide it with the bottom one (it comes back with the next song). System → Lab Radio turns it off, opens it with nothing playing, or resets its position; `/music` opens it too.
+
+## Copyright
+
+Phone Trigger is made by LithiumWaves. Steins;Gate and every concept and visual it borrows belong to MAGES. and Nitroplus. This is a fan project, not affiliated with or endorsed by MAGES., Nitroplus or anyone involved with Steins;Gate.
