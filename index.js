@@ -58,7 +58,8 @@ import { markNewChatForRine } from './lib/rineStore.js';
 import { initCardHistoryUi, cardUndoCommand } from './lib/cardHistory.js';
 import { initWorldlineUi, refreshWorldlinePanels, setConvergenceChangeHandler } from './lib/worldline.js';
 import { initStoryClockUi, syncStoryClockFlow, onStoryMessage, onStoryChatChanged, updateStoryClockPrompt, storyTimeCommand, renderMessageStamps } from './lib/storyClock.js';
-import { mountMenu, openMenu, updateMenuStatus, syncFeatureTabs } from './lib/menu.js';
+import { mountMenu, openMenu, closeMenu, updateMenuStatus, syncFeatureTabs } from './lib/menu.js';
+import { initDmailMenu, refreshDmailMenu } from './lib/dmailMenu.js';
 import { registerPhonesMenu, registerPhoneCardAction } from './lib/phonesMenu.js';
 import {
     resolveOwner,
@@ -291,7 +292,11 @@ function syncFeatureSwitches() {
     $('#pp_time_travel').prop('checked', s.timeTravelEnabled !== false);
     $('#pp_dmail_enabled').prop('checked', s.showPhoneWave !== false);
     $('#pp_timeleap_enabled').prop('checked', s.timeleapEnabled !== false);
-    $('.pp-tt-only').toggle(s.timeTravelEnabled !== false);
+    // Each tab's own switch stays; what it governs hides while it's off.
+    $('.pp-dm-only').toggle(dmailOn());
+    $('.pp-dm-off').toggle(!dmailOn());
+    $('.pp-tl-only').toggle(timeleapOn());
+    $('.pp-tl-off').toggle(!timeleapOn());
 }
 
 /** Time travel, D-Mail or Time Leap was switched: everything that shows or injects them follows. */
@@ -1530,6 +1535,10 @@ function initFeatureUi() {
         () => initEchelonUi(),
         () => initOmegaUi(),
         () => initWorldlineUi(() => updateWorldlinePrompt()),
+        () => initDmailMenu({ openMachine: () => {
+            closeMenu();
+            openTimeleapMachine();
+        } }),
         () => setConvergenceChangeHandler(() => updateWorldlinePrompt()),
         () => document.getElementById('pp_open_worldline_map')?.addEventListener('click', () => {
             void import('./lib/worldlineMap.js').then((m) => m.openWorldlineMap());
@@ -1592,6 +1601,7 @@ function registerEvents() {
         markNewChatForRine();
         syncRineMenu();
         refreshWorldlinePanels();
+        refreshDmailMenu();
         refreshSteinerPanels();
         refreshPower();
         refreshEchelon();
