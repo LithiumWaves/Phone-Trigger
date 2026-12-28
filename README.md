@@ -1,4 +1,4 @@
-# Phone Trigger
+# ![Phone-Trigger-Logo](phone-trigger-logo.png)
 
 SillyTavern extension that recreates the Steins;Gate **Phone Trigger** loop: open a handset UI, customize wallpaper and sounds, exchange dialogue-focused e-mail with characters.
 
