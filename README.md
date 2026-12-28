@@ -2,8 +2,7 @@
 
 A SillyTavern extension that recreates the Steins;Gate **Phone Trigger** system from both the original game and 0: open a phone UI, customize wallpaper and sounds, exchange dialogue-focused e-mail and RINE with characters.
 
-## Features - General
-
+## ![Features - General](assets/features-general.png)
 - **System menu** — Fully customize your experience by accessing the full configuration menu via the cogwheel icon on the mail chip, the system wand or the extension drawer. Nearly everything is able to be configured.
 - **Phone skins** — 24 fashion styles to pick from with further customization options: four bodies, prints, finishes, key styles, rhinestones, charms and draggable stickers on the cover, front and keypad. You can also allow your API of choice to design a phone for you or characters.
 - **Other people's phones** — grab a character's phone through the system menu or an app to read, edit or delete their mail, check their call log, or send mail and make calls as them; characters can show you their phone themselves with a `<phone>` tag
