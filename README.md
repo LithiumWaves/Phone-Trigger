@@ -1,19 +1,24 @@
 # ![Phone Trigger](assets/phone-trigger-logo.png)
 
-SillyTavern extension that recreates the Steins;Gate **Phone Trigger** loop: open a handset UI, customize wallpaper and sounds, exchange dialogue-focused e-mail with characters.
+A SillyTavern extension that recreates the Steins;Gate **Phone Trigger** system from both the original game and 0: open a phone UI, customize wallpaper and sounds, exchange dialogue-focused e-mail and RINE with characters.
 
-## Features
+## Features - General
 
-- **System menu** — every setting in a Steins;Gate-style full-screen menu (Extensions drawer → **Open Phone Trigger menu**, the wand menu, `/phonemenu`, or phone Settings → Full menu)
-- **Designed phones** — 24 fashion styles (Jirai-kei, Scene, Gyaru, Gothic Lolita, Decora…) or an AI design to suit you or any character: four bodies, prints, finishes, key styles, rhinestones, charms and draggable stickers on the cover, front and keypad; phones open shut so you see the cover, and swipe up to flip them open
-- **Other people's phones** — grab a character's phone (or anyone's, like FB) to read, edit or delete their mail, check their call log, or send mail and make calls as them; characters can show you their phone with a `<phone>` tag
+- **System menu** — Fully customize your experience by accessing the full configuration menu via the cogwheel icon on the mail chip, the system wand or the extension drawer. Nearly everything is able to be configured.
+- **Phone skins** — 24 fashion styles to pick from with further customization options: four bodies, prints, finishes, key styles, rhinestones, charms and draggable stickers on the cover, front and keypad. You can also allow your API of choice to design a phone for you or characters.
+- **Other people's phones** — grab a character's phone through the system menu or an app to read, edit or delete their mail, check their call log, or send mail and make calls as them; characters can show you their phone themselves with a `<phone>` tag
 - **Phone UI** — draggable MAIL chip, Extensions wand menu, `/phone`
-- **Handset chassis** — Okabe Rintarou's SG001 (truss crown, grey screen panel, gunmetal barrel hinge, wedge-key cluster, kana-printed keypad) with working multi-tap keypad (T9-style Latin), or a **smartphone** — plain, or his red Steins;Gate 0 one (angular corner caps, speaker grilles, round home button, strap knob, the "Xp" status bar with notification icons, glossy app icons you can replace with your own, and a blue blueprint wallpaper; turned over it shows his phone's back — the black V with the camera, two black diamonds and the rising wedge between red corner caps) — or **Maho's WOKIA** smartphone from Steins;Gate 0 (the silver body flaring out to the bottom of the glass and narrowing into two feet, navy below with mint neon stripes and the neon U between the feet, the WOKIA mark under the glass and the navy home key in its recessed tray, with her daisy wallpaper; its back, which the game never shows, is our own). On a smartphone, **Menu** opens a scrolling app drawer; the dock's **Home** and **Back** do what they show
-- **Mobile** — `<dialog showModal()>` top layer + scale-to-fit (S25 Ultra–safe)
-- **PC side dock** — optional: on a computer the phone stands large on the right, like in the VN, with no dimming; the chat stays usable (Phones → Phone on the right side)
-- **Mail** — inbox / outbox / read / compose; optional tap-to-reply phrases; trash on open mail
-- **Calls** — dial a character and talk in the phone UI (not the main chat); optional call initiative (incoming rings); generation via unique prompt, main chat presets, or both. On a call: ◀ ▶ swipe their latest line, ■ Stop cuts a reply off, tap a line for ✕ delete; the faint signal bars in the call header (or holding their name) open a guide box — *Say it now* has them speak your way, *Rewrite their last line* redoes it
-- **Character initiative** — optional VN-style unsolicited mail with interval, chance, idle, caps, quiet hours, and contact rules (off by default)
+
+## Features - Phone
+
+- **Mail App** — inbox / outbox / read and compose; optional tap-to-reply phrases in blue; you can edit and delete mails. On the system menu you can access configurations such as editing or changing prompts, consequences for ignoring a mail and memory.
+
+- **Calls** — dial a character and talk in the phone UI. ■ Stop cuts a reply off, tap a line for ✕ delete.
+
+- **Character initiative** — optional setting where characters may mail or call you by their own with interval, chance, idle, caps, quiet hours, and contact rules (off by default)
+
+## Features - Time Travel
+
 - **Time travel switch** — Menu → System → *Time travel* (or phone Settings → Time travel) hides D-Mail, the Time Leap Machine, the divergence meter, the worldline map and characters reaching into the past, for a plain phone; D-Mail and Time Leap can also be switched off one at a time
 - **D-Mail** — permanent contact **PhoneWave (name subject to change)** (can be switched off); Spectacle (FX only) / Worldline / Propose / Apply; clearable worldline facts
 - **Time Leap Machine** — call **PhoneWave** to open TLM.EXE; you or a character leaps back to a chosen message (48 h per leap; further back chains several leaps, each counted), the chat branches there, and only the leaper remembers the abandoned future; **Original** or **Progressive** cutscene; before it, the **discharge phenomenon** (lightning building over the chat into a flash and black), on by default for your leaps and characters' separately
