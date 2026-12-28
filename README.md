@@ -16,20 +16,14 @@ A SillyTavern extension that recreates the Steins;Gate **Phone Trigger** system 
 
 - **Character initiative** — optional setting where characters may mail or call you by their own with interval, chance, idle, caps, quiet hours, and contact rules (off by default)
 
-## Features - Time Travel
+## ![Features - Time Travel](assets/features-time-travel-glow-dark.gif)
 
-- **Time travel switch** — Menu → System → *Time travel* (or phone Settings → Time travel) hides D-Mail, the Time Leap Machine, the divergence meter, the worldline map and characters reaching into the past, for a plain phone; D-Mail and Time Leap can also be switched off one at a time
-- **D-Mail** — permanent contact **PhoneWave (name subject to change)** (can be switched off); Spectacle (FX only) / Worldline / Propose / Apply; clearable worldline facts
-- **Time Leap Machine** — call **PhoneWave** to open TLM.EXE; you or a character leaps back to a chosen message (48 h per leap; further back chains several leaps, each counted), the chat branches there, and only the leaper remembers the abandoned future; **Original** or **Progressive** cutscene; before it, the **discharge phenomenon** (lightning building over the chat into a flash and black), on by default for your leaps and characters' separately
-- **Divergence meter** — per-chat divergence picked by the AI for each D-Mail; choose the **Original** cutscene (default) or a **Progressive** nixie-tube remake that lands on the new value (asked once on first boot); meter on the phone home screen The D-Mail ends in a **worldline vertigo**: the picture swims, sways and splits into double vision as reality shifts.
-- **Reduce flashing** — photosensitivity option, asked on first boot (Menu → System): softer lightning, cutscene flashes and vertigo, dimmer clips; also follows your system's reduced-motion setting
-- **Strong Apply** — optional lorebook (pick which book) + optional smooth character-card rewrite (confirm screens; no chat paste, no worldline block dump)
-- **Card history** — before a D-Mail or D-RINE rewrites a card, a copy of the whole card is kept (Menu → D-Mail → Card history): roll back to any of them whenever you want, or make one a proper new character in your list
-- **Call memory** — persist finished calls; optional inject; summarize on hang-up (or per-call Σ) for token-friendly recollection
-- **Do not reply** — compose toggle skips the AI reply so mail threads do not loop
-- **Notifications** — Steins;Gate-styled mail alerts + chip unread badge
-- **Send animation** — compose shows an e-mail-client send sequence
-- **Wallpaper & sounds** — presets (the default **SG-001** is a vector remake of Okabe's blueprint wallpaper; **Maho's daisy** rebuilds hers from measurements — a fitted colour field, the crossing light bands and the scanlines) or custom URLs
+- **Time travel switch** — Menu → System → *Time travel* (or phone Settings → Time travel) hides D-Mail, the Time Leap Machine, the divergence meter, the worldline map and other such things; D-Mail and Time Leap can also be switched off one at a time
+
+- **D-Mail** — When on, you have a permanent contact for the **PhoneWave (name subject to change)**. When emailing it, you'll have a limited 36 characters by default to compose a message that will be sent to the past. In the system menu you may customize what exactly a D-Mail can do by toggling on
+
+- **Time Leap Machine** — Call the **PhoneWave (name subject to change)** to open the TLM.EXE application; you or a character will leap back through time to a chosen message, creating a chat branch, and only the leaper remembers the abandoned future.
+
 - **Standby screen & main menu** — a clean standby screen (clock, date, meter, notifications) and a 3×3 pixel-icon menu on OK / MENU
 - **Character → user** — characters can mail you straight from the chat whenever it fits (`<email subject="…">…</email>` tags or the `send_email` tool); on by default (Context → *Characters can e-mail you from the chat*)
 - **User → character** — compose in-phone or `/mailsend`
