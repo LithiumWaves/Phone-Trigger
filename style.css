@@ -14421,3 +14421,74 @@ body:has(#pp-phone-root.pp-pos-left) .pp-toast.pp-toast-rine { align-self: flex-
     margin: -2px 6px 4px;
     font-size: 11px !important;
 }
+
+/* —— Amadeus factions (Extensions → Amadeus → Story) —— */
+.pp-fac {
+    display: grid;
+    gap: 6px;
+}
+
+.pp-fac-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2px 8px;
+}
+
+.pp-fac-on {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.pp-fac-on small {
+    opacity: 0.7;
+}
+
+.pp-fac-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.pp-fac-what {
+    flex-basis: 100%;
+    opacity: 0.7;
+    padding-left: 20px;
+}
+
+.pp-fac-btns {
+    display: inline-flex;
+    gap: 4px;
+}
+
+.pp-fac-edit {
+    display: grid;
+    gap: 4px;
+    padding: 6px;
+    border: 1px dashed rgba(201, 160, 255, 0.4);
+    border-radius: 6px;
+}
+
+.pp-fac-color {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.pp-fac-members select {
+    max-width: 14em;
+}
+
+/* A role written by hand (SERN's Rounders, Amadeus's factions). */
+.pp-rs-custom {
+    flex-basis: 100%;
+    display: grid;
+    gap: 3px;
+}
+
+.pp-rounders .pp-rs-lv.pp-on.pp-rd-custom {
+    border-color: #ff6a5a;
+    background: rgba(255, 77, 61, 0.2);
+}
