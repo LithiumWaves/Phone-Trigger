@@ -20,9 +20,13 @@ A SillyTavern extension that recreates the Steins;Gate **Phone Trigger** system 
 
 - **Time travel switch** — Menu → *Time Travel* hides D-Mail, the Time Leap Machine, the divergence meter, the worldline map, SERN and other such things, and takes their tabs out of the menu. D-Mail and the Time Leap Machine each have their own switch at the top of their tab
 
-- **D-Mail** — When on, you have a permanent contact for the **PhoneWave (name subject to change)**. When emailing it, you'll have a limited 36 characters by default to compose a message that will be sent to the past. In the system menu you may choose what a D-Mail does: **Spectacle** (just the cutscene), or the past really changes — **soft** (you approve each change to the lorebook and the character's card) or **hard** (it's all written without asking, so you're caught by surprise).
+- **D-Mail** — When on, you have a permanent contact for the **PhoneWave (name subject to change)**. When emailing it, you'll have a limited 36 characters by default to compose a message that will be sent to the past. In the system menu you may choose what a D-Mail does: just a simple cutscene (**Spectacle**), or real changes in a lorebook of your choosing or even a character card (which is backed-up and you can make a copy of the original) — either **soft**, where nothing is edited without consent as you need to approve the changes yourself, or **hard**, where it's all written without asking so you get caught by surprise.
 
-- **Time Leap Machine** — Call the **PhoneWave (name subject to change)** to open the TLM.EXE application; you or a character will leap back through time to a chosen message, creating a chat branch, and only the leaper remembers the abandoned future.
+D-Mails are an unpredictable way to change the past. Abusing them can lead to devastating consequences, not only through butterfly effect, but someone may be tracking what you send...
+
+- **Time Leap Machine** — Call the **PhoneWave (name subject to change)** to open the TLM.EXE application; you or a character will leap back through time to a chosen message, creating a chat branch, and only the leaper remembers the abandoned future through a summarized version of the chat.
+
+Time leaping is a far more secure way of changing the future, but it does not avoid convergence.
 
 - **Standby screen & main menu** — a clean standby screen (clock, date, meter, notifications) and a 3×3 pixel-icon menu on OK / MENU
 - **Character → user** — characters can mail you straight from the chat whenever it fits (`<email subject="…">…</email>` tags or the `send_email` tool); on by default (Context → *Characters can e-mail you from the chat*)
