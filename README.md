@@ -8,7 +8,7 @@ A SillyTavern extension that recreates the Steins;Gate **Phone Trigger** system 
 - **Other people's phones** — grab a character's phone through the system menu or an app to read, edit or delete their mail, check their call log, or send mail and make calls as them; characters can show you their phone themselves with a `<phone>` tag
 - **Phone UI** — draggable MAIL chip, Extensions wand menu, `/phone`
 
-## Features - Phone
+## ![Features - Phone](assets/features-phone-glow-dark.gif)
 
 - **Mail App** — inbox / outbox / read and compose; optional tap-to-reply phrases in blue; you can edit and delete mails. On the system menu you can access configurations such as editing or changing prompts, consequences for ignoring a mail and memory.
 
