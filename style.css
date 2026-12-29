@@ -3961,18 +3961,6 @@ dialog.pp-menu .pp-pe-color input[type="color"] {
 }
 
 /* Someone else's phone (lib/otherPhone.js) */
-.pp-x-banner {
-    flex-shrink: 0;
-    padding: 2px 8px;
-    font: 700 9px/1.4 var(--pp-font);
-    letter-spacing: 0.08em;
-    color: var(--pp-lcd-fg);
-    background: color-mix(in srgb, var(--pp-accent) 28%, rgba(0, 0, 0, 0.55));
-    border-bottom: 1px solid color-mix(in srgb, var(--pp-accent) 45%, transparent);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
 
 .pp-x-home {
     display: flex;
@@ -14642,14 +14630,6 @@ dialog.pp-menu .pp-dm-mode.pp-on b {
 }
 
 .pp-x-rn .pp-row { margin: 6px; }
-.pp-x-rn-note {
-    flex: 0 0 auto;
-    padding: 3px 8px;
-    background: #eef1ee;
-    color: #5a625c;
-    font-size: 9px;
-    text-align: center;
-}
 
 .pp-x-rn #pp-x-rine-more {
     width: auto;
@@ -14775,26 +14755,10 @@ body:has(#pp-phone-root.pp-pos-left) .pp-toast.pp-toast-amadeus { align-self: fl
 }
 
 /* Their phone: fixing when something happened */
-.pp-x-callrow {
-    display: flex;
-    align-items: stretch;
-    gap: 4px;
-}
-
-.pp-x-callrow > .pp-row {
-    flex: 1 1 auto;
-    min-width: 0;
-}
-
-.pp-x-time-btn {
-    flex: 0 0 auto;
-    padding: 0 6px;
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    border-radius: 4px;
-    background: rgba(0, 0, 0, 0.18);
-    color: inherit;
-    font-size: 12px;
+.pp-x-tap-time {
     cursor: pointer;
+    text-decoration: underline dotted;
+    text-underline-offset: 2px;
 }
 
 .pp-x-rn-time {
