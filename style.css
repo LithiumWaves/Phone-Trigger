@@ -14584,3 +14584,64 @@ dialog.pp-menu .pp-dm-mode.pp-on b {
 .pt-shift-old-text {
     opacity: 0.75;
 }
+
+/* Someone else's smartphone: its own home screen of apps (lib/otherPhone.js) */
+.pp-view-x-smart {
+    display: flex;
+    flex-direction: column;
+    padding: 0 !important;
+}
+
+.pp-x-smart-clock {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 14%;
+    color: #fff;
+}
+
+.pp-x-smart-clock .pp-hc-time {
+    font: 700 34px/1 var(--pp-font);
+    letter-spacing: 0.04em;
+    text-shadow:
+        1px 0 0 rgba(0, 0, 0, 0.75), -1px 0 0 rgba(0, 0, 0, 0.75),
+        0 1px 0 rgba(0, 0, 0, 0.75), 0 -1px 0 rgba(0, 0, 0, 0.75),
+        0 2px 6px rgba(0, 0, 0, 0.6);
+}
+
+.pp-x-smart-clock .pp-hc-date {
+    margin-top: 3px;
+    color: #eaf2ff;
+    font: 600 9px/1.2 var(--pp-font);
+    letter-spacing: 0.16em;
+    text-shadow: 0 0 2px #000, 0 1px 2px #000;
+}
+
+.pp-view-x-smart .pp-x-meter { margin-top: 8px; }
+.pp-x-glyph { font-size: 1.5em; font-weight: 700; color: #2a3646; }
+
+/* Their RINE */
+.pp-view-x-rine {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    padding: 0 !important;
+}
+
+.pp-x-rn .pp-row { margin: 6px; }
+.pp-x-rn-note {
+    flex: 0 0 auto;
+    padding: 3px 8px;
+    background: #eef1ee;
+    color: #5a625c;
+    font-size: 9px;
+    text-align: center;
+}
+
+.pp-x-rn #pp-x-rine-more {
+    width: auto;
+    background: #eef1ee;
+    color: #2f3a33;
+    border: 1px solid #d5dbd6;
+    border-radius: 6px;
+}

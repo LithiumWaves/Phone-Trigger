@@ -52,7 +52,7 @@ import { initAmadeusUi, onAmadeusChatMessage, onAmadeusChatChanged, updateAmadeu
 import { resetRineNav } from './lib/rineApp.js';
 import { ingestRineFromMessage, updateRinePrompts } from './lib/rineChat.js';
 import { initRineMenu, syncRineMenu } from './lib/rineMenu.js';
-import { markNewChatForRine } from './lib/rineStore.js';
+import { markNewChatForRine, rineOn } from './lib/rineStore.js';
 import { initCardHistoryUi, cardUndoCommand } from './lib/cardHistory.js';
 import { initWorldlineUi, refreshWorldlinePanels, setConvergenceChangeHandler } from './lib/worldline.js';
 import { initStoryClockUi, syncStoryClockFlow, onStoryMessage, onStoryChatChanged, updateStoryClockPrompt, storyTimeCommand, renderMessageStamps } from './lib/storyClock.js';
@@ -69,6 +69,8 @@ import { registerPhonesMenu, registerPhoneCardAction } from './lib/phonesMenu.js
 import {
     resolveOwner,
     addShownMails,
+    addShownRine,
+    getOwnerRine,
     listOwnerMails,
     logSnoop,
     clearOwnerPhone,
@@ -1762,17 +1764,24 @@ setPhoneShownHandler(async (shows) => {
             continue;
         }
         const ids = await addShownMails(owner.key, owner.name, show.mails);
-        let mailId = ids[ids.length - 1] || '';
-        if (!mailId) {
+        // A RINE chat on screen wins over mail (it's what they'd be holding up).
+        const rineIds = show.rine?.length && rineOn() ? await addShownRine(owner.key, owner.name, show.rine) : [];
+        const wantRine = rineOn() && /^rine$/i.test(show.show || '');
+        let mailId = rineIds.length || wantRine ? '' : (ids[ids.length - 1] || '');
+        if (!mailId && !rineIds.length && !wantRine) {
             const subject = show.show && show.show !== 'latest' ? show.show.toLowerCase() : '';
             const mails = listOwnerMails(owner.key, owner.name);
             mailId = (subject && mails.find((m) => m.subject.toLowerCase().includes(subject))?.id) || mails[0]?.id || '';
         }
-        await logSnoop(owner.key, 'shown', `was shown ${owner.name}'s phone${mailId ? ' and read what was on screen' : ''}`);
-        last = { ...owner, mailId };
+        const rineChat = rineIds.length ? getOwnerRine(owner.key, owner.name, rineIds[rineIds.length - 1]) : null;
+        const saw = rineChat
+            ? ` and read their RINE ${rineChat.group ? `group "${rineChat.name}"` : `chat with ${rineChat.name}`}: ${rineChat.messages.slice(-4).map((m) => `${m.from}: ${m.text}`).join(' / ').slice(0, 200)}`
+            : mailId ? ' and read what was on screen' : '';
+        await logSnoop(owner.key, 'shown', `was shown ${owner.name}'s phone${saw}`);
+        last = { ...owner, mailId, rineId: rineChat?.id || '', view: wantRine && !rineChat ? 'rine' : '' };
     }
     if (last) {
-        openCharacterPhone(last.key, last.name, last.mailId ? { mailId: last.mailId } : {});
+        openCharacterPhone(last.key, last.name, last.rineId ? { rineId: last.rineId } : last.mailId ? { mailId: last.mailId } : last.view ? { view: 'rine' } : {});
     }
 });
 
