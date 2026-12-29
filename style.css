@@ -15124,7 +15124,84 @@ body:has(#pp-phone-root.pp-pos-left) .pp-toast.pp-toast-amadeus { align-self: fl
     cursor: text;
 }
 
-.pw-bar-show { overflow: hidden; white-space: nowrap; }
+.pw-bar-show { overflow: hidden; white-space: nowrap; padding-left: 2px; }
+.pw-bar-edit {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    overflow: hidden;
+    white-space: nowrap;
+    text-align: left;
+    cursor: text;
+}
+
+/* The padlock: tap for what the site is (and a redesign) */
+.pw-lock-btn {
+    flex: 0 0 auto;
+    width: 15px;
+    height: 15px;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    cursor: pointer;
+}
+.pw-lock-btn:hover:not(:disabled), .pw-lock-btn.pw-on { background: #e7eaef; }
+.pw-lock-btn:disabled { cursor: text; }
+
+.pw-info {
+    position: absolute;
+    top: 29px;
+    left: 5px;
+    z-index: 20;
+    width: min(190px, calc(100% - 10px));
+    padding: 7px 8px;
+    background: #fff;
+    color: #1d2026;
+    border: 1px solid #d3d7de;
+    border-radius: 9px;
+    box-shadow: 0 6px 18px rgba(20, 26, 40, .18), 0 1px 3px rgba(20, 26, 40, .12);
+    animation: pw-info-in .14s ease-out;
+    font: 9.5px/1.35 -apple-system, "Segoe UI", Roboto, "Hiragino Sans", "Noto Sans JP", Arial, sans-serif;
+}
+.pw-info::before {
+    content: "";
+    position: absolute;
+    top: -5px;
+    left: 8px;
+    width: 8px;
+    height: 8px;
+    background: #fff;
+    border: solid #d3d7de;
+    border-width: 1px 0 0 1px;
+    transform: rotate(45deg);
+}
+@keyframes pw-info-in { from { opacity: 0; transform: translateY(-3px); } }
+.pw-info-head { display: flex; align-items: center; gap: 5px; font-size: 11px; margin-bottom: 4px; }
+.pw-info-head b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pw-info-row { display: flex; justify-content: space-between; gap: 8px; padding: 2px 0; border-top: 1px solid #eef0f3; color: #6b7280; }
+.pw-info-row span:last-child { color: #1d2026; text-align: right; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pw-info-act { margin-top: 6px; display: grid; gap: 3px; }
+.pw-info-act small { color: #8a909b; font-size: 8.5px; text-align: center; }
+.pw-info-btn {
+    padding: 4px 6px;
+    border: 0;
+    border-radius: 6px;
+    background: linear-gradient(135deg, #6b5cff, #1f6feb);
+    color: #fff !important;
+    font-weight: 700;
+    cursor: pointer;
+}
+.pw-info-btn::before { content: "✦ "; }
+.pw-info-btn:disabled { opacity: .6; cursor: default; }
 .pw-bar-host { font-weight: 600; color: #20242b; }
 .pw-bar-rest { color: #8a909b; overflow: hidden; text-overflow: ellipsis; }
 .pw-bar-input {
@@ -16690,6 +16767,9 @@ figure figcaption { font-size: 8.5px; color: #737a85; margin-top: 3px; font-styl
 .pw-lite .pw-bar-host, .pw-lite .pw-bar-input, .pw-lite .pw-bar-rest { color: inherit; }
 .pw-lite .pw-ico { color: inherit; border-radius: 0; }
 .pw-lite .pw-lock { background: currentColor; }
+.pw-lite .pw-info { background: var(--pp-lcd-bg, #dfe8d0) !important; color: inherit !important; border-radius: 0 !important; box-shadow: none !important; border: 1px solid currentColor !important; }
+.pw-lite .pw-info::before, .pw-lite .pw-info-btn::before { display: none; }
+.pw-lite .pw-info-btn { background: transparent !important; color: inherit !important; border: 1px solid currentColor !important; border-radius: 0 !important; }
 .pw-lite .pw-page { background: transparent !important; color: inherit !important; font: inherit !important; text-shadow: none !important; padding: 2px 0 !important; }
 .pw-lite .pw-page * { background: transparent !important; color: inherit !important; font-family: inherit !important; text-shadow: none !important; box-shadow: none !important; border-color: currentColor !important; border-radius: 0 !important; -webkit-text-fill-color: currentColor; animation: none !important; }
 .pw-lite .pw-thumb, .pw-lite .pw-av, .pw-lite .pw-dm-layer, .pw-lite .pw-player-btn, .pw-lite .pw-player-ui, .pw-lite .pw-site-logo, .pw-lite .pw-site-menu, .pw-lite .pw-sh-dots, .pw-lite .pw-sh-badge, .pw-lite .pw-n-ticker, .pw-lite .pw-b-construct, .pw-lite .pw-b-counter, .pw-lite .pw-b-marq, .pw-lite .pw-tabs, .pw-lite .pw-se-tabs { display: none !important; }
@@ -16717,6 +16797,10 @@ figure figcaption { font-size: 8.5px; color: #737a85; margin-top: 3px; font-styl
 .pw-lite .pw-start-row small { color: inherit; opacity: .7; }
 .pw-lite .pw-fav, .pw-lite .pw-skin, .pw-lite .pw-mark, .pw-lite .pw-foot-social, .pw-lite .pw-ad-img, .pw-lite .pw-i-search, .pw-lite .pw-n-share i { display: none !important; }
 .pw-lite .pw-page *::first-letter { color: inherit !important; font-size: inherit !important; float: none !important; padding: 0 !important; }
+
+@media (prefers-reduced-motion: reduce) {
+    .pw-info { animation: none; }
+}
 
 @media (prefers-reduced-motion: reduce) {
     .pw-app *, .pw-app *::before, .pw-app *::after { animation-duration: 0s !important; animation-iteration-count: 1 !important; transition: none !important; }
