@@ -14782,3 +14782,38 @@ body:has(#pp-phone-root.pp-pos-left) .pp-toast.pp-toast-amadeus { align-self: fl
     margin: 6px 0;
     font-size: 0.9em;
 }
+
+/* The map's Shift: objective + Generate, and the two choices */
+.pt-wm-shift-aim .pt-wm-input {
+    font-size: 12px;
+    letter-spacing: 0;
+    color: inherit;
+}
+
+.pt-wm-shift-aim .pt-wm-btn {
+    flex: 0 0 auto;
+    white-space: nowrap;
+}
+
+.pt-wm-shift-opts {
+    display: grid;
+    gap: 4px;
+}
+
+.pt-wm-tick {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #c9d6ee;
+    font: 400 11px/1.3 "IBM Plex Mono", Consolas, monospace;
+    cursor: pointer;
+}
+
+.pt-wm-tick small {
+    color: #6f82a3;
+}
+
+.pt-wm-tick input {
+    margin: 0;
+    accent-color: #ff9a4a;
+}
