@@ -14773,3 +14773,48 @@ body:has(#pp-phone-root.pp-pos-left) .pp-toast.pp-toast-amadeus { align-self: fl
     flex: 0 0 auto;
     padding: 4px 8px 6px;
 }
+
+/* Their phone: fixing when something happened */
+.pp-x-callrow {
+    display: flex;
+    align-items: stretch;
+    gap: 4px;
+}
+
+.pp-x-callrow > .pp-row {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.pp-x-time-btn {
+    flex: 0 0 auto;
+    padding: 0 6px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 4px;
+    background: rgba(0, 0, 0, 0.18);
+    color: inherit;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.pp-x-rn-time {
+    padding: 0;
+    border: 0;
+    background: none;
+    font-family: inherit;
+    cursor: pointer;
+    text-decoration: underline dotted;
+    text-underline-offset: 1px;
+}
+
+.pp-x-time-what {
+    white-space: pre-line;
+}
+
+.pp-x-time-later {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    margin: 6px 0;
+    font-size: 0.9em;
+}
