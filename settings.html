@@ -1470,7 +1470,15 @@
                         <input id="pp_browser_engine" type="text" class="text_pole" maxlength="20" />
                         <small>Also <code>/browse</code>, <code>/browse cat videos</code> or <code>/browse news.example.com</code>. Video sites, social networks, forums, news, wikis, shops and blogs each have their own layout in three looks; <b>Aa</b> on a page switches a site's look.</small>
                         <label><input id="pp_browser_design" type="checkbox" /><span>Sites design themselves</span></label>
-                        <small>The first page of a new site also writes its web design in one short line (colours, font, corners, pattern, header, menu), kept for every page after. <b>Aa</b> still switches to the three built-in looks.</small>
+                        <small>Off: every site uses the built-in looks. On: the first page of a new site also writes the site's own web design, kept for every page after (no extra cost then). <b>Aa</b> still switches to the three built-in looks.</small>
+                        <label for="pp_browser_design_level">Design detail</label>
+                        <select id="pp_browser_design_level" class="text_pole">
+                            <option value="light">Light: colours, font, pattern and header (~40 tokens per new site)</option>
+                            <option value="rich">Rich: also menus, cards, buttons, borders, decoration (~120 tokens)</option>
+                            <option value="full">Full: the site writes its own stylesheet (~600–1000 tokens)</option>
+                        </select>
+                        <small>More detail, more different sites. Raising it redesigns each site the next time you open it.</small>
+                        <button id="pp_browser_redesign" class="menu_button" type="button">Redesign every site in this chat</button>
                     </div>
                     <h3 class="pp-menu-sub">Story</h3>
                     <div class="pp-settings-block">
