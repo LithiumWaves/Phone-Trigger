@@ -14645,3 +14645,118 @@ dialog.pp-menu .pp-dm-mode.pp-on b {
     border: 1px solid #d5dbd6;
     border-radius: 6px;
 }
+
+/* Amadeus calling (phone down): an orange pill with its "A" that pulses while it rings */
+.pp-toast.pp-toast-amadeus {
+    align-self: flex-end;
+    overflow: visible;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: none;
+    box-shadow: none;
+}
+
+body:has(#pp-phone-root.pp-pos-left) .pp-toast.pp-toast-amadeus { align-self: flex-start; }
+
+.pp-ama-pill {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 96px;
+    max-width: 260px;
+    height: 50px;
+    box-sizing: border-box;
+    padding: 0 18px 0 16px;
+    border: 3px solid #f08a1c;
+    border-radius: 999px;
+    background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0) 45%),
+        repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.06) 0 1px, transparent 1px 3px),
+        linear-gradient(180deg, rgba(92, 78, 64, 0.92), rgba(34, 26, 20, 0.95));
+    box-shadow:
+        0 0 0 1px rgba(40, 18, 4, 0.8),
+        0 0 14px rgba(240, 138, 28, 0.6),
+        inset 0 0 0 1px rgba(255, 200, 140, 0.35),
+        inset 0 2px 6px rgba(0, 0, 0, 0.5),
+        0 10px 22px rgba(0, 0, 0, 0.4);
+    animation: pp-ama-ring 1.1s ease-in-out infinite;
+}
+
+@keyframes pp-ama-ring {
+    0%, 100% {
+        transform: scale(1);
+        box-shadow:
+            0 0 0 1px rgba(40, 18, 4, 0.8),
+            0 0 10px rgba(240, 138, 28, 0.45),
+            inset 0 0 0 1px rgba(255, 200, 140, 0.35),
+            inset 0 2px 6px rgba(0, 0, 0, 0.5),
+            0 10px 22px rgba(0, 0, 0, 0.4);
+    }
+    50% {
+        transform: scale(1.06);
+        box-shadow:
+            0 0 0 1px rgba(40, 18, 4, 0.8),
+            0 0 26px rgba(255, 160, 50, 0.95),
+            inset 0 0 0 1px rgba(255, 210, 160, 0.55),
+            inset 0 2px 6px rgba(0, 0, 0, 0.5),
+            0 10px 22px rgba(0, 0, 0, 0.4);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pp-ama-pill { animation: none; }
+}
+
+.pp-ama-pill-mark {
+    flex: 0 0 auto;
+    width: 30px;
+    height: 30px;
+    margin: auto;
+    filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.6));
+}
+
+.pp-ama-pill-who {
+    overflow: hidden;
+    color: #ffe6c8;
+    font: 600 12px/1.2 var(--pp-font);
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+}
+
+.pp-toast-amadeus.pp-toast-clickable { cursor: pointer; }
+.pp-toast-amadeus.pp-toast-clickable:hover .pp-ama-pill { border-color: #ffa94a; }
+
+/* Amadeus: your history with a copy, and wiping one talk */
+.pt-amx-edit input[type="text"] {
+    width: 100%;
+    box-sizing: border-box;
+    font: 12px/1.4 var(--amx-font);
+    color: #e9dcc0;
+    background: rgba(0, 0, 0, 0.85);
+    border: 1px solid #3f4245;
+    padding: 3px 5px;
+}
+
+.pt-amx-log .pt-amx-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+}
+
+.pt-amx-log-x {
+    padding: 0 5px;
+    line-height: 1.4;
+}
+
+/* Smartphone: the thread's Reply sits under it (no soft keys) */
+.pp-thread-actions {
+    display: flex;
+    justify-content: flex-end;
+    flex: 0 0 auto;
+    padding: 4px 8px 6px;
+}
