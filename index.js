@@ -1,5 +1,6 @@
 import { MODULE_NAME, EXTENSION_FOLDER, LEGACY_EXTENSION_FOLDER, DEFAULT_SETTINGS, DEFAULT_MAIL_REPLY_PROMPT, DEFAULT_MAIL_FORCE_PROMPT, DEFAULT_MAIL_INITIATIVE_PROMPT, DEFAULT_CALL_PROMPT, DEFAULT_MAIL_MEMORY_PROMPT, DEFAULT_MAIL_MEMORY_ENTRY, DEFAULT_MAIL_SEND_INSTRUCTIONS } from './lib/constants.js';
-import { getSettings, saveSettings, getContext, toast, timeTravelOn, dmailOn, timeleapOn, phoneWaveOn } from './lib/settings.js';
+import { getSettings, saveSettings, getContext, toast, timeTravelOn, dmailOn, timeleapOn, phoneWaveOn, amadeusOn } from './lib/settings.js';
+import { iconSvg } from './lib/menuIcons.js';
 import {
     initPhoneChrome,
     openPhone,
@@ -48,7 +49,7 @@ import { initLabUi, refreshLab, labMemCommand } from './lib/labMembers.js';
 import { initAddressBookUi, resetAddressBookNav } from './lib/addressBook.js';
 import { initMachineFloorUi } from './lib/timeleapApp.js';
 import './lib/dataFolderApp.js';
-import { initAmadeusUi, onAmadeusChatMessage, onAmadeusChatChanged, updateAmadeusPrompts, updateAmadeusRolePrompt, handleAmadeusTags } from './lib/amadeus.js';
+import { initAmadeusUi, setAmadeusEnabled, onAmadeusChatMessage, onAmadeusChatChanged, updateAmadeusPrompts, updateAmadeusRolePrompt, handleAmadeusTags } from './lib/amadeus.js';
 import { resetRineNav } from './lib/rineApp.js';
 import { ingestRineFromMessage, updateRinePrompts } from './lib/rineChat.js';
 import { initRineMenu, syncRineMenu } from './lib/rineMenu.js';
@@ -1029,24 +1030,83 @@ async function loadSettingsPanel() {
     });
 }
 
-/** "Stand out" look for the wand menu's Phone Trigger menu and Time leap check items. */
+const AMADEUS_LOGO = new URL('./assets/amadeus/logo.webp', import.meta.url).href;
+
+/**
+ * The wand menu's own items, each in its own look when they "stand out" (the default):
+ * - Menu: the phone's screen (its pixel mail icon, the antenna filling in).
+ * - Time leap check: a TLM.EXE window with its progress bar.
+ * - Amadeus: its logo over a stream of binary, with an on/off switch.
+ * Plain: the usual icon and words.
+ */
+function wandItemHtml(id, standout) {
+    if (id === 'pp-wand-menu-item') {
+        return standout
+            ? `<span class="pp-wm-ico" aria-hidden="true">${iconSvg('mail')}</span>
+               <span class="pp-wand-menu-label">Phone Trigger · Menu</span>
+               <span class="pp-wm-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>`
+            : '<div class="fa-solid fa-gear extensionsMenuExtensionButton"></div><span class="pp-wand-menu-label">Phone Trigger menu</span>';
+    }
+    if (id === 'pp-wand-check-item') {
+        return standout
+            ? `<span class="pp-wt-win" aria-hidden="true"><span class="pp-wt-title">TLM.EXE<b>_ □ ×</b></span><span class="pp-wt-bar"><i></i></span></span>
+               <span class="pp-wand-menu-label">Time leap check</span>`
+            : '<div class="fa-solid fa-hourglass-half extensionsMenuExtensionButton"></div><span class="pp-wand-menu-label">Time leap check</span>';
+    }
+    const on = amadeusOn();
+    return standout
+        ? `<span class="pp-wa-bits" aria-hidden="true"></span>
+           <img class="pp-wa-logo" src="${AMADEUS_LOGO}" alt="" draggable="false">
+           <span class="pp-wand-menu-label">Amadeus</span>
+           <span class="pp-wa-switch" aria-hidden="true"><i></i><b>${on ? 'ON' : 'OFF'}</b></span>`
+        : `<div class="fa-solid fa-brain extensionsMenuExtensionButton"></div><span class="pp-wand-menu-label">Amadeus: ${on ? 'on' : 'off'}</span>`;
+}
+
+/** "Stand out" look for the wand menu's own items (menu, time leap check, Amadeus). */
 function syncWandMenuStyle() {
     const standout = getSettings().wandMenuStyle !== 'plain';
-    for (const [id, loud, quiet] of [
-        ['pp-wand-menu-item', 'Phone Trigger · Menu', 'Phone Trigger menu'],
-        ['pp-wand-check-item', 'Phone Trigger · Time leap check', 'Time leap check'],
-    ]) {
+    for (const id of ['pp-wand-menu-item', 'pp-wand-check-item', 'pp-wand-ama-item']) {
         const item = document.getElementById(id);
         if (!item) {
             continue;
         }
         item.classList.toggle('pp-wand-standout', standout);
-        const label = item.querySelector('.pp-wand-menu-label');
-        if (label) {
-            label.textContent = standout ? loud : quiet;
+        item.innerHTML = wandItemHtml(id, standout);
+        if (id === 'pp-wand-ama-item') {
+            item.classList.toggle('pp-wa-off', !amadeusOn());
+            item.setAttribute('aria-checked', String(amadeusOn()));
         }
     }
 }
+
+/** Wand item: switch Amadeus on or off for every chat. */
+function addWandAmadeusItem(wandRoot) {
+    if (document.getElementById('pp-wand-ama-item')) {
+        return;
+    }
+    const btn = document.createElement('div');
+    btn.id = 'pp-wand-ama-item';
+    btn.className = 'list-group-item flex-container flexGap5 interactable';
+    btn.title = 'Turn Amadeus on or off (every chat)';
+    btn.setAttribute('tabindex', '0');
+    btn.setAttribute('role', 'switch');
+    const flip = (ev) => {
+        ev?.preventDefault?.();
+        ev?.stopPropagation?.();
+        setAmadeusEnabled(!amadeusOn());
+        toast(amadeusOn() ? 'Amadeus is on' : 'Amadeus is off', 'info', 'Amadeus');
+    };
+    btn.addEventListener('click', flip);
+    btn.addEventListener('keydown', (ev) => {
+        if (ev.key === 'Enter' || ev.key === ' ') {
+            flip(ev);
+        }
+    });
+    wandRoot.appendChild(btn);
+}
+
+// The switch follows Amadeus however it was turned on or off.
+document.addEventListener('pt:amadeus-toggle', () => syncWandMenuStyle());
 
 /** Wand item: ask now whether a character would send a D-Mail or time leap. */
 function addWandCheckItem(wandRoot) {
@@ -1096,11 +1156,13 @@ function updateWandItem() {
         existing?.remove();
         document.getElementById('pp-wand-menu-item')?.remove();
         document.getElementById('pp-wand-check-item')?.remove();
+        document.getElementById('pp-wand-ama-item')?.remove();
         return;
     }
     if (existing) {
         if (existing.parentElement) {
             addWandCheckItem(existing.parentElement);
+            addWandAmadeusItem(existing.parentElement);
         }
         syncWandMenuStyle();
         return;
@@ -1138,6 +1200,7 @@ function updateWandItem() {
         });
         wandRoot.appendChild(menuBtn);
         addWandCheckItem(wandRoot);
+        addWandAmadeusItem(wandRoot);
         syncWandMenuStyle();
         return;
     }
