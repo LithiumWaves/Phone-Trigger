@@ -1446,6 +1446,25 @@
                         <small>Recent chat, the worldline and the story time feed the board, so rumors of what you've been up to can surface.</small>
                     </div>
             </section>
+            <section class="pp-menu-cat" data-cat="browser" data-title="Browser" data-icon="◍">
+                <p class="pp-menu-lead">A web browser on the phone. Search or type an address: the page is written for this story when you open it, and kept. ↻ writes it again.</p>
+                    <div class="pp-settings-block">
+                        <label><input id="pp_browser_on" type="checkbox" /><span>Browser app on the phone</span></label>
+                        <label for="pp_browser_engine">Search engine's name</label>
+                        <input id="pp_browser_engine" type="text" class="text_pole" maxlength="20" />
+                        <small>Also <code>/browse</code>, <code>/browse cat videos</code> or <code>/browse news.example.com</code>. Video sites, social networks, forums, news, wikis, shops and blogs each have their own layout in three looks; <b>Aa</b> on a page switches a site's look.</small>
+                    </div>
+                    <h3 class="pp-menu-sub">Story</h3>
+                    <div class="pp-settings-block">
+                        <label><input id="pp_browser_chars" type="checkbox" /><span>Characters are online too</span></label>
+                        <small>Their cards decide whether they'd have a channel, an account or a blog, and they turn up in comments in their own voice. Pages follow the story time and the worldline: a page you return to after a shift has changed with the world.</small>
+                        <label><input id="pp_browser_inject" type="checkbox" /><span>The story knows what I looked at</span></label>
+                        <small>The pages you opened (and what you posted) are passed to the chat for a few messages.</small>
+                        <label><input id="pp_browser_show" type="checkbox" /><span>Characters can show me pages</span></label>
+                        <small>A character pulls up a page on a phone with <code>&lt;web url="…"&gt;what it is&lt;/web&gt;</code>; tap the notice to see it.</small>
+                        <button id="pp_browser_forget" class="menu_button" type="button">Forget every page in this chat</button>
+                    </div>
+            </section>
             <section class="pp-menu-cat" data-cat="phones" data-title="Phones" data-icon="▯">
                 <p class="pp-menu-lead">Handsets for you and every character.</p>
                     <h3 class="pp-menu-sub">Address book &amp; Data folder</h3>

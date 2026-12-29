@@ -44,6 +44,7 @@ import { initContextMenu } from './lib/contextMenu.js';
 import { initConsequences, refreshConsequences, updateIgnorePrompt } from './lib/consequences.js';
 import { initFakeCallUi, onFakeCallMessage, openFakeCall } from './lib/fakeCall.js';
 import { initBoardUi, resetBoardNav, openBoardApp } from './lib/board.js';
+import { initBrowserUi, resetBrowserNav, openBrowser, handleBrowserTags, updateBrowserPrompt } from './lib/browser.js';
 import { initTipsUi, refreshTips, noteTipsMessage, openTips } from './lib/tips.js';
 import { initLabUi, refreshLab, labMemCommand } from './lib/labMembers.js';
 import { initAddressBookUi, resetAddressBookNav } from './lib/addressBook.js';
@@ -1329,6 +1330,13 @@ function registerSlashCommands() {
         await openBoardApp(text);
         return '';
     }, 'Open the @channel board app (optionally a board, e.g. <code>/board occult</code>).', ['atchannel']);
+    simple('browse', async (text) => {
+        if (getSettings().browserEnabled === false) {
+            return 'The browser is off';
+        }
+        await openBrowser(text);
+        return '';
+    }, 'Open the phone\'s web browser. <code>/browse cat videos</code> searches; <code>/browse news.example.com</code> opens an address.', ['browser']);
     simple('tips', async () => {
         await openTips();
         return '';
@@ -1567,6 +1575,7 @@ function initFeatureUi() {
         () => initConsequences(),
         () => initFakeCallUi(),
         () => initBoardUi(),
+        () => initBrowserUi(),
         () => initRineMenu(),
         () => initAmadeusUi(),
         () => initTipsUi(),
@@ -1638,6 +1647,7 @@ function registerEvents() {
         setTimeout(() => renderChatMarks(), 1500);
         refreshConsequences();
         resetBoardNav();
+        resetBrowserNav();
         refreshTips();
         refreshLab();
         resetAddressBookNav();
@@ -1665,6 +1675,7 @@ function registerEvents() {
         updateReadingSteinerPrompt();
         renderLeapAwareList();
         updateSnoopPrompt();
+        updateBrowserPrompt();
         refreshIfOpen();
         noteInitiativeActivity();
         noteCallInitiativeActivity();
@@ -1674,6 +1685,7 @@ function registerEvents() {
 
     eventSource.on(event_types.MESSAGE_RECEIVED, async (messageId) => {
         onStoryMessage(Number(messageId));
+        updateBrowserPrompt();
         // A reply that ends SERN's raid: was its outcome pivotal enough to converge on?
         setTimeout(() => checkRaid({ judge: true }), 1500);
         onFakeCallMessage();
@@ -1688,6 +1700,8 @@ function registerEvents() {
                 const speaker = resolveSpeakingContact(msg) || null;
                 // An Amadeus administrator granting or revoking your access (tag removed).
                 safeAmadeus(() => handleAmadeusTags(Number(messageId), speaker));
+                // A character pulling up a web page for you: <web url="…">…</web>.
+                handleBrowserTags(Number(messageId), speaker);
                 // A leap-aware character's <timeleap/> marker: stripped, and they leap.
                 const marked = /<timeleap\b/i.test(String(msg.mes || ''));
                 handleLeapMarker(Number(messageId), speaker);
@@ -1719,6 +1733,7 @@ function registerEvents() {
     if (event_types.MESSAGE_SENT) {
         eventSource.on(event_types.MESSAGE_SENT, (messageId) => {
             onStoryMessage(Number(messageId));
+            updateBrowserPrompt();
             noteInitiativeActivity();
             noteCallInitiativeActivity();
         });
@@ -1898,6 +1913,7 @@ jQuery(async () => {
     }
     updateTimeleapPrompt();
     updateSnoopPrompt();
+    updateBrowserPrompt();
     updateWandItem();
 
     // Retry wand item — menu may mount late
